@@ -1,4 +1,4 @@
-name: TEMP W08b continue November from published discovery
+name: TEMP W08b continue November from published discovery (dependency correction)
 on:
   push:
     branches: [workflow01-final-architecture]
