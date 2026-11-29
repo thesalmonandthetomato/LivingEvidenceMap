@@ -542,6 +542,12 @@ jobs:
             --run-id "$GITHUB_RUN_ID" \
             --canonical outputs/workflow08/living_evidence_map_canonical_final.jsonl
           Rscript scripts/reporting/refresh_workflow09_input_manifest.R
+          # Count the final W08 outcomes for the exact new citation-chasing cohort.
+          if Rscript scripts/workflow08b/write_citation_kpis.R included outputs/workflow08/workflow08_excluded_records.csv "$GITHUB_RUN_ID"; then
+            git add docs/workflow08b/kpis/
+          else
+            echo "::warning::Citation-chasing inclusion KPI unavailable; W08 publication unaffected"
+          fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
