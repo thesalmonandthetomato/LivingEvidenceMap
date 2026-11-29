@@ -1,0 +1,36 @@
+{
+  "status": "published",
+  "workflow": "02",
+  "state": "enrichment_patch",
+  "github_run_id": "46303212744",
+  "github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/46303212744",
+  "upstream_workflow01_canonical_sha256": "23a656092d4bcaa76e7e932ce4933b45167e356938e64fc9b300a25d000cc574",
+  "previous_workflow02": {
+    "github_run_id": "45886317416",
+    "zenodo_record_id": "24570425",
+    "manifest_sha256": "7290498a28630658d9945e167d9067aa10a0964831559242e69274f9b01d8693"
+  },
+  "cumulative_patch_records": 23112,
+  "final_enriched_sha256": "0e5cbe362f604ecada3ef407be3a11e88d8c1e67811edd25e88a3a757eca4f90",
+  "zenodo_record_id": "24662365",
+  "zenodo_deposition_id": "24662365",
+  "doi": "10.5281/zenodo.24662365",
+  "record_url": "https://zenodo.org/records/24662365",
+  "visibility": "restricted",
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow02_run-46303212744_state.tar.gz",
+      "bytes": 11913772,
+      "sha256": "bf547df249a3b30182c4c3c2917ff210a6e1bbeacd621cfac4530e0edd1e743e",
+      "zenodo_checksum": "md5:b4103fa27b61ad125f3f199bd92a8af4"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow02_run-46303212744_manifest.json",
+      "bytes": 1574,
+      "sha256": "69e9229bccd2b220d99c2be66071a579a2494b4f921e48069ce12bd2f84f168c",
+      "zenodo_checksum": "md5:da345c4f0f8dd61a051e42d2482a5718"
+    }
+  ],
+  "manifest_sha256": "69e9229bccd2b220d99c2be66071a579a2494b4f921e48069ce12bd2f84f168c",
+  "published_at_utc": "2026-11-29T20:14:56Z"
+}
