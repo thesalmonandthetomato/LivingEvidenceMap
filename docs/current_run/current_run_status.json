@@ -3,7 +3,7 @@
   "update_id": "w00-run-45130154568",
   "branch": "workflow01-final-architecture",
   "started_at_utc": "2026-11-23T07:37:32Z",
-  "last_updated_at_utc": "2026-11-27T13:13:24Z",
+  "last_updated_at_utc": "2026-11-29T16:02:47Z",
   "baseline": {
     "release_update_id": "w08b-citation-run-40191412234",
     "workflow01_source_run_id": "40218882441",
@@ -128,11 +128,11 @@
   },
   "cohort": {
     "record_ids_path": "docs/current_run/current_run_record_ids.txt",
-    "deduplicated_records": 90995
+    "deduplicated_records": 101229
   },
   "counts": {
     "search_results": 216399,
-    "deduplicated_records": 90995,
+    "deduplicated_records": 101229,
     "enriched_records": 12498,
     "retraction_exclusions": 36,
     "screened_include": 28472,
@@ -155,40 +155,40 @@
       "status": "complete"
     },
     "W02": {
-      "status": "complete"
+      "status": "active"
     },
     "W03": {
-      "status": "complete"
+      "status": "pending"
     },
     "W04": {
-      "status": "complete"
+      "status": "pending"
     },
     "W05": {
-      "status": "complete"
+      "status": "pending"
     },
     "W06": {
-      "status": "complete"
+      "status": "pending"
     },
     "W07": {
-      "status": "complete"
+      "status": "pending"
     },
     "W08": {
-      "status": "complete"
+      "status": "pending"
     },
     "W09": {
-      "status": "active"
+      "status": "pending"
     },
     "W10": {
       "status": "pending"
     },
-    "current_stage": "W08",
-    "completed_through": 9,
-    "active_position": 10,
-    "status_label": "Final adjudication complete; awaiting report build"
+    "current_stage": "W01",
+    "completed_through": 2,
+    "active_position": 3,
+    "status_label": "Deduplication complete; Workflow 02 enrichment in progress"
   },
   "workflow_runs": {
     "W00": "45130154568",
-    "W01": "45459473670",
+    "W01": "46272808147",
     "W02": "45886317416",
     "W03": "45891636461",
     "W04": "45968696491",

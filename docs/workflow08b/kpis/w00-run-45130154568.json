@@ -2,10 +2,12 @@
   "schema": "w08b-citation-kpis-v1",
   "update_id": "w00-run-45130154568",
   "original_w01_run_id": "45459473670",
+  "supplemental_w01_run_id": "46272808147",
+  "baseline_membership_commit": "6ee07b67948cb52dc08ac780936122c77816b8d8",
   "dedup_run_id": "46185246146",
-  "new_candidates": 10231,
-  "ambiguous_candidates": 103,
-  "candidate_status": "provisional",
+  "new_candidates": 10234,
+  "ambiguous_candidates": 0,
+  "candidate_status": "final",
   "included_articles": null,
   "final_w08_run_id": null
 }
