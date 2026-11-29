@@ -484,6 +484,34 @@ modal_pick <- function(values, keys, normalise=function(x)x){
   list(value=vals[[best]],source_key=ks[[best]])
 }
 
+
+# Narrow abstract-only override: a marked truncation may be replaced by a
+# demonstrable verbatim continuation. No fuzzy matching, no change to other
+# fields, and no override of human repair or canonical-preference decisions.
+prefer_complete_abstract <- function(pick, mans, keys, protected=FALSE){
+  if(protected || is.null(pick$value) || !length(mans)) return(pick)
+  trunc <- "(?:\\.{3,}|\u2026|\\[\\s*truncated\\s*\\]|\\(\\s*truncated\\s*\\))\\s*$"
+  norm <- function(x) trimws(gsub("[[:space:]]+"," ",enc2utf8(x)))
+  short <- norm(as.character(pick$value))
+  if(!grepl(trunc,short,perl=TRUE,ignore.case=TRUE)) return(pick)
+  prefix <- trimws(sub(trunc,"",short,perl=TRUE,ignore.case=TRUE))
+  if(nchar(prefix,type="chars")<250L || length(strsplit(prefix," ",fixed=TRUE)[[1L]])<40L) return(pick)
+  # Preserve punctuation, case and numbers in the evidence comparison.
+  # An ellipsis can occur mid-word; exact prefix is necessary, not similarity.
+  eligible <- which(vapply(mans,function(m){
+    if(isTRUE(m$abstract_stripped)||is.null(m$abstract)) return(FALSE)
+    x <- norm(as.character(m$abstract))
+    !grepl(trunc,x,perl=TRUE,ignore.case=TRUE) &&
+      startsWith(x,prefix) && nchar(x,type="chars")>=nchar(prefix,type="chars")+50L
+  },logical(1)))
+  if(!length(eligible)) return(pick)
+  # If competing fuller versions disagree, retain the existing selection.
+  vals <- vapply(mans[eligible],function(m)norm(as.character(m$abstract)),character(1))
+  if(length(unique(vals))!=1L) return(pick)
+  j <- eligible[order(keys[eligible])][1L]
+  list(value=mans[[j]]$abstract,source_key=keys[[j]],selection="verified_truncation_extension")
+}
+
 cluster_map <- fread(cluster_map_path,na.strings=c("","NA"))
 need <- c("source","source_record_id","cluster_id","cluster_size")
 if(length(setdiff(need,names(cluster_map)))) stop("Cluster map missing required columns",call.=FALSE)
@@ -693,6 +721,14 @@ for(cid in sort(names(clusters))){
   }
   title_pick <- pick_field("title",function(x)tolower(gsub("[^[:alnum:]]+","",x)))
   abstract_pick <- pick_field("abstract",function(x)tolower(gsub("[[:space:]]+"," ",x)))
+  # Do not override any explicit human abstract repair or canonical preference.
+  # Existing automatic strip actions remain effective at manifestation level.
+  abstract_protected <- length(preferred_ix)>0L || any(vapply(keys,function(k){
+    rs <- repair_by_key[[k]]
+    length(rs)>0L && any(vapply(rs,function(rr)
+      as.character(rr$action) %in% c("strip_abstract","replace_abstract","set_canonical_preference"),logical(1)))
+  },logical(1)))
+  abstract_pick <- prefer_complete_abstract(abstract_pick,mans,mk,abstract_protected)
   doi_pick <- pick_field("doi",norm_doi)
   authors_pick <- pick_field("authors",function(x)tolower(gsub("[^[:alnum:]; ]+","",x)))
   year_pick <- pick_field("year",as.character)
