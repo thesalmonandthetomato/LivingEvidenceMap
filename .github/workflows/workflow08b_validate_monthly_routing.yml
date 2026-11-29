@@ -32,6 +32,8 @@ on:
       - 'tests/test_workflow08b_text_identity.R'
       - 'scripts/updater/workflow_01_build_canonical_jsonl.R'
       - 'tests/test_workflow01_abstract_selection.R'
+      - 'scripts/workflow08b/write_citation_kpis.R'
+      - 'tests/test_workflow08b_citation_kpis.R'
       - '.github/workflows/report_workflow09_figures.yml'
 permissions:
   contents: read
@@ -50,12 +52,13 @@ jobs:
       - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2"))'
       - run: Rscript tests/test_workflow08b_text_identity.R
       - run: Rscript tests/test_workflow01_abstract_selection.R
+      - run: Rscript tests/test_workflow08b_citation_kpis.R
       - run: Rscript tests/test_workflow08b_monthly_routing.R
       - run: Rscript tests/test_workflow08b_w09_handoff.R
       - run: Rscript tests/test_workflow08b_w10_handoff.R
       - run: bash -n scripts/workflow08b/ensure_w09_handoff.sh && bash -n scripts/workflow08b/ensure_w10_handoff.sh
       - name: Lint changed production handoff workflows
-        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -shellcheck= .github/workflows/workflow08b_monthly_dispatch.yml .github/workflows/workflow08b_monthly_chain.yml .github/workflows/workflow08b_monthly_candidates.yml .github/workflows/report_workflow09_figures.yml .github/workflows/workflow_10_dashboard.yml
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -shellcheck= .github/workflows/workflow08b_monthly_dispatch.yml .github/workflows/workflow08b_monthly_chain.yml .github/workflows/workflow08b_monthly_candidates.yml .github/workflows/report_workflow09_figures.yml .github/workflows/workflow_10_dashboard.yml .github/workflows/workflow08b_publish_shiny.yml .github/workflows/workflow08b_canonical_to_w02.yml .github/workflows/workflow_08_production.yml .github/workflows/workflow_08_resume_after_shiny.yml
 
       - name: Validate bounded continuation progress gate
         shell: Rscript {0}
