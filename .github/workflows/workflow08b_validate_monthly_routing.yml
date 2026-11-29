@@ -30,6 +30,8 @@ on:
       - 'scripts/workflow08b/harvest_openalex_eligible.R'
       - 'scripts/workflow08b/deduplicate_citations.R'
       - 'tests/test_workflow08b_text_identity.R'
+      - 'scripts/updater/workflow_01_build_canonical_jsonl.R'
+      - 'tests/test_workflow01_abstract_selection.R'
       - '.github/workflows/report_workflow09_figures.yml'
 permissions:
   contents: read
@@ -47,6 +49,7 @@ jobs:
           use-public-rspm: true
       - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2"))'
       - run: Rscript tests/test_workflow08b_text_identity.R
+      - run: Rscript tests/test_workflow01_abstract_selection.R
       - run: Rscript tests/test_workflow08b_monthly_routing.R
       - run: Rscript tests/test_workflow08b_w09_handoff.R
       - run: Rscript tests/test_workflow08b_w10_handoff.R
