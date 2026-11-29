@@ -79,7 +79,7 @@ jobs:
           continue <- nzchar(w01) && nzchar(w02) &&
             identical(as.character(source$previous_w01_pointer),expected_w01) &&
             identical(as.character(source$previous_w02_pointer),expected_w02)
-          cat(sprintf("continue_w01=%s\\n",tolower(as.character(continue))),
+          cat(sprintf("continue_w01=%s\n",tolower(as.character(continue))),
               file=Sys.getenv("GITHUB_OUTPUT"),append=TRUE)
           if(continue) {
             cat("PASS: W08b historical lineage matches active W01/W02; continuation allowed\\n")
