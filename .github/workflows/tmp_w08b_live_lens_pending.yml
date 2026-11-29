@@ -1,17 +1,18 @@
-name: TEMP W08b continue November from published discovery (dependency correction)
+name: TEMP W08b reconcile October and publish saved November review queue
 on:
   push:
     branches: [workflow01-final-architecture]
     paths: ['.github/workflows/tmp_w08b_live_lens_pending.yml']
 permissions:
   contents: write
-  actions: write
+  actions: read
 concurrency:
   group: w08b-one-generation-45999469513
   cancel-in-progress: false
 jobs:
-  register_checkpoint:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,117 +22,145 @@ jobs:
         with:
           r-version: release
           use-public-rspm: true
-      - run: Rscript -e 'install.packages("jsonlite")'
-      - name: Verify successful published discovery and original release
+      - run: Rscript -e 'install.packages(c("jsonlite","digest","httr2","googlesheets4"))'
+      - name: Verify old consumed archive and saved new queue
         env:
           GH_TOKEN: ${{ github.token }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46161668634" | jq -e '.conclusion=="success" and .head_branch=="workflow01-final-architecture"'
-          P=docs/workflow08b/drafts/2026-11.json
-          jq -e '.status=="published" and .run_id=="46161668634" and .zenodo_record_id=="24628405" and .sha256=="53b66c5db3c4e710ff8dacebf50151b6e1e12109a37273f78ead0f83535a489f" and .w08_canonical_sha256=="605b6d4299967dbb6360ea39a223300e497912a22bdcecf7d998777b4fdf0b51"' "$P"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/40218882441" | jq -e '.conclusion=="success" and .head_branch=="workflow01-final-architecture"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/141148079874" | jq -e '.conclusion=="success"'
+          Rscript scripts/workflow08b/restore_review_export.R 23645922 c64c116e013dc99aeac801fd0ceb068f3309c6454c0d22a8b029339431a5c479 "$RUNNER_TEMP/consumed"
+          Rscript scripts/workflow08b/restore_review_export.R 24499460 c64c116e013dc99aeac801fd0ceb068f3309c6454c0d22a8b029339431a5c479 "$RUNNER_TEMP/later"
+          gh run download 46185246146 --repo "$GITHUB_REPOSITORY" --name w08b-shiny-review-queue-46185246146 --dir "$RUNNER_TEMP/w08b_shiny"
           Rscript scripts/workflow08b/resolve_monthly_release.R docs/current_run/current_run_status.json docs/workflow08/zenodo_registry.csv docs/deduplication/zenodo 2026-11 "$RUNNER_TEMP/release.json"
-          jq -e '.w08_run_id=="45999469513" and .w01_run_id=="45459473670" and .w08_canonical_sha256=="605b6d4299967dbb6360ea39a223300e497912a22bdcecf7d998777b4fdf0b51"' "$RUNNER_TEMP/release.json"
-          jq -e '.stage=="citation_chasing_started" and .original_w08_run_id=="45999469513"' docs/workflow08b/routing/w00-run-45130154568.json
-          Rscript scripts/workflow08b/register_monthly_checkpoint.R docs/workflow08b/monthly_checkpoint_registry.json 2026-11 24628405 53b66c5db3c4e710ff8dacebf50151b6e1e12109a37273f78ead0f83535a489f 848433 2740188 45999469513 605b6d4299967dbb6360ea39a223300e497912a22bdcecf7d998777b4fdf0b51 "$RUNNER_TEMP/registry.json"
-          mv "$RUNNER_TEMP/registry.json" docs/workflow08b/monthly_checkpoint_registry.json
+          jq -e '.w01_run_id=="45459473670" and .w08_run_id=="45999469513"' "$RUNNER_TEMP/release.json"
+      - name: Reconcile decisions, record resolution and install saved November queue
+        env:
+          LEM_GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.LEM_GOOGLE_SERVICE_ACCOUNT_JSON }}
+          LEM_GOOGLE_SHEET_ID: '1e9-V67-8lwPO6YBqeGJWn-SFanWSze5Gi2ToKR4bXvA'
+        shell: Rscript {0}
+        run: |
+          library(jsonlite);library(digest);library(googlesheets4)
+          source("scripts/workflow08b/queue_lifecycle.R")
+          root<-Sys.getenv("RUNNER_TEMP")
+          rd<-function(p)read.csv(p,colClasses="character",na.strings=NULL,check.names=FALSE)
+          old<-rd(file.path(root,"consumed/queue.csv"))
+          id<-queue_identity(old)
+          stopifnot(id$sha=="c64c116e013dc99aeac801fd0ceb068f3309c6454c0d22a8b029339431a5c479",nrow(old)==21L)
+          new<-rd(file.path(root,"w08b_shiny/w08b_review_queue.csv"))
+          nextid<-queue_identity(new)
+          stopifnot(!identical(id,nextid))
+          cred<-tempfile();writeLines(Sys.getenv("LEM_GOOGLE_SERVICE_ACCOUNT_JSON"),cred);Sys.chmod(cred,"0600");gs4_auth(path=cred,cache=FALSE)
+          ss<-Sys.getenv("LEM_GOOGLE_SHEET_ID")
+          live<-read_sheet(ss,sheet="queue_w08b_dedup_active",col_types="c")
+          stopifnot(identical(queue_identity(live),id))
+          norm<-function(x,cols){
+            stopifnot(all(cols%in%names(x)))
+            y<-as.data.frame(x[,cols,drop=FALSE]);y[]<-lapply(y,function(v){v<-as.character(v);v[is.na(v)]<-"";v})
+            y<-y[do.call(order,y),,drop=FALSE];rownames(y)<-NULL;y
+          }
+          dc<-c("review_case_id","decision","target_w01_id")
+          ac<-rd(file.path(root,"consumed/decisions.csv"))
+          al<-rd(file.path(root,"later/decisions.csv"))
+          dl<-as.data.frame(read_sheet(ss,sheet="decisions_w08b_dedup",col_types="c"))
+          dl<-dl[!is.na(dl$queue_sha256)&dl$queue_sha256==id$sha,,drop=FALSE]
+          stopifnot(identical(norm(ac,dc),norm(al,dc)),identical(norm(ac,dc),norm(dl,dc)))
+          rc<-c("review_case_id","source_kind","source_record_id","action","value")
+          repairs<-function(p){z<-rd(p);if(!nrow(z))return(NULL);norm(z,rc)}
+          ra<-repairs(file.path(root,"consumed/abstract_repairs.csv"))
+          rb<-repairs(file.path(root,"later/abstract_repairs.csv"))
+          stopifnot(identical(ra,rb))
+          if("repairs_w08b_dedup"%in%sheet_names(ss)){
+            rl<-as.data.frame(read_sheet(ss,sheet="repairs_w08b_dedup",col_types="c"))
+            if(nrow(rl))rl<-rl[!is.na(rl$queue_sha256)&rl$queue_sha256==id$sha,,drop=FALSE]
+            stopifnot(identical(ra,if(nrow(rl))norm(rl,rc)else NULL))
+          }else stopifnot(is.null(ra))
+          w<-fromJSON("docs/deduplication/zenodo/run-40218882441.json")
+          stopifnot(w$status=="published",w$github_run_id=="40218882441",w$previous_github_run_id=="39990028078")
+          p<-queue_receipt(id);dir.create(dirname(p),recursive=TRUE,showWarnings=FALSE)
+          writeLines(toJSON(list(queue_sha256=id$sha,batch_id=id$batch,review_zenodo_id="23645922",w01_run_id="40218882441",canonical_sha256=w$canonical_jsonl_sha256,status="resolved"),auto_unbox=TRUE,pretty=TRUE),p)
+          stopifnot(queue_consumed(id))
+          install_queue(ss,new)
+          writeLines(toJSON(list(schema="w08b-human-review-queue-v1",batch_id=nextid$batch,queue_sha256=nextid$sha,case_count=nrow(new),status="published_to_shiny"),auto_unbox=TRUE,pretty=TRUE),file.path(root,"w08b_shiny/review_queue_manifest.json"))
+          unlink(cred)
+      - name: Commit historical resolution receipt
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/workflow08b/monthly_checkpoint_registry.json
+          git add docs/workflow08b/resolved_queues
           if ! git diff --cached --quiet; then
-            git commit -m "W08b: register verified November discovery checkpoint"
+            git commit -m "W08b: reconcile consumed October review queue"
             git pull --rebase origin workflow01-final-architecture
             git push origin HEAD:workflow01-final-architecture
           fi
-  candidates:
-    needs: [register_checkpoint]
-    uses: ./.github/workflows/workflow08b_monthly_candidates.yml
-    with:
-      update_month: '2026-11'
-      discovery_checkpoint_zenodo_id: '24628405'
-      execute_bibliography: true
-      max_novel_provider_ids: 50000
-    secrets: inherit
-
-  no_new_records:
-    needs: [candidates]
-    if: ${{ needs.candidates.outputs.no_new_bibliographies == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: workflow01-final-architecture
-          fetch-depth: 0
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: release
-          use-public-rspm: true
-      - run: Rscript -e 'install.packages("jsonlite")'
-      - name: Complete the original W08 generation exactly once and publish W09
+      - name: Save immutable W08b review-source provenance for automatic handoff
         env:
+          DEDUP_RUN: '46185246146'
+          BIB_RUN: '46185246146'
+          PREV_W01: 'docs/deduplication/zenodo/run-45459473670.json'
           GH_TOKEN: ${{ github.token }}
-          UPDATE_MONTH: '2026-11'
         run: |
           set -euo pipefail
-          Rscript scripts/workflow08b/resolve_monthly_release.R \
-            docs/current_run/current_run_status.json \
-            docs/workflow08/zenodo_registry.csv docs/deduplication/zenodo \
-            "$UPDATE_MONTH" "$RUNNER_TEMP/release.json"
-          UPDATE_ID="$(jq -r '.update_id' "$RUNNER_TEMP/release.json")"
-          [[ "$UPDATE_ID" =~ ^[A-Za-z0-9._-]+$ ]]
-          STATE="docs/workflow08b/routing/$UPDATE_ID.json"
-          test -s "$STATE"
-          STAGE="$(jq -r .stage "$STATE")"
-          if [ "$STAGE" != completed ]; then
-            if [ "$STAGE" != completed_without_supplemental ]; then
-              Rscript scripts/workflow08b/record_routing_event.R no_supplemental \
-                "$RUNNER_TEMP/release.json" "$STATE"
-            fi
-            Rscript scripts/workflow08b/record_routing_event.R completed \
-              "$RUNNER_TEMP/release.json" "$STATE"
-          fi
-          jq -e --arg r "$(jq -r .w08_run_id "$RUNNER_TEMP/release.json")" \
-            --arg h "$(jq -r .w08_canonical_sha256 "$RUNNER_TEMP/release.json")" \
-            '.original_w08_run_id==$r and .final_w08_run_id==$r and .final_w08_sha256==$h' "$STATE"
-          Rscript scripts/workflow08b/finish_monthly_checkpoint.R \
-            docs/workflow08b/monthly_checkpoint_registry.json \
-            "$UPDATE_MONTH" \
-            "$(jq -r '.w08_run_id' "$RUNNER_TEMP/release.json")" \
-            "$(jq -r '.w08_canonical_sha256' "$RUNNER_TEMP/release.json")" \
-            "$RUNNER_TEMP/next_registry.json"
-          mv "$RUNNER_TEMP/next_registry.json" docs/workflow08b/monthly_checkpoint_registry.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$STATE" docs/workflow08b/monthly_checkpoint_registry.json
+          git pull --rebase origin workflow01-final-architecture
+          Rscript -e '
+            library(jsonlite)
+            z<-fromJSON(file.path(Sys.getenv("RUNNER_TEMP"),"w08b_shiny/review_queue_manifest.json"))
+            stopifnot(z$status%in%c("published_to_shiny","no_review_required"))
+            status<-fromJSON("docs/current_run/current_run_status.json")
+            w02run<-as.character(status$workflow_runs$W02)
+            stopifnot(length(w02run)==1L,grepl("^[0-9]+$",w02run))
+            prev_w02<-file.path("docs/enrichment/zenodo",paste0("run-",w02run,".json"))
+            stopifnot(file.exists(prev_w02),fromJSON(prev_w02)$status=="published")
+            prev_w01<-Sys.getenv("PREV_W01")
+            w01run<-as.character(status$workflow_runs$W01)
+            stopifnot(grepl("^[0-9]+$",w01run),
+              identical(prev_w01,file.path("docs/deduplication/zenodo",
+                paste0("run-",w01run,".json"))))
+            out<-list(schema="w08b-review-provenance-v1",queue_sha256=z$queue_sha256,
+              batch_id=z$batch_id,dedup_run=Sys.getenv("DEDUP_RUN"),
+              bib_run=Sys.getenv("BIB_RUN"),
+              previous_w01_pointer=Sys.getenv("PREV_W01"),
+              previous_w02_pointer=prev_w02)
+            writeLines(toJSON(out,pretty=TRUE,auto_unbox=TRUE),"docs/workflow08b/review_provenance.json")
+            if(identical(z$status,"no_review_required")){
+              receipt<-fromJSON(file.path(Sys.getenv("RUNNER_TEMP"),
+                "w08b_shiny/empty_review_receipt.json"))
+              stopifnot(receipt$cases==0L,receipt$decisions==0L,
+                identical(as.character(receipt$queue_sha256),as.character(z$queue_sha256)),
+                grepl("^[0-9]+$",as.character(receipt$restricted_zenodo_record_id)))
+              marker<-list(batch_id=z$batch_id,queue_sha256=z$queue_sha256,
+                review_zenodo_id=as.character(receipt$restricted_zenodo_record_id),
+                dedup_run=Sys.getenv("DEDUP_RUN"),bib_run=Sys.getenv("BIB_RUN"),
+                previous_w01_pointer=Sys.getenv("PREV_W01"),
+                previous_w02_pointer=prev_w02,
+                no_human_review_required=TRUE,
+                source_export_run=Sys.getenv("GITHUB_RUN_ID"))
+              writeLines(toJSON(marker,auto_unbox=TRUE,pretty=TRUE),
+                "docs/workflow08b/.run_canonical_handoff")
+            }
+          '
+          git add docs/workflow08b/review_provenance.json
+          if test -s "$RUNNER_TEMP/w08b_shiny/empty_review_receipt.json"; then
+            git add docs/workflow08b/.run_canonical_handoff
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "W08b: no new bibliography, final W08 and monthly checkpoint accepted"
-            git pull --rebase origin workflow01-final-architecture
+            git commit -m "Register W08b review queue source lineage"
             git push origin HEAD:workflow01-final-architecture
           fi
-          bash scripts/workflow08b/ensure_w09_handoff.sh "$RUNNER_TEMP/release.json" "$STATE"
-
-
-  deduplicate:
-    needs: [candidates]
-    if: ${{ needs.candidates.outputs.bibliography_ready == 'true' }}
-    uses: ./.github/workflows/workflow08b_lightweight_dedup.yml
-    with:
-      bibliography_run: ${{ github.run_id }}
-      previous_w01_pointer: ${{ needs.candidates.outputs.original_w01_pointer }}
-    secrets: inherit
-
-  publish_review:
-    needs: [deduplicate, candidates]
-    if: ${{ needs.deduplicate.outputs.dedup_completed == 'true' }}
-    uses: ./.github/workflows/workflow08b_publish_shiny.yml
-    with:
-      dedup_run: ${{ github.run_id }}
-      bibliography_run: ${{ github.run_id }}
-      previous_w01_pointer: ${{ needs.candidates.outputs.original_w01_pointer }}
-    secrets: inherit
-
-  canonical_without_human_review:
-    needs: [publish_review]
-    if: ${{ needs.publish_review.outputs.no_human_review_required == 'true' }}
-    uses: ./.github/workflows/workflow08b_canonical_to_w02.yml
-    secrets: inherit
+          if test -s "$RUNNER_TEMP/w08b_shiny/empty_review_receipt.json"; then
+            echo "PASS: verified zero-human-review canonical marker ready for reusable W01 handoff"
+          fi
+      - name: Preserve queue provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w08b-shiny-review-queue-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/w08b_shiny/w08b_review_queue.csv
+            ${{ runner.temp }}/w08b_shiny/review_queue_manifest.json
+          retention-days: 30
+          if-no-files-found: warn
