@@ -30,15 +30,59 @@ if(nrow(d)!=nrow(q) || anyDuplicated(d$review_case_id) ||
    !setequal(d$review_case_id,q$review_case_id) ||
    any(!d$decision %in% c("same_publication","different_publications","unable_to_determine")))
    stop("Incomplete or duplicated W08b decisions; export denied")
-tabs <- googlesheets4::sheet_names(ss)
-repairs <- if("repairs_w08b_dedup" %in% tabs)
-  as.data.frame(read_sheet(ss,sheet="repairs_w08b_dedup",col_types="c")) else data.frame()
-if(nrow(repairs)){
-  if(!all(c("queue_sha256","review_case_id","source_kind","source_record_id","action","value")%in%names(repairs)))
+# Recover a headerless append-only repair sheet only when every row satisfies
+# the exact positional writer contract and its immutable queue/case identity.
+normalise_repair_sheet <- function(repairs,q,sha){
+  fields<-c("queue_sha256","review_case_id","source_kind","source_record_id","action","value","reviewer","saved_at_utc")
+  empty<-as.data.frame(setNames(rep(list(character()),length(fields)),fields),stringsAsFactors=FALSE)
+  if(!nrow(repairs)&&!ncol(repairs))return(empty)
+  if(!all(fields %in% names(repairs))){
+    # sheet_append() to a blank tab can leave the first repair as the header.
+    # Re-read with col_names=FALSE at the call site; never infer shifted columns.
     stop("Abstract repair schema mismatch")
-  repairs <- repairs[repairs$queue_sha256==sha,,drop=FALSE]
-  if(any(!repairs$review_case_id %in% q$review_case_id))stop("Abstract repair references unknown case")
+  }
+  if(!nrow(repairs))return(empty)
+  repairs<-repairs[,fields,drop=FALSE]
+  blank<-function(x)is.na(x)|!nzchar(trimws(x))
+  nonempty<-!apply(repairs,1L,function(x)all(blank(x)))
+  repairs<-repairs[nonempty,,drop=FALSE]
+  if(!nrow(repairs))return(empty)
+  if(any(!grepl("^[0-9a-f]{64}$",repairs$queue_sha256))||
+     any(blank(repairs$review_case_id)|blank(repairs$source_record_id)|blank(repairs$reviewer)|blank(repairs$saved_at_utc))||
+     any(!repairs$source_kind%in%c("candidate","historical"))||
+     any(!repairs$action%in%c("replace_abstract","strip_abstract"))||
+     any(repairs$action=="replace_abstract"&blank(repairs$value))||
+     any(repairs$action=="strip_abstract"&!blank(repairs$value)))
+    stop("Invalid abstract repair row; export denied")
+  repairs<-repairs[repairs$queue_sha256==sha,,drop=FALSE]
+  if(any(!repairs$review_case_id%in%q$review_case_id))stop("Abstract repair references unknown case")
+  for(i in seq_len(nrow(repairs))){
+    r<-repairs[i,,drop=FALSE]
+    case<-jsonlite::fromJSON(q$case_json[match(r$review_case_id,q$review_case_id)],simplifyVector=FALSE)
+    records<-case[[if(r$source_kind=="candidate")"candidates" else "historical"]]
+    field<-if(r$source_kind=="candidate")"source_id" else "w01_record_id"
+    ids<-vapply(records,function(z)as.character(z[[field]] %||% ""),character(1))
+    if(!r$source_record_id%in%ids)stop("Abstract repair source not in immutable queue case")
+  }
+  repairs
 }
+tabs <- googlesheets4::sheet_names(ss)
+fields<-c("queue_sha256","review_case_id","source_kind","source_record_id","action","value","reviewer","saved_at_utc")
+repairs<-as.data.frame(setNames(rep(list(character()),length(fields)),fields),stringsAsFactors=FALSE)
+if("repairs_w08b_dedup" %in% tabs){
+  raw<-as.data.frame(read_sheet(ss,sheet="repairs_w08b_dedup",col_names=FALSE,col_types="c"))
+  if(nrow(raw)){
+    if(ncol(raw)!=length(fields))stop("Abstract repair sheet has unexpected column count: ",ncol(raw))
+    first<-as.character(unlist(raw[1L,,drop=FALSE],use.names=FALSE))
+    names(raw)<-fields
+    if(identical(first,fields))raw<-raw[-1L,,drop=FALSE]
+    else if(!grepl("^[0-9a-f]{64}$",first[[1L]]))stop("Unrecognised repair sheet header; export denied")
+    else message("Recovering headerless repair sheet using verified writer field order")
+    repairs<-normalise_repair_sheet(raw,q,sha)
+  }
+}
+cat("PASS: repair registry validated; active queue repairs=",nrow(repairs),"\n",sep="")
+
 stage <- tempfile("w08b_private_")
 dir.create(stage)
 on.exit(unlink(stage,recursive=TRUE),add=TRUE)
