@@ -1,9 +1,9 @@
 {
   "schema": "w08b-review-provenance-v1",
-  "queue_sha256": "c64c116e013dc99aeac801fd0ceb068f3309c6454c0d22a8b029339431a5c479",
-  "batch_id": "w08b-citation-dedup-c64c116e013d",
-  "dedup_run": "40198092478",
-  "bib_run": "40182796865",
-  "previous_w01_pointer": "docs/deduplication/zenodo/run-39990028078.json",
-  "previous_w02_pointer": "docs/enrichment/zenodo/run-40000668150.json"
+  "queue_sha256": "3ff9bf6377e1d433523109742b11020d8c5f71a79c08fb0907635990e6c31717",
+  "batch_id": "w08b-citation-dedup-3ff9bf6377e1",
+  "dedup_run": "46185246146",
+  "bib_run": "46185246146",
+  "previous_w01_pointer": "docs/deduplication/zenodo/run-45459473670.json",
+  "previous_w02_pointer": "docs/enrichment/zenodo/run-45886317416.json"
 }
