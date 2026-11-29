@@ -4,6 +4,8 @@ on:
     secrets:
       ZENODO_ACCESS_TOKEN:
         required: true
+      LEM_GOOGLE_SERVICE_ACCOUNT_JSON:
+        required: false
   workflow_dispatch:
   push:
     branches: [workflow01-final-architecture]
@@ -29,7 +31,7 @@ jobs:
           use-public-rspm: true
       - name: Install existing W01 and W08b dependencies
         shell: Rscript {0}
-        run: install.packages(c('data.table','jsonlite','digest','httr2','stringi','readr'))
+        run: install.packages(c('data.table','jsonlite','digest','httr2','stringi','readr','googlesheets4'))
       - name: Resolve immutable W08b handoff inputs
         shell: Rscript {0}
         run: |
@@ -165,6 +167,9 @@ jobs:
               docs/current_run/current_run_status.json "$STATE" "$GITHUB_RUN_ID"
             git add "$STATE"
           fi
+          mkdir -p docs/workflow08b/resolved_queues
+          jq -n --arg sha "$W08B_QUEUE_SHA" --arg batch "$(jq -er .batch_id docs/workflow08b/.run_canonical_handoff)" --arg archive "$W08B_REVIEW_ZENODO" --arg run "$GITHUB_RUN_ID" --arg output "$(jq -er .canonical_jsonl_sha256 "$POINTER")" '{queue_sha256:$sha,batch_id:$batch,review_zenodo_id:$archive,w01_run_id:$run,canonical_sha256:$output,status:"resolved"}' > "docs/workflow08b/resolved_queues/$W08B_QUEUE_SHA.json"
+          git add "docs/workflow08b/resolved_queues/$W08B_QUEUE_SHA.json"
           git commit -m "W08b: publish W01-compatible incremental handoff $GITHUB_RUN_ID"
           git pull --rebase origin workflow01-final-architecture
           git push origin HEAD:workflow01-final-architecture
@@ -173,6 +178,12 @@ jobs:
             -f workflow01_pointer_path="$POINTER" \
             -f previous_workflow02_pointer_path="$W08B_PREV_W02"
           echo "PASS: dispatched existing batched W02 using authoritative incremental W01 pointer $POINTER"
+      - name: Notify Shiny that this exact queue has been consumed
+        env:
+          LEM_GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.LEM_GOOGLE_SERVICE_ACCOUNT_JSON }}
+          LEM_GOOGLE_SHEET_ID: '1e9-V67-8lwPO6YBqeGJWn-SFanWSze5Gi2ToKR4bXvA'
+        run: |
+          Rscript -e 'source("scripts/workflow08b/queue_lifecycle.R"); z<-jsonlite::fromJSON(file.path("docs/workflow08b/resolved_queues",paste0(Sys.getenv("W08B_QUEUE_SHA"),".json"))); id<-list(batch=z$batch_id,sha=z$queue_sha256); stopifnot(queue_consumed(id)); p<-tempfile(); writeLines(Sys.getenv("LEM_GOOGLE_SERVICE_ACCOUNT_JSON"),p); Sys.chmod(p,"0600"); googlesheets4::gs4_auth(path=p,cache=FALSE); queue_event(Sys.getenv("LEM_GOOGLE_SHEET_ID"),id,"consumed",z$review_zenodo_id,z$w01_run_id,z$canonical_sha256); unlink(p)'
       - name: Preserve non-sensitive W01 canonical handoff receipt
         if: always()
         uses: actions/upload-artifact@v4
