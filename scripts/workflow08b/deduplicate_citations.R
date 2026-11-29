@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # W08b-only conservative deterministic deduplication. No fuzzy pair generation.
 # Usage: Rscript scripts/workflow08b/deduplicate_citations.R lens.jsonl openalex.jsonl historical_w01.jsonl lens_edges.csv openalex_edges.csv out_dir
-suppressPackageStartupMessages({library(jsonlite);library(data.table);library(stringi)})
+suppressPackageStartupMessages({library(jsonlite);library(data.table);library(stringi);library(xml2)})
 `%||%`<-function(x,y)if(is.null(x))y else x
 
 a<-commandArgs(trailingOnly=TRUE)
@@ -9,7 +9,37 @@ if(length(a)!=6L)stop("Expected lens, openalex, historical W01, Lens edges, Open
 for(p in a[1:5])if(!file.exists(p))stop("Missing source: ",p)
 dir.create(a[[6]],recursive=TRUE,showWarnings=FALSE)
 scalar<-function(z){v<-unlist(z,use.names=FALSE);if(!length(v))return("");v<-trimws(as.character(v[[1]]));if(is.na(v))"" else v}
-norm<-function(x){if(!nzchar(x))return("");v<-stri_trans_nfkc(x);v<-stri_trans_tolower(v);v<-gsub("[[:punct:]]+"," ",v,perl=TRUE);gsub("\\s+"," ",trimws(v),perl=TRUE)}
+norm<-function(x){
+ if(!nzchar(x))return("")
+ # Parse only strings containing markup or entities; leave ordinary text untouched.
+ if(grepl("<[A-Za-z/!][^>]*>|&(?:#[0-9]+|#x[0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]+);",x,perl=TRUE)){
+  doc<-tryCatch(suppressWarnings(xml2::read_html(paste0("<div>",x,"</div>"),
+    options=c("RECOVER","NOERROR","NOWARNING","NONET"))),error=function(e)NULL)
+  if(!is.null(doc)){
+   node<-xml2::xml_find_first(doc,".//div")
+   if(!inherits(node,"xml_missing")){
+    xml2::xml_remove(xml2::xml_find_all(node,".//script|.//style"))
+    x<-xml2::xml_text(node)
+   }
+  }
+ }
+ v<-stri_trans_tolower(stri_trans_nfkc(x))
+ v<-stri_replace_all_regex(v,"[\\p{P}\\p{S}\\p{Z}\\s]+"," ")
+ trimws(stri_replace_all_regex(v,"\\s+"," "))
+}
+safe_abstract<-function(ab){
+ if(nchar(ab,type="chars")<250L||stri_count_words(ab)<40L)return("")
+ # Explicit repository boilerplate, including the HAL and Western cases.
+ boilerplate<-paste(c("hal is a multi disciplinary open access archive",
+   "hal is a multidisciplinary open access archive",
+   "western university.*institutional repository",
+   "institutional repository.*western university",
+   "this .* is brought to you for free and open access",
+   "this .* has been accepted for inclusion.*repository",
+   "this .* is available at.*institutional repository"),collapse="|")
+ if(grepl(boilerplate,ab,perl=TRUE))return("")
+ ab
+}
 ndoi<-function(x){x<-tolower(trimws(x));sub("^doi:[[:space:]]*","",sub("^https?://(dx[.])?doi[.]org/","",x))}
 year<-function(x){v<-suppressWarnings(as.integer(x));if(length(v)!=1L||is.na(v))NA_integer_ else v}
 extract_author<-function(x){
@@ -34,7 +64,7 @@ ingest<-function(path,provider){
    ab<-norm(scalar(can$abstract))
    ti<-norm(scalar(can$title))
    # Short/shared boilerplate is not an identity signal.
-   safe_ab<-if(nchar(ab,type="chars")>=120L&&length(strsplit(ab," ",fixed=TRUE)[[1]])>=20L)ab else ""
+   safe_ab<-safe_abstract(ab)
    records[[n]]<<-data.table(idx=n,provider=provider,provider_id=sid,
       candidate_key=paste0(provider,":",sid),doi=ndoi(scalar(can$doi%||%z$sidecar_identity$doi)),
       title=ti,abstract=safe_ab,year=year(scalar(can$year)),author=extract_author(can$authors))
@@ -60,7 +90,8 @@ repeat{
   add("doi",ndoi(scalar(ca$doi)))
   title<-norm(scalar(ca$title));ab<-norm(scalar(ca$abstract))
   if(nzchar(title))add("title",title)
-  if(nchar(ab)>=120L&&length(strsplit(ab," ",fixed=TRUE)[[1]])>=20L)add("abstract",ab)
+  ab<-safe_abstract(ab)
+  if(nzchar(ab))add("abstract",ab)
   for(m in z$manifestations%||%list()){
    add("doi",ndoi(scalar(m$doi)))
    src<-scalar(m$source)
@@ -77,6 +108,18 @@ repeat{
 }
 close(con)
 h<-unique(rbindlist(hist,fill=TRUE))
+# Shared exact abstracts cannot independently link incompatible titles.
+# Apply the same restriction to incoming and historical records.
+# Missing titles do not establish corroboration.
+ht<-h[kind=="title",.(w01_record_id,title=identity_key)]
+ha<-merge(h[kind=="abstract",.(w01_record_id,abstract=identity_key)],ht,
+ by="w01_record_id",all.x=TRUE)
+ak<-unique(rbindlist(list(d[nzchar(abstract),.(abstract,title)],ha[,.(abstract,title)])))
+blocked_abstracts<-ak[,.(titles=uniqueN(title[!is.na(title)&nzchar(title)]),
+ missing_title=any(is.na(title)|!nzchar(title))),by=abstract][titles>1L|missing_title,abstract]
+d[abstract%in%blocked_abstracts,abstract:=""]
+h<-h[!(kind=="abstract"&identity_key%in%blocked_abstracts)]
+
 # Ambiguous historical matches are held for targeted inspection, never assigned at random.
 q<-rbindlist(list(
  d[nzchar(doi),.(idx,kind="doi",identity_key=doi)],
@@ -151,6 +194,7 @@ summary<-list(schema="w08b-deterministic-dedup-v1",historical_w01_records=hn,
  historical_clusters=uniqueN(d[status=="existing_w01",cluster]),
  ambiguous_clusters=uniqueN(d[status=="ambiguous_historical",cluster]),
  merge_decisions=length(reason),conflicts=length(conflicts),candidate_handoff_authorised=FALSE,
+ suppressed_shared_abstract_keys=length(blocked_abstracts),
  methods=c("provider_id","doi","normalised_exact_title","normalised_exact_abstract"),
  fuzzy_pairs_generated=FALSE,llm_calls=0L)
 writeLines(toJSON(summary,pretty=TRUE,auto_unbox=TRUE),file.path(a[[6]],"summary.json"))
