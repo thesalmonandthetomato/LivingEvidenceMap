@@ -182,6 +182,12 @@ jobs:
             }
           '
           git add docs/workflow08b/review_provenance.json
+          # Report unique new clusters, not provider hits. A reporting issue must not prevent handoff.
+          if Rscript scripts/workflow08b/write_citation_kpis.R provisional "$RUNNER_TEMP/dedup/summary.json" "$DEDUP_RUN"; then
+            git add docs/workflow08b/kpis/
+          else
+            echo "::warning::W08b provisional citation KPI unavailable; queue handoff unaffected"
+          fi
           if test -s "$RUNNER_TEMP/w08b_shiny/empty_review_receipt.json"; then
             git add docs/workflow08b/.run_canonical_handoff
           fi
