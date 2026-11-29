@@ -88,22 +88,9 @@ batch<-paste0("w08b-citation-dedup-",substr(sha,1L,12L))
 queue<-data.frame(batch_id=batch,queue_sha256=sha,case_index=as.character(seq_along(rows)),
  review_case_id=ids,case_json=unlist(rows,use.names=FALSE),stringsAsFactors=FALSE)
 write.csv(queue,file.path(out,"w08b_review_queue.csv"),row.names=FALSE,na="")
-tabs<-sheet_names(sheet_id)
+source("scripts/workflow08b/queue_lifecycle.R")
+install_queue(sheet_id,queue)
 qtab<-"queue_w08b_dedup_active";dtab<-"decisions_w08b_dedup"
-if(qtab%in%tabs){
- prior<-read_sheet(sheet_id,sheet=qtab,col_types="c")
- if(nrow(prior)){
-  if(!"queue_sha256"%in%names(prior) || !all(prior$queue_sha256==sha))
-   stop("A different W08b review queue exists; refusing destructive replacement")
-  message("PASS: same W08b review queue already installed")
- }else sheet_write(queue,ss=sheet_id,sheet=qtab)
-}else sheet_write(queue,ss=sheet_id,sheet=qtab)
-if(!dtab%in%sheet_names(sheet_id)){
- blank<-data.frame(decision_id=character(),review_case_id=character(),decision=character(),
-  target_w01_id=character(),rationale=character(),reviewer=character(),
-  decided_at_utc=character(),queue_sha256=character())
- sheet_write(blank,ss=sheet_id,sheet=dtab)
-}
 writeLines(toJSON(list(schema="w08b-human-review-queue-v1",batch_id=batch,queue_sha256=sha,
  case_count=length(groups),shiny_queue_tab=qtab,shiny_decision_tab=dtab,
  historical_candidates=length(history_ids),status="published_to_shiny"),
