@@ -166,6 +166,11 @@ jobs:
             Rscript scripts/workflow08b/mark_supplemental_w01.R \
               docs/current_run/current_run_status.json "$STATE" "$GITHUB_RUN_ID"
             git add "$STATE"
+            if Rscript scripts/workflow08b/write_citation_kpis.R dedup "$RUNNER_TEMP/w08b_adapted/adapter_manifest.json" "$W08B_PREV_W01"; then
+              git add docs/workflow08b/kpis/
+            else
+              echo "::warning::W08b final candidate KPI unavailable; canonical handoff unaffected"
+            fi
           fi
           mkdir -p docs/workflow08b/resolved_queues
           jq -n --arg sha "$W08B_QUEUE_SHA" --arg batch "$(jq -er .batch_id docs/workflow08b/.run_canonical_handoff)" --arg archive "$W08B_REVIEW_ZENODO" --arg run "$GITHUB_RUN_ID" --arg output "$(jq -er .canonical_jsonl_sha256 "$POINTER")" '{queue_sha256:$sha,batch_id:$batch,review_zenodo_id:$archive,w01_run_id:$run,canonical_sha256:$output,status:"resolved"}' > "docs/workflow08b/resolved_queues/$W08B_QUEUE_SHA.json"
