@@ -6,6 +6,7 @@ on:
       - '.github/workflows/workflow08b_validate_monthly_routing.yml'
       - 'scripts/workflow08b/test_processing_baseline.R'
       - 'scripts/workflow08b/test_handoff_recovery.R'
+      - 'scripts/workflow08b/test_monthly_pipeline_simulation.R'
       - '.github/workflows/workflow_07_production.yml'
       - 'scripts/workflow08b/resolve_previous_checkpoint.R'
       - 'scripts/workflow08b/test_w01_source_snapshot.R'
@@ -63,6 +64,7 @@ jobs:
       - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2"))'
       - run: Rscript scripts/workflow08b/test_processing_baseline.R
       - run: Rscript scripts/workflow08b/test_handoff_recovery.R
+      - run: Rscript scripts/workflow08b/test_monthly_pipeline_simulation.R
       - run: Rscript scripts/workflow08b/test_w01_source_snapshot.R
       - run: Rscript tests/test_workflow08b_text_identity.R
       - run: Rscript tests/test_workflow01_abstract_selection.R
