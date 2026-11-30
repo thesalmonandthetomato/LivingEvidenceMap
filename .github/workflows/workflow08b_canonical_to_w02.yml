@@ -165,7 +165,7 @@ jobs:
             STATE="docs/workflow08b/routing/$UPDATE_ID.json"
             Rscript scripts/workflow08b/mark_supplemental_w01.R \
               docs/current_run/current_run_status.json "$STATE" "$GITHUB_RUN_ID"
-            git add "$STATE"
+            git add "$STATE" docs/workflow08b/processing_baselines/
             if Rscript scripts/workflow08b/write_citation_kpis.R dedup "$RUNNER_TEMP/w08b_adapted/adapter_manifest.json" "$W08B_PREV_W01"; then
               git add docs/workflow08b/kpis/
             else
