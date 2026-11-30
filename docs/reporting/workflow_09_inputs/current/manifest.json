@@ -1,6 +1,6 @@
 {
   "schema": "living-evidence-map-workflow09-input-manifest-v1",
-  "generated_at_utc": "2026-11-30T15:46:26Z",
+  "generated_at_utc": "2026-11-30T17:35:02Z",
   "stages": [
     {
       "stage": "W00",
@@ -39,7 +39,7 @@
     },
     {
       "stage": "W07",
-      "source_run_id": "45989191441",
+      "source_run_id": "46429230011",
       "file": "w07_summary.json"
     },
     {
@@ -112,7 +112,7 @@
     {
       "file": "w07_summary.json",
       "bytes": 600,
-      "sha256": "1d83072b25220895f5bf8c851941ea5aa3344c377363b4829bf7d2cafbf6a684"
+      "sha256": "f5fd455bec23f2768335c57d7bf5813944b7d3a90513de762abc4e5dba750723"
     },
     {
       "file": "w08_source_intersections.csv",
