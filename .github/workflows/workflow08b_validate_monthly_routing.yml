@@ -4,6 +4,11 @@ on:
     branches: [workflow01-final-architecture]
     paths:
       - '.github/workflows/workflow08b_validate_monthly_routing.yml'
+      - 'scripts/workflow08b/test_processing_baseline.R'
+      - 'scripts/workflow08b/resolve_processing_baseline.R'
+      - 'scripts/workflow08b/pin_processing_baseline.R'
+      - 'scripts/workflow08b/mark_supplemental_w01.R'
+      - 'scripts/workflow08b/w04_citation_policy.R'
       - 'scripts/workflow08b/route_after_w08.R'
       - 'scripts/workflow08b/record_routing_event.R'
       - 'tests/test_workflow08b_monthly_routing.R'
@@ -50,6 +55,7 @@ jobs:
           r-version: release
           use-public-rspm: true
       - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2"))'
+      - run: Rscript scripts/workflow08b/test_processing_baseline.R
       - run: Rscript tests/test_workflow08b_text_identity.R
       - run: Rscript tests/test_workflow01_abstract_selection.R
       - run: Rscript tests/test_workflow08b_citation_kpis.R
