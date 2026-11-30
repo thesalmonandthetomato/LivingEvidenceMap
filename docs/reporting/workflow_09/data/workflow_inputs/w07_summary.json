@@ -1,18 +1,18 @@
 {
   "schema": "living-evidence-map-workflow09-stage-summary-v1",
   "stage": "W07",
-  "source_run_id": "40649939237",
-  "update_id": "w08b-citation-run-40191412234",
-  "generated_at_utc": "2026-10-28T07:27:51Z",
-  "pointer_path": "docs/workflow07/zenodo/run-40649939237.json",
-  "pointer_sha256": "10aa0eec5406286b344391195070bd71a3cde959910406e7d80ef24830ca1cea",
+  "source_run_id": "46429230011",
+  "update_id": "w00-run-45130154568",
+  "generated_at_utc": "2026-11-30T17:35:01Z",
+  "pointer_path": "docs/workflow07/zenodo/run-46429230011.json",
+  "pointer_sha256": "0f7d69a18c32e346363b71333ebcb178316e8f63f355880291a5368dadb91e65",
   "status": "complete",
   "metrics": {
-    "records": 28144,
-    "raw_topic_assignments": 79431,
-    "zero_topic_records": 515,
-    "included_uncoded_records": 311,
-    "late_automatic_exclusions": 156,
-    "human_adjudication_records": 48
+    "records": 29919,
+    "raw_topic_assignments": 85012,
+    "zero_topic_records": 542,
+    "included_uncoded_records": 323,
+    "late_automatic_exclusions": 167,
+    "human_adjudication_records": 52
   }
 }
