@@ -1,0 +1,82 @@
+name: W08b November screening reconciliation dry run
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: [.github/workflows/workflow08b_reconcile_november.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w08b-recovery-preflight
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: r-lib/actions/setup-r@v2
+      - run: Rscript -e 'install.packages(c("jsonlite","digest","httr2"))'
+      - name: Restore immutable inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p source/{final,prepared,backup,prior}
+          gh run download 46310197791 --name workflow04-production-46310197791 --dir source/final
+          gh run download 46310197791 --name workflow04-prepared-46310197791 --dir source/prepared
+          gh run download 46403925908 --name w08b-recovery-preflight-46403925908 --dir source/backup
+          P=$(Rscript scripts/workflow08b/resolve_processing_baseline.R workflow04_pointer)
+          Rscript scripts/updater/workflow_04_restore_state_from_zenodo.R --pointer "$P" --output-dir source/prior
+          export PRIOR=$(find source/prior -name workflow04_final_screening_layer.jsonl -print -quit)
+          test -s "$PRIOR"
+          Rscript -e 'p<-jsonlite::fromJSON("docs/workflow04/zenodo/run-45968696491.json");stopifnot(identical(digest::digest(file=Sys.getenv("PRIOR"),algo="sha256",serialize=FALSE),p$workflow04_final_screening_layer_sha256))'
+          cp "$PRIOR" source/prior_layer.jsonl
+      - name: Determine legitimate incremental workload using existing scientific policy
+        run: |
+          Rscript scripts/updater/workflow_04_prepare_incremental.R --canonical source/prepared/inputs/current/canonical_lean.jsonl --workflow03-status source/prepared/inputs/current/publication_status.jsonl --prior-workflow04 source/prior_layer.jsonl --output-dir corrected_prepare
+      - name: Reconcile existing decisions and produce audit only
+        shell: Rscript {0}
+        run: |
+          library(jsonlite)
+          library(digest)
+          readj<-function(p)lapply(readLines(p,warn=FALSE),fromJSON,simplifyVector=FALSE)
+          sha<-function(p)digest(file=p,algo="sha256",serialize=FALSE)
+          oldpath<-"source/final/workflow04_final/workflow04_final_screening_layer.jsonl"
+          old<-readj(oldpath)
+          ids<-vapply(old,function(z)z$record_id,character(1))
+          stopifnot(!anyDuplicated(ids))
+          prep<-fromJSON("corrected_prepare/prepare_manifest.json")
+          receipt<-fromJSON("docs/workflow08b/w04_reductions/46310197791.json")
+          stopifnot(identical(sha(oldpath),receipt$source_layer_sha256))
+          fresh<-readLines("corrected_prepare/screen_queue_record_ids.txt")
+          reuse<-readLines("corrected_prepare/reused_record_ids.txt")
+          stopifnot(!anyDuplicated(c(fresh,reuse)),setequal(c(fresh,reuse),ids))
+          historic<-read.csv("source/prepared/outputs/workflow04_prepare/screen_queue_manifest.csv",colClasses="character")
+          expected<-read.csv("corrected_prepare/screen_queue_manifest.csv",colClasses="character")
+          stopifnot(!anyDuplicated(historic$record_id),!anyDuplicated(expected$record_id))
+          matched<-match(fresh,historic$record_id)
+          valid<-!is.na(matched)&expected$screening_input_sha256==historic$screening_input_sha256[matched]
+          valid[is.na(valid)]<-FALSE
+          backup<-fromJSON("source/backup/receipt.json")
+          stopifnot(identical(sha("source/backup/shiny-w04-state.rds"),backup$backup_sha256))
+          b<-readRDS("source/backup/shiny-w04-state.rds")
+          q<-b[["queue_w04_resolution_active"]]
+          qids<-vapply(lapply(q$case_json,fromJSON,simplifyVector=FALSE),function(z)z$record_id,character(1))
+          d<-b[["decisions_w04_resolution"]]
+          e<-b[["w04_resolution_abstract_edits"]]
+          d<-d[which(d$queue_sha256==receipt$reduced_queue_sha256),]
+          e<-e[which(e$queue_sha256==receipt$reduced_queue_sha256),]
+          stopifnot(all(d$record_id%in%qids),all(e$record_id%in%qids))
+          dir.create("audit")
+          write_json(list(status="PASS",eligible=length(ids),legitimate_screening=length(fresh),reused=length(reuse),valid_existing_paid_results=sum(valid),missing_or_mismatched_paid_results=sum(!valid),redundantly_screened_records=length(setdiff(historic$record_id,fresh)),active_queue_records=length(qids),queue_records_now_reusable=sum(qids%in%reuse),saved_decision_records=length(unique(d$record_id)),saved_edit_records=length(unique(e$record_id)),saved_decisions_on_reusable_records=length(intersect(d$record_id,reuse)),saved_edits_on_reusable_records=length(intersect(e$record_id,reuse))),"audit/receipt.json",auto_unbox=TRUE,pretty=TRUE)
+          cat(readLines("audit/receipt.json"),sep="\n")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w08b-november-reconciliation-audit
+          path: audit/
+          if-no-files-found: error
