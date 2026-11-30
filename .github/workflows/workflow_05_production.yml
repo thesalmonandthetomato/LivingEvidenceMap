@@ -285,10 +285,10 @@ jobs:
             test -n "$W02_RUN"
             CURRENT_LEAN="docs/compaction/zenodo/run-$W02_RUN.json"
           fi
-          PRIOR_W06="$(Rscript -e 'x<-jsonlite::fromJSON("docs/current_run/current_run_status.json",simplifyVector=FALSE);cat(as.character(x$baseline$workflow06_pointer))')"
-          PRIOR_W04="$(Rscript -e 'x<-jsonlite::fromJSON("docs/current_run/current_run_status.json",simplifyVector=FALSE);cat(as.character(x$baseline$workflow04_pointer))')"
-          PRIOR_LEAN="$(Rscript -e 'x<-jsonlite::fromJSON("docs/current_run/current_run_status.json",simplifyVector=FALSE);cat(as.character(x$baseline$lean_pointer))')"
-          PRIOR_W07="$(Rscript -e 'x<-jsonlite::fromJSON("docs/current_run/current_run_status.json",simplifyVector=FALSE);cat(as.character(x$baseline$workflow07_pointer))')"
+          PRIOR_W06="$(Rscript scripts/workflow08b/resolve_processing_baseline.R workflow06_pointer)"
+          PRIOR_W04="$(Rscript scripts/workflow08b/resolve_processing_baseline.R workflow04_pointer)"
+          PRIOR_LEAN="$(Rscript scripts/workflow08b/resolve_processing_baseline.R lean_pointer)"
+          PRIOR_W07="$(Rscript scripts/workflow08b/resolve_processing_baseline.R workflow07_pointer)"
           for p in "$CURRENT_LEAN" "$PRIOR_W06" "$PRIOR_W04" "$PRIOR_LEAN" "$PRIOR_W07"; do
             test -n "$p"
             test -s "$p"
