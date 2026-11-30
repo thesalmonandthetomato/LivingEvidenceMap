@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: r-lib/actions/setup-r@v2
-      - run: Rscript -e 'install.packages(c("jsonlite","digest","httr2","googlesheets4"))'
+      - run: Rscript -e 'install.packages(c("jsonlite","digest","httr2","googlesheets4","readr"))'
       - name: Download validated reconstruction and transition plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,7 +38,7 @@ jobs:
           chmod 600 "$RUNNER_TEMP/credential.json"
           echo "LEM_GOOGLE_SERVICE_ACCOUNT_JSON=$RUNNER_TEMP/credential.json" >> "$GITHUB_ENV"
           echo "LEM_GOOGLE_SHEET_ID=1e9-V67-8lwPO6YBqeGJWn-SFanWSze5Gi2ToKR4bXvA" >> "$GITHUB_ENV"
-      - name: Migrate human decisions and edits before publishing replacement queue
+      - name: Verify already published queue and preserved human work without writing
         shell: Rscript {0}
         run: |
           library(googlesheets4)
@@ -49,53 +49,30 @@ jobs:
           a<-fromJSON("recovery/receipt.json")
           stopifnot(identical(digest(file="recovery/transition.rds",algo="sha256",serialize=FALSE),a$transition_sha256))
           t<-readRDS("recovery/transition.rds")
-          tabs<-names(t$live)
-          current<-setNames(lapply(tabs,function(tab)read_sheet(ss,sheet=tab,col_types="c")),tabs)
-          stopifnot(identical(current[[tabs[1]]],t$live[[tabs[1]]]))
-          for(tab in tabs[-1]){
-            old<-current[[tab]][which(current[[tab]]$queue_sha256==t$oldsha),,drop=FALSE]
-            before<-t$live[[tab]][which(t$live[[tab]]$queue_sha256==t$oldsha),,drop=FALSE]
-            stopifnot(identical(old,before))
-          }
-          norm<-function(v){v<-as.character(v);v[is.na(v)]<-"";v}
-          migrate<-function(tab,x,key){
-            if(!nrow(x))return(invisible(NULL))
-            stopifnot(identical(names(x),names(current[[tab]])))
-            pending<-x[!x[[key]]%in%current[[tab]][[key]],,drop=FALSE]
-            pending<-as.data.frame(lapply(pending,function(v)unname(as.character(v))),stringsAsFactors=FALSE,check.names=FALSE)
-            rownames(pending)<-NULL
-            if(nrow(pending))sheet_append(ss,pending,sheet=tab)
+          q<-read_sheet(ss,sheet="queue_w04_resolution_active",col_types="c")
+          q<-q[order(as.integer(q$case_index)),]
+          stopifnot(nrow(q)==a$unresolved,all(q$queue_sha256==t$newsha),all(q$batch_id==t$newbatch),all(q$source_run_id=="46412821213"))
+          stopifnot(identical(as.character(q$case_json),readLines("outputs/workflow04_resolution/workflow04_resolution_queue.jsonl",warn=FALSE)))
+          norm<-function(v){v<-unname(as.character(v));v[is.na(v)]<-"";v}
+          verify<-function(tab,x,key){
             v<-read_sheet(ss,sheet=tab,col_types="c")
             m<-match(x[[key]],v[[key]])
             stopifnot(!anyNA(m),!anyDuplicated(v[[key]][v[[key]]%in%x[[key]]]))
             for(n in names(x))stopifnot(identical(norm(x[[n]]),norm(v[[n]][m])))
-            cat("PASS: migrated",nrow(x),"rows into",tab,"\n")
           }
-          migrate(tabs[2],t$migration$decisions,"decision_id")
-          migrate(tabs[3],t$migration$edits,"edit_id")
-          stopifnot(identical(read_sheet(ss,sheet=tabs[1],col_types="c"),t$live[[tabs[1]]]))
-          # Ensure the old human histories have not changed during migration.
-          for(tab in tabs[-1]){
-            v<-read_sheet(ss,sheet=tab,col_types="c")
-            old<-v[which(v$queue_sha256==t$oldsha),,drop=FALSE]
-            before<-t$live[[tab]]
-            before<-before[which(before$queue_sha256==t$oldsha),,drop=FALSE]
-            stopifnot(identical(old,before))
-          }
-      - name: Publish verified corrected queue
-        run: |
-          set -euo pipefail
-          Rscript scripts/updater/workflow_04_publish_resolution_queue_to_shiny.R --queue outputs/workflow04_resolution/workflow04_resolution_queue.jsonl --manifest outputs/workflow04_resolution/workflow04_resolution_queue_manifest.json --highlight-terms user_input/workflow04_screening_highlight_terms.csv --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" --receipt recovery/publish_receipt.json
-          BATCH=$(jq -er .batch_id recovery/publish_receipt.json)
-          SHA=$(jq -er .queue_sha256 recovery/publish_receipt.json)
-          Rscript scripts/updater/workflow_shiny_batch_status.R --stage 04 --batch-id "$BATCH" --queue-sha256 "$SHA" --status published --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" --workflow-run-id "$GITHUB_RUN_ID" --source-run-id "46412821213" --message "Corrected November screening; existing human work migrated; resume with standard W04 handoff."
+          verify("decisions_w04_resolution",t$migration$decisions,"decision_id")
+          verify("w04_resolution_abstract_edits",t$migration$edits,"edit_id")
+          b<-read_sheet(ss,sheet="workflow_batch_status",col_types="c")
+          stopifnot(any(b$batch_id==t$newbatch & b$queue_sha256==t$newsha & b$status=="published",na.rm=TRUE))
+          write_json(list(status="PASS",source_run_id="46412821213",batch_id=t$newbatch,queue_sha256=t$newsha,records=nrow(q)), "recovery/publish_receipt.json",auto_unbox=TRUE,pretty=TRUE)
+          cat("PASS: corrected live queue and all migrated human contributions verified; no queue writes\n")
       - name: Register corrected W04 waiting status
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git pull --rebase origin workflow01-final-architecture
-          Rscript -e 's<-jsonlite::fromJSON("docs/current_run/current_run_status.json");stopifnot(s$update_id=="w00-run-45130154568",as.character(s$workflow_runs$W04)=="46310197791")'
+          Rscript -e 's<-jsonlite::fromJSON("docs/current_run/current_run_status.json");stopifnot(s$update_id=="w00-run-45130154568",as.character(s$workflow_runs$W04)%in%c("46310197791","46412821213"))'
           GITHUB_RUN_ID=46412821213 Rscript scripts/updater/workflow_current_run_status_observer.R --force-stage W04 --stage-status waiting_human
           Rscript scripts/updater/workflow_current_run_status_to_shiny.R --status docs/current_run/current_run_status.json --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON"
           mkdir -p docs/workflow08b/recovery
