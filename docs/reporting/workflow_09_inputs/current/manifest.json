@@ -1,6 +1,6 @@
 {
   "schema": "living-evidence-map-workflow09-input-manifest-v1",
-  "generated_at_utc": "2026-11-30T17:35:02Z",
+  "generated_at_utc": "2026-11-30T20:16:53Z",
   "stages": [
     {
       "stage": "W00",
@@ -9,7 +9,7 @@
     },
     {
       "stage": "W01",
-      "source_run_id": "45459473670",
+      "source_run_id": "46272808147",
       "file": "w01_summary.json"
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "stage": "W08",
-      "source_run_id": "45999469513",
+      "source_run_id": "46479930999",
       "file": "w08_summary.json"
     }
   ],
@@ -57,32 +57,32 @@
     {
       "file": "w00_summary.json",
       "bytes": 594,
-      "sha256": "3141d99536214413792a82e0a32792d45e116fd41595e7f55ee18551ecd73879"
+      "sha256": "d5a67be2dfb3dd1bd5e6cb53f27cd3f0fc80e65308f73bd106ee0eb030a7a3a0"
     },
     {
       "file": "w01_source_intersections.csv",
-      "bytes": 24775,
-      "sha256": "b43d904505a9465b19019b4df2fe47c780ee6cdcd5417f52833f852b9791117f"
+      "bytes": 24482,
+      "sha256": "a6d0f96f114b2bebe41696b13a0f1857c3c171cf917fba6c0ba94c04da66c3c8"
     },
     {
       "file": "w01_source_manifest.json",
-      "bytes": 796,
-      "sha256": "4c8d55f9c34ee8405e22532abec5e0ef24fd19c291b492fab704302bd5c5db84"
+      "bytes": 797,
+      "sha256": "d94e59899ea4a9a01893109e07563e2652418fc4eef59f63f59fc4788f81624c"
     },
     {
       "file": "w01_source_membership.csv",
-      "bytes": 3855432,
-      "sha256": "b83664f6fd646434a0874dcb398f4141194ec945132e87356751b161b36cd414"
+      "bytes": 4538326,
+      "sha256": "f9cc852be63498651b8acdba8f31d8b7e48e99cfd45f7181363ba2cf6fbdbb5a"
     },
     {
       "file": "w01_source_summary.csv",
       "bytes": 1205,
-      "sha256": "347881d231cf0b14950ebb9ed570ae15c4802646bcf81c927865569324227966"
+      "sha256": "85befaeb5458872891687409526c662d974d9bb81bce654cdeee964d2de42089"
     },
     {
       "file": "w01_summary.json",
-      "bytes": 595,
-      "sha256": "eabb14fa95982a273ff46dd9db6a1fb987ae12b4e104e814eaeb47d8f3e96ae3"
+      "bytes": 597,
+      "sha256": "5747d0721343b39230802ac702d2b755c113900769b4459c270b15557acdf165"
     },
     {
       "file": "w02_summary.json",
@@ -116,23 +116,23 @@
     },
     {
       "file": "w08_source_intersections.csv",
-      "bytes": 20802,
-      "sha256": "d83cb43b66e766b97552efed50f68926c57ccc967eff67247b08b38b6d5368a9"
+      "bytes": 20666,
+      "sha256": "e3f0b4878a6bccc9b98285ea17f8b2e45d33982213034fea997fa7e504b4b709"
     },
     {
       "file": "w08_source_manifest.json",
       "bytes": 796,
-      "sha256": "0362c1a4ef02b185feff5cc074581a6960b5b38f7c1366d718c9c928c46d915b"
+      "sha256": "22c0ef5178db9d9e0da70ef1f74b5a6347d24dba2fce8e6ae6319917f2bd67c4"
     },
     {
       "file": "w08_source_summary.csv",
       "bytes": 1174,
-      "sha256": "1b25ace8b0262bf5813d1fb45a961891627a51626f4adb7362b575cf26e16438"
+      "sha256": "d890ec69bcf096ba5342111021f63e3c923702b027cb8fc9dd71c8fa1b59a08d"
     },
     {
       "file": "w08_summary.json",
-      "bytes": 834,
-      "sha256": "294851ca346f4c2c8683671494b11d947d55d6368821f380532a095fdbe2367c"
+      "bytes": 835,
+      "sha256": "ff4b471e88a4210ce25d8a3d9acb25bdcf11bac65a922fc70686a32878911e10"
     }
   ]
 }

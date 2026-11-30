@@ -1,16 +1,16 @@
 {
   "schema": "living-evidence-map-workflow09-source-snapshot-v2",
   "stage": "W01",
-  "source_run_id": "45459473670",
-  "canonical_records": 90995,
+  "source_run_id": "46272808147",
+  "canonical_records": 101229,
   "source_count": 21,
-  "intersection_count": 447,
-  "canonical_sha256": "33db919398a6a0ae560090551e90da4fdd5c53dd2674cb89d35fe8e14e520404",
+  "intersection_count": 439,
+  "canonical_sha256": "23a656092d4bcaa76e7e932ce4933b45167e356938e64fc9b300a25d000cc574",
   "source_summary_file": "w01_source_summary.csv",
-  "source_summary_sha256": "347881d231cf0b14950ebb9ed570ae15c4802646bcf81c927865569324227966",
+  "source_summary_sha256": "85befaeb5458872891687409526c662d974d9bb81bce654cdeee964d2de42089",
   "intersections_file": "w01_source_intersections.csv",
-  "intersections_sha256": "b43d904505a9465b19019b4df2fe47c780ee6cdcd5417f52833f852b9791117f",
+  "intersections_sha256": "a6d0f96f114b2bebe41696b13a0f1857c3c171cf917fba6c0ba94c04da66c3c8",
   "w01_source_membership_file": "w01_source_membership.csv",
-  "w01_source_membership_sha256": "b83664f6fd646434a0874dcb398f4141194ec945132e87356751b161b36cd414",
-  "generated_at_utc": "2026-11-24T22:13:39Z"
+  "w01_source_membership_sha256": "f9cc852be63498651b8acdba8f31d8b7e48e99cfd45f7181363ba2cf6fbdbb5a",
+  "generated_at_utc": "2026-11-30T20:16:36Z"
 }

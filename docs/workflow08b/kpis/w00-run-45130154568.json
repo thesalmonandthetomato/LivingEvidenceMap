@@ -8,6 +8,7 @@
   "new_candidates": 10234,
   "ambiguous_candidates": 0,
   "candidate_status": "final",
-  "included_articles": null,
-  "final_w08_run_id": null
+  "included_articles": 1349,
+  "final_w08_run_id": "46479930999",
+  "final_w08_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa"
 }
