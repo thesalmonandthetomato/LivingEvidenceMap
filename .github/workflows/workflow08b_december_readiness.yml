@@ -1,0 +1,37 @@
+name: W08b December acceptance (read-only)
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: [.github/workflows/workflow08b_december_readiness.yml, scripts/workflow08b/test_december_readiness.R]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("jsonlite","digest","httr2"))'
+      - name: Validate completed November release and simulate December baselines
+        run: Rscript scripts/workflow08b/test_december_readiness.R
+      - name: Read-only verify real previous-month checkpoint
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          Rscript scripts/workflow08b/resolve_previous_checkpoint.R docs/workflow08b/monthly_checkpoint_registry.json 2026-12 "$RUNNER_TEMP/previous.json"
+          jq -e '.previous_month=="2026-11" and .zenodo_record_id=="24628405" and .discovery_archive_sha256=="53b66c5db3c4e710ff8dacebf50151b6e1e12109a37273f78ead0f83535a489f" and .provider_calls_authorised==false' "$RUNNER_TEMP/previous.json"
+          W08B_EXPECTED_ARCHIVE_SHA="$(jq -er .discovery_archive_sha256 "$RUNNER_TEMP/previous.json")" Rscript scripts/workflow08b/restore_discovery.R 24628405 "$RUNNER_TEMP/previous"
+          Rscript -e 'library(jsonlite); p<-fromJSON(file.path(Sys.getenv("RUNNER_TEMP"),"previous.json")); root<-file.path(Sys.getenv("RUNNER_TEMP"),"previous"); stopifnot(file.exists(file.path(root,"lens_seed_status.jsonl")),file.exists(file.path(root,"openalex_seed_status.jsonl"))); count<-function(f){con<-file(f,"rt");on.exit(close(con)); n<-0L;repeat{z<-readLines(con,n=100000L,warn=FALSE);if(!length(z))break;n<-n+length(z)};n-1L};stopifnot(count(file.path(root,"merged/provider_candidate_ids.csv"))==p$previous_provider_candidates,count(file.path(root,"merged/citation_edges.csv"))==p$previous_direction_edges);cat("PASS: previous archive candidate and edge counts reconcile\n")'
+      - name: Lint production handoffs
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -shellcheck= .github/workflows/workflow08b_monthly_discovery.yml .github/workflows/workflow08b_monthly_preflight.yml .github/workflows/workflow_07_production.yml .github/workflows/workflow_10_dashboard.yml
