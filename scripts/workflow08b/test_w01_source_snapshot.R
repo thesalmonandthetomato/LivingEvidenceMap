@@ -1,0 +1,33 @@
+#!/usr/bin/env Rscript
+suppressPackageStartupMessages({library(jsonlite);library(digest)})
+source("scripts/workflow08b/validate_w01_source_snapshot.R")
+root<-tempfile("w01-source-snapshot-");dir.create(root)
+canonical<-file.path(root,"canonical.jsonl")
+records<-list(
+ list(identity=list(record_id="work-a"),manifestations=list(list(source="lens"),list(source="lens"),list(source="openalex"))),
+ list(identity=list(record_id="work-b"),manifestations=list(list(source="scopus"))),
+ list(identity=list(record_id="work-c"),manifestations=list(list(source="lens"))))
+writeLines(vapply(records,function(x)toJSON(x,auto_unbox=TRUE),character(1)),canonical)
+status<-file.path(root,"status.json")
+write_json(list(workflow_runs=list(W01="123"),search=list(search_date="2026-12-01")),status,auto_unbox=TRUE)
+ptr<-file.path(root,"pointer.json")
+p<-list(status="published",github_run_id="123",canonical_records=3L,
+ canonical_jsonl_sha256=digest(file=canonical,algo="sha256",serialize=FALSE))
+write_json(p,ptr,auto_unbox=TRUE)
+stopifnot(system2("Rscript",c("scripts/reporting/write_workflow09_source_snapshot.R",
+ "--stage","W01","--run-id","123","--canonical",shQuote(canonical),
+ "--status",shQuote(status),"--output-dir",shQuote(root)))==0L)
+stopifnot(validate_w01_source_snapshot(ptr,root))
+x<-read.csv(file.path(root,"w01_source_membership.csv"),colClasses="character")
+stopifnot(identical(x$record_id,c("work-a","work-b","work-c")),
+ identical(x$intersection_key,c("lens|openalex","scopus","lens")))
+s<-read.csv(file.path(root,"w01_source_summary.csv"))
+stopifnot(s$manifestations[s$source_code=="lens"]==3L,s$canonical_works[s$source_code=="lens"]==2L)
+err<-function()stopifnot(inherits(tryCatch(validate_w01_source_snapshot(ptr,root),error=identity),"error"))
+bad<-p;bad$github_run_id<-"124";write_json(bad,ptr,auto_unbox=TRUE);err()
+bad<-p;bad$canonical_jsonl_sha256<-paste(rep("a",64),collapse="");write_json(bad,ptr,auto_unbox=TRUE);err()
+bad<-p;bad$canonical_records<-4L;write_json(bad,ptr,auto_unbox=TRUE);err()
+write_json(p,ptr,auto_unbox=TRUE)
+cat("\n",file=file.path(root,"w01_source_membership.csv"),append=TRUE);err()
+unlink(root,recursive=TRUE)
+cat("PASS: supplemental W01 source snapshot and fail-closed provenance tests\n")
