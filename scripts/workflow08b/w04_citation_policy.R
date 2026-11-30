@@ -1,4 +1,4 @@
-# Citation-chasing-only W04 policy, version 1. Never use DOI or provider
+# Citation-chasing-only W04 policy, version 2. Never use DOI or provider
 # identity to infer acquisition route. Only new canonical work IDs qualify.
 citation_cohort <- function(canonical_ids, root="."){
   j<-function(p)jsonlite::fromJSON(file.path(root,p),simplifyVector=FALSE)
@@ -44,14 +44,14 @@ citation_rule_exclude <- function(row,cohort){
      !identical(s$technical_failure_present,FALSE)||!is.null(s$human_adjudication))return(FALSE)
   v<-as.character(unlist(s$votes,use.names=FALSE))
   length(v)==3L&&!anyNA(v)&&all(v%in%c("retain","exclude","uncertain"))&&
-    (any(v=="exclude")||all(v=="uncertain"))
+    (any(v=="exclude")||sum(v=="uncertain")>=2L)
 }
 citation_rule_apply <- function(row){
   row$screening$model_decision_before_citation_rule<-row$screening$decision
   row$screening$model_decision_origin_before_citation_rule<-row$screening$decision_origin
   row$screening$decision<-"exclude"
-  row$screening$decision_origin<-"citation_chasing_strict_relevance_v1"
+  row$screening$decision_origin<-"citation_chasing_strict_relevance_v2"
   row$screening$requires_human_review<-FALSE
-  row$screening$citation_chasing_rule<-list(version="1",basis="Uncertain three-model consensus with at least one exclusion vote or three uncertain votes; newly introduced citation-chasing publication only")
+  row$screening$citation_chasing_rule<-list(version="2",basis="Uncertain three-model consensus with at least one exclusion vote or at least two uncertain votes; W08b strict relevance policy")
   row
 }
