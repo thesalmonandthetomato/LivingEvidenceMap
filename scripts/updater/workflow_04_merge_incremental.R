@@ -90,7 +90,7 @@ if(length(manual)){
 final<-unname(m[eligible_ids])
 # Apply only to the verified supplemental W08b cohort, after manual decisions.
 source("scripts/workflow08b/w04_citation_policy.R")
-citation_ids<-citation_cohort(cids)
+citation_ids<-if(identical(arg("--citation-policy","false"),"true"))citation_cohort(cids) else character()
 auto<-vapply(final,citation_rule_exclude,logical(1),cohort=citation_ids)
 if(any(auto))final[auto]<-lapply(final[auto],citation_rule_apply)
 cat(sprintf("W08b citation screening rule: %d automated exclusions\n",sum(auto)))
