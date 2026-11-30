@@ -19,6 +19,9 @@ if(!identical(as.character(state$update_id),update)||
 w01pointer<-file.path("docs/deduplication/zenodo",paste0("run-",id,".json"))
 if(!file.exists(w01pointer)||!identical(fromJSON(w01pointer)$status,"published"))
   stop("New W01 pointer must be published before marker transition")
+# Freeze original same-month stage pointers before starting supplemental W02.
+source("scripts/workflow08b/pin_processing_baseline.R")
+pin_processing_baseline(status,state)
 release<-list(update_id=update,update_month=month,
   w08_run_id=as.character(state$original_w08_run_id),
   w08_canonical_sha256=as.character(state$original_w08_sha256),
