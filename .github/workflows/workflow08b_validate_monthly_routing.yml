@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/workflow08b_validate_monthly_routing.yml'
       - 'scripts/workflow08b/test_processing_baseline.R'
+      - 'scripts/workflow08b/test_w01_source_snapshot.R'
+      - 'scripts/workflow08b/validate_w01_source_snapshot.R'
+      - '.github/workflows/workflow08b_canonical_to_w02.yml'
       - 'scripts/workflow08b/resolve_processing_baseline.R'
       - 'scripts/workflow08b/pin_processing_baseline.R'
       - 'scripts/workflow08b/mark_supplemental_w01.R'
@@ -56,6 +59,7 @@ jobs:
           use-public-rspm: true
       - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2"))'
       - run: Rscript scripts/workflow08b/test_processing_baseline.R
+      - run: Rscript scripts/workflow08b/test_w01_source_snapshot.R
       - run: Rscript tests/test_workflow08b_text_identity.R
       - run: Rscript tests/test_workflow01_abstract_selection.R
       - run: Rscript tests/test_workflow08b_citation_kpis.R
