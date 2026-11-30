@@ -1,0 +1,84 @@
+name: TEMP W04 reduce November citation-chasing review queue
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/tmp_w04_reduce_citation_queue.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: workflow04-human-resume
+  cancel-in-progress: false
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_RUN: '46310197791'
+      LEM_GOOGLE_SHEET_ID: '1e9-V67-8lwPO6YBqeGJWn-SFanWSze5Gi2ToKR4bXvA'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow01-final-architecture
+          fetch-depth: 0
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("jsonlite","digest","googlesheets4"))'
+      - name: Validate exact October rule and scope
+        shell: Rscript {0}
+        run: |
+          source("scripts/workflow08b/w04_citation_policy.R")
+          row<-function(v,id="new",technical=FALSE,d="uncertain")list(record_id=id,screening=list(decision=d,votes=v,technical_failure_present=technical))
+          stopifnot(citation_rule_exclude(row(rep("uncertain",3)),"new"),
+            citation_rule_exclude(row(c("retain","exclude","uncertain")),"new"),
+            !citation_rule_exclude(row(c("retain","uncertain","uncertain")),"new"),
+            !citation_rule_exclude(row(rep("uncertain",3),"old"),"new"),
+            !citation_rule_exclude(row(rep("uncertain",3),technical=TRUE),"new"),
+            !citation_rule_exclude(row(rep("uncertain",2)),"new"),
+            !citation_rule_exclude(row(rep("exclude",3),d="exclude"),"new"))
+          z<-citation_rule_apply(row(rep("uncertain",3)))
+          stopifnot(z$screening$decision=="exclude",identical(z$screening$votes,rep("uncertain",3)))
+          parse("scripts/updater/workflow_04_merge_incremental.R")
+          parse("scripts/updater/workflow_04_apply_human_resolution.R")
+      - name: Restore immutable stopped queue and compact canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$SOURCE_RUN" --name "workflow04-production-$SOURCE_RUN" --dir source/final
+          gh run download "$SOURCE_RUN" --name "workflow04-prepared-$SOURCE_RUN" --dir source/prepared
+      - name: Verify citation cohort and prepare reduced queue
+        env:
+          LEM_GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.LEM_GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/credential.json"
+          chmod 600 "$RUNNER_TEMP/credential.json"
+          echo "LEM_GOOGLE_SERVICE_ACCOUNT_JSON=$RUNNER_TEMP/credential.json" >> "$GITHUB_ENV"
+          LEM_GOOGLE_SERVICE_ACCOUNT_JSON="$RUNNER_TEMP/credential.json" Rscript scripts/workflow08b/reduce_w04_queue.R "$SOURCE_RUN" source/final source/prepared/inputs/current/canonical_lean.jsonl reduced
+      - name: Register immutable reduction receipt before replacing active queue
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p docs/workflow08b/w04_reductions
+          cp reduced/receipt.json "docs/workflow08b/w04_reductions/$SOURCE_RUN.json"
+          git add "docs/workflow08b/w04_reductions/$SOURCE_RUN.json"
+          git commit -m "W04: register verified citation-only queue reduction [skip ci]"
+          git pull --rebase origin workflow01-final-architecture
+          git push origin HEAD:workflow01-final-architecture
+      - name: Publish and verify reduced Shiny queue
+        run: |
+          set -euo pipefail
+          Rscript scripts/updater/workflow_04_publish_resolution_queue_to_shiny.R --queue reduced/queue.jsonl --manifest reduced/manifest.json --highlight-terms user_input/workflow04_screening_highlight_terms.csv --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" --receipt reduced/publish_receipt.json
+          Rscript scripts/updater/workflow_shiny_batch_status.R --stage 04 --batch-id "$(jq -r .batch_id reduced/publish_receipt.json)" --queue-sha256 "$(jq -r .queue_sha256 reduced/publish_receipt.json)" --status published --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" --source-run-id "$SOURCE_RUN" --message "Citation-only October policy applied; remaining cases require human adjudication."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w04-citation-reduction-receipt
+          path: |
+            reduced/receipt.json
+            reduced/publish_receipt.json
+          if-no-files-found: ignore
