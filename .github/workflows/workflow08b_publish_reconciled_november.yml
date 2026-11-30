@@ -1,0 +1,146 @@
+name: W08b November corrected adjudication handoff
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: [.github/workflows/workflow08b_publish_reconciled_november.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: w08b-recovery-preflight
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: r-lib/actions/setup-r@v2
+      - run: Rscript -e 'install.packages(c("jsonlite","digest","httr2","googlesheets4"))'
+      - name: Restore immutable inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p source/{final,prepared,backup,prior}
+          gh run download 46310197791 --name workflow04-production-46310197791 --dir source/final
+          gh run download 46310197791 --name workflow04-prepared-46310197791 --dir source/prepared
+          gh run download 46403925908 --name w08b-recovery-preflight-46403925908 --dir source/backup
+          P=$(Rscript scripts/workflow08b/resolve_processing_baseline.R workflow04_pointer)
+          Rscript scripts/updater/workflow_04_restore_state_from_zenodo.R --pointer "$P" --output-dir source/prior
+          export PRIOR=$(find source/prior -name workflow04_final_screening_layer.jsonl -print -quit)
+          test -s "$PRIOR"
+          Rscript -e 'p<-jsonlite::fromJSON("docs/workflow04/zenodo/run-45968696491.json");stopifnot(identical(digest::digest(file=Sys.getenv("PRIOR"),algo="sha256",serialize=FALSE),p$workflow04_final_screening_layer_sha256))'
+          cp "$PRIOR" source/prior_layer.jsonl
+          mkdir -p source/prior_prepared
+          gh run download 45968696491 --name workflow04-prepared-45968696491 --dir source/prior_prepared
+          test -s source/prior_prepared/inputs/current/canonical_lean.jsonl
+          Rscript -e 'p<-jsonlite::fromJSON("docs/workflow04/zenodo/run-45968696491.json");stopifnot(identical(digest::digest(file="source/prior_prepared/inputs/current/canonical_lean.jsonl",algo="sha256",serialize=FALSE),p$upstream_lean_canonical_sha256));cat("PASS: exact historical W04 canonical input verified\n")'
+      - name: Determine legitimate incremental workload using existing scientific policy
+        run: |
+          Rscript scripts/updater/workflow_04_prepare_incremental.R --canonical source/prepared/inputs/current/canonical_lean.jsonl --workflow03-status source/prepared/inputs/current/publication_status.jsonl --prior-workflow04 source/prior_layer.jsonl --prior-canonical source/prior_prepared/inputs/current/canonical_lean.jsonl --output-dir corrected_prepare
+      - name: Prepare Google credential
+        env:
+          GOOGLE_CREDENTIAL: ${{ secrets.LEM_GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          test -n "$GOOGLE_CREDENTIAL"
+          printf '%s' "$GOOGLE_CREDENTIAL" > "$RUNNER_TEMP/credential.json"
+          chmod 600 "$RUNNER_TEMP/credential.json"
+          echo "LEM_GOOGLE_SERVICE_ACCOUNT_JSON=$RUNNER_TEMP/credential.json" >> "$GITHUB_ENV"
+          echo "LEM_GOOGLE_SHEET_ID=1e9-V67-8lwPO6YBqeGJWn-SFanWSze5Gi2ToKR4bXvA" >> "$GITHUB_ENV"
+      - name: Construct corrected layer and migration plan
+        run: Rscript scripts/workflow08b/reconcile_november_layer.R
+      - name: Preserve corrected prepared inputs for existing W04 resume
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow04-prepared-${{ github.run_id }}
+          path: source/prepared/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Preserve corrected screening layer for existing W04 resume
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow04-production-${{ github.run_id }}
+          path: |
+            outputs/workflow04_final/
+            outputs/workflow04_resolution/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Preserve human recovery data before changing live queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: w08b-reconciled-human-transition-${{ github.run_id }}
+          path: |
+            recovery/transition.rds
+            recovery/receipt.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Migrate human decisions and edits before publishing replacement queue
+        shell: Rscript {0}
+        run: |
+          library(googlesheets4)
+          library(jsonlite)
+          library(digest)
+          gs4_auth(path=Sys.getenv("LEM_GOOGLE_SERVICE_ACCOUNT_JSON"),cache=FALSE)
+          ss<-Sys.getenv("LEM_GOOGLE_SHEET_ID")
+          a<-fromJSON("recovery/receipt.json")
+          stopifnot(identical(digest(file="recovery/transition.rds",algo="sha256",serialize=FALSE),a$transition_sha256))
+          t<-readRDS("recovery/transition.rds")
+          tabs<-names(t$live)
+          current<-setNames(lapply(tabs,function(tab)read_sheet(ss,sheet=tab,col_types="c")),tabs)
+          stopifnot(identical(current,t$live))
+          norm<-function(v){v<-as.character(v);v[is.na(v)]<-"";v}
+          migrate<-function(tab,x,key){
+            if(!nrow(x))return(invisible(NULL))
+            stopifnot(identical(names(x),names(current[[tab]])),!any(x[[key]]%in%current[[tab]][[key]]))
+            sheet_append(ss,x,sheet=tab)
+            v<-read_sheet(ss,sheet=tab,col_types="c")
+            m<-match(x[[key]],v[[key]])
+            stopifnot(!anyNA(m),!anyDuplicated(v[[key]][v[[key]]%in%x[[key]]]))
+            for(n in names(x))stopifnot(identical(norm(x[[n]]),norm(v[[n]][m])))
+            cat("PASS: migrated",nrow(x),"rows into",tab,"\n")
+          }
+          migrate(tabs[2],t$migration$decisions,"decision_id")
+          migrate(tabs[3],t$migration$edits,"edit_id")
+          stopifnot(identical(read_sheet(ss,sheet=tabs[1],col_types="c"),t$live[[tabs[1]]]))
+          # Ensure the old human histories have not changed during migration.
+          for(tab in tabs[-1]){
+            v<-read_sheet(ss,sheet=tab,col_types="c")
+            old<-v[which(v$queue_sha256==t$oldsha),,drop=FALSE]
+            before<-t$live[[tab]]
+            before<-before[which(before$queue_sha256==t$oldsha),,drop=FALSE]
+            stopifnot(identical(old,before))
+          }
+      - name: Publish verified corrected queue
+        run: |
+          set -euo pipefail
+          Rscript scripts/updater/workflow_04_publish_resolution_queue_to_shiny.R --queue outputs/workflow04_resolution/workflow04_resolution_queue.jsonl --manifest outputs/workflow04_resolution/workflow04_resolution_queue_manifest.json --highlight-terms user_input/workflow04_screening_highlight_terms.csv --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" --receipt recovery/publish_receipt.json
+          BATCH=$(jq -er .batch_id recovery/publish_receipt.json)
+          SHA=$(jq -er .queue_sha256 recovery/publish_receipt.json)
+          Rscript scripts/updater/workflow_shiny_batch_status.R --stage 04 --batch-id "$BATCH" --queue-sha256 "$SHA" --status published --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" --workflow-run-id "$GITHUB_RUN_ID" --source-run-id "$GITHUB_RUN_ID" --message "Corrected November screening; existing human work migrated; resume with standard W04 handoff."
+      - name: Register corrected W04 waiting status
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git pull --rebase origin workflow01-final-architecture
+          Rscript -e 's<-jsonlite::fromJSON("docs/current_run/current_run_status.json");stopifnot(s$update_id=="w00-run-45130154568",as.character(s$workflow_runs$W04)=="46310197791")'
+          Rscript scripts/updater/workflow_current_run_status_observer.R --force-stage W04 --stage-status waiting_human
+          Rscript scripts/updater/workflow_current_run_status_to_shiny.R --status docs/current_run/current_run_status.json --sheet-id "$LEM_GOOGLE_SHEET_ID" --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON"
+          mkdir -p docs/workflow08b/recovery
+          cp recovery/receipt.json docs/workflow08b/recovery/november-2026.json
+          git add docs/current_run/current_run_status.json docs/workflow08b/recovery/november-2026.json
+          git commit -m "W08b: register corrected November W04 adjudication handoff [skip ci]"
+          git pull --rebase origin workflow01-final-architecture
+          git push origin HEAD:workflow01-final-architecture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w08b-corrected-queue-receipt-${{ github.run_id }}
+          path: |
+            recovery/receipt.json
+            recovery/publish_receipt.json
+          if-no-files-found: error
