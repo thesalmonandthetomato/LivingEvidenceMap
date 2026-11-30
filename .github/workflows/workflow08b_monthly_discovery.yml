@@ -152,6 +152,7 @@ jobs:
             --pointer "$(cat "$RUNNER_TEMP/w01_pointer")" \
             --pointer-dir docs/deduplication/zenodo \
             --output-root "$RUNNER_TEMP/w08b/current_w01"
+          W08B_EXPECTED_ARCHIVE_SHA="$(jq -r '.discovery_archive_sha256 // ""' "$RUNNER_TEMP/previous_w08b.json")" \
           Rscript scripts/workflow08b/restore_discovery.R \
             "$(cat "$RUNNER_TEMP/previous_zenodo_id")" "$RUNNER_TEMP/w08b/previous"
       - name: Expand and plan every source identifier
