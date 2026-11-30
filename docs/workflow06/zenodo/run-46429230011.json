@@ -1,0 +1,65 @@
+{
+  "schema": "living-evidence-map-workflow06-geography-archive-v2",
+  "workflow": "06",
+  "state": "semantic_geography_coding",
+  "source_github_run_id": "46429230011",
+  "source_github_commit": "eb576cfd065b196390527fcc56a1b87e9e92ef93",
+  "publication_github_run_id": "46429230011",
+  "source_github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/46429230011",
+  "repository": "thesalmonandthetomato/LivingEvidenceMap",
+  "upstream_workflow05_zenodo_record_id": "24686290",
+  "upstream_workflow05_species_layer_sha256": "b3cf787925239e92598557de7a2f0541d7a35b4e0f4e012589c45a3251abc0f9",
+  "records": 29919,
+  "model": "gpt-5.6-luna",
+  "reasoning": "low",
+  "prompt_sha256": "2ef4a9f2099878ae825395f3f09b329f219bfd3a185d3704a8662c52bcff70ed",
+  "resolved_n": 10677,
+  "none_n": 18573,
+  "unresolved_n": 669,
+  "evidence_not_grounded_n": 175,
+  "llm_failures_n": 9,
+  "exact_agreement_discrepancy_class_n": 24574,
+  "qc_discrepancies_n": 5345,
+  "reused_records": 27494,
+  "newly_screened_records": 2425,
+  "workflow06_geography_layer_sha256": "8bba24796cc28ab33b3ed909937916358605e6e39546e5054fbf4802a480e9e8",
+  "geography_semantic_jsonl_sha256": "b197e9419d32b49c1364135ac37149403c7c8b2a7687dddb502a92420aed4106",
+  "geography_unresolved_sha256": "7144db439915942682ffb5ee5036746d9345c7ce56ad07f5cc1e4499dd092f25",
+  "geography_ungrounded_evidence_sha256": "fc45859c080dad4ef073c331555b5a19cb852235abbe7ba72795bc43df4407f7",
+  "geography_llm_failures_sha256": "eb275b01dda33757be7dbeca6385246a9c3cd45b2a7d4df9d4c298bffbe1288f",
+  "geography_qc_discrepancies_sha256": "62ed5c297976c280e638c734d850f189cfbd3beb99ba44f4d9e2d237755ec3f4",
+  "discrepancy_patterns_sha256": "7a0a6a72f9a55edb443b2d354aade837b6da09454535fe57eb7fbc52fac96df4",
+  "geography_status_counts_sha256": "ba571bfb439f2429af21c344dd2ae91856ad8c90595ce3a61dac7a6d64f31257",
+  "validated_summary_sha256": "80395903a45c1306f42ac18385c0c9121f98b6114403f2a0e077b33d62954bfe",
+  "prompt_file_sha256": "2ef4a9f2099878ae825395f3f09b329f219bfd3a185d3704a8662c52bcff70ed",
+  "file_visibility": "restricted",
+  "files": {
+    "state_archive": {
+      "filename": "LivingEvidenceMap_workflow06_run-46429230011_geography_state.tar.gz",
+      "bytes": 32984633,
+      "sha256": "32fae65e0a6e4c99e4d8b6a404c3be365eb5c12f4a649540cab0a66df25dab32"
+    }
+  },
+  "status": "published",
+  "zenodo_record_id": "24689225",
+  "zenodo_deposition_id": "24689225",
+  "doi": "10.5281/zenodo.24689225",
+  "record_url": "https://zenodo.org/records/24689225",
+  "visibility": "restricted",
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow06_run-46429230011_geography_state.tar.gz",
+      "bytes": 32984633,
+      "sha256": "32fae65e0a6e4c99e4d8b6a404c3be365eb5c12f4a649540cab0a66df25dab32",
+      "zenodo_checksum": "md5:8669749392a05df7b27be1d94e195f1e"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow06_run-46429230011_manifest.json",
+      "bytes": 2352,
+      "sha256": "5a33e916f60f3f54436a0d173e74bc1a698d18ecac78d2d2aa32022a8f5e52cb",
+      "zenodo_checksum": "md5:3b0f1c0a023ecdc1e8d5410e84047f47"
+    }
+  ],
+  "manifest_sha256": "5a33e916f60f3f54436a0d173e74bc1a698d18ecac78d2d2aa32022a8f5e52cb",
+  "published_at_utc": "2026-11-30T15:45:38Z"
+}
