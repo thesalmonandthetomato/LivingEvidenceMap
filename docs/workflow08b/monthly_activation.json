@@ -5,7 +5,7 @@
   "mode": "active",
   "automatically_run_provider_queries": true,
   "automatically_route_w08": true,
-  "notes": "Active on workflow01-final-architecture. November 2026 completed with recovery; final release and cumulative discovery checkpoint registered. December acceptance checks remain pending. Fail closed on incomplete discovery, human review or checksum mismatch.",
+  "notes": "Active on workflow01-final-architecture. November 2026 completed with recovery. December offline acceptance, actual prior checkpoint integrity, baseline rollover, controlled recovery and integrated orchestration simulations passed. Live December provider and scientific processing not yet executed. Fail closed on incomplete discovery, human review or checksum mismatch.",
   "blockers": [],
   "validation": {
     "real_provider_run_id": "41240514374",
@@ -24,7 +24,16 @@
       "w10_deployment_run_id": "46511960911",
       "w10_status_recovery_run_id": "46513146890",
       "status": "complete_with_recovery",
-      "december_acceptance_pending": true
+      "december_acceptance_pending": false
+    },
+    "december_acceptance": {
+      "status": "passed_offline_acceptance",
+      "checkpoint_and_baseline_run_id": "46515016696",
+      "failure_recovery_run_id": "46515950553",
+      "integrated_simulation_run_id": "46516282201",
+      "scheduled_update_date": "2026-12-19",
+      "live_december_run_performed": false,
+      "synthetic_scientific_stage_outputs": true
     }
   },
   "earliest_source_date": "2026-11-19",
