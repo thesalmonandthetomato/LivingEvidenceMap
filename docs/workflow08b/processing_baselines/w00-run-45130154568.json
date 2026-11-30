@@ -1,0 +1,32 @@
+{
+  "schema": "w08b-processing-baseline-v1",
+  "update_id": "w00-run-45130154568",
+  "original_w08_run_id": "45999469513",
+  "original_w01_run_id": "45459473670",
+  "pointers": {
+    "lean_pointer": {
+      "path": "docs/compaction/zenodo/run-45886317416.json",
+      "sha256": "669bc750427c8a81d8ffc1374734c54c7d5d8bc1a26305813c5a61eaaa1d1a2e"
+    },
+    "workflow04_pointer": {
+      "path": "docs/workflow04/zenodo/run-45968696491.json",
+      "sha256": "3d978e5da32bd857e2bb6678dd253ed580e84a8776cf42a2a74eb7329671fa0b"
+    },
+    "workflow05_pointer": {
+      "path": "docs/workflow05/zenodo/run-45989191441.json",
+      "sha256": "4e99f062b68114b0e0300a3f63a808158951a6919e95056d5c90eb28f9e74af2"
+    },
+    "workflow06_pointer": {
+      "path": "docs/workflow06/zenodo/run-45989191441.json",
+      "sha256": "edb24baef9f00104fd05966c80296da2509d5bb04d10753aac12f0ab453b5fa5"
+    },
+    "workflow07_pointer": {
+      "path": "docs/workflow07/zenodo/run-45989191441.json",
+      "sha256": "dee446198176d7ce50e02761d81769abd444826a8e4c71a1f8606d155797240b"
+    },
+    "workflow08_pointer": {
+      "path": "docs/workflow08/zenodo/run-45999469513.json",
+      "sha256": "f70b0cbdd3953853fe1288777d0c0a24389ab700f9ba5f48359898decda6ee99"
+    }
+  }
+}
