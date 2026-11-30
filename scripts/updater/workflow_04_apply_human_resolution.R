@@ -34,7 +34,28 @@ layer<-readj(layer_path);canonical<-readj(canonical_path);decisions<-readj(decis
 ids<-vapply(layer,function(z)scalar(z$record_id),character(1));if(any(!nzchar(ids))||anyDuplicated(ids))stop("Source W04 layer identity invariant failed",call.=FALSE)
 uncertain_ids<-ids[vapply(layer,function(z)identical(scalar((z$screening%||%list())$decision),"uncertain"),logical(1))]
 dids<-vapply(decisions,function(z)scalar(z$record_id),character(1));if(any(!nzchar(dids))||anyDuplicated(dids))stop("Human resolution decision identity invariant failed",call.=FALSE)
-if(!setequal(dids,uncertain_ids))stop(sprintf("Human resolution decisions do not exactly cover uncertain W04 set: decisions=%d uncertain=%d",length(dids),length(uncertain_ids)),call.=FALSE)
+# A reduced citation-chasing queue is explicitly bound to the original run,
+# source layer and reduced queue checksum by its committed policy receipt.
+auto_ids<-character()
+policy_receipt<-arg("--citation-policy-receipt","")
+if(nzchar(policy_receipt)){
+  source("scripts/workflow08b/w04_citation_policy.R")
+  p<-fromJSON(policy_receipt,simplifyVector=FALSE)
+  stopifnot(identical(p$schema,"w04-citation-policy-reduction-v1"),
+    identical(p$source_layer_sha256,digest(file=layer_path,algo="sha256",serialize=FALSE)),
+    identical(p$reduced_queue_sha256,Sys.getenv("QUEUE_SHA256")),
+    identical(p$source_run_id,Sys.getenv("SOURCE_RUN_ID")))
+  cohort<-citation_cohort(vapply(canonical,function(r)scalar((r$identity%||%list())$record_id),character(1)))
+  auto<-vapply(layer,citation_rule_exclude,logical(1),cohort=cohort)
+  auto_ids<-ids[auto]
+  stopifnot(length(auto_ids)==as.integer(p$automated_exclusions),
+    length(dids)==as.integer(p$remaining_review),
+    !length(intersect(auto_ids,dids)),
+    setequal(c(dids,auto_ids),uncertain_ids))
+  layer[auto]<-lapply(layer[auto],citation_rule_apply)
+}
+if(!setequal(c(dids,auto_ids),uncertain_ids))stop(sprintf("Resolution decisions do not exactly cover uncertain W04 set: human=%d automated=%d uncertain=%d",length(dids),length(auto_ids),length(uncertain_ids)),call.=FALSE)
+uncertain_ids<-setdiff(uncertain_ids,auto_ids)
 dmap<-setNames(decisions,dids)
 for(i in seq_along(layer)){
   id<-ids[[i]]
@@ -130,6 +151,7 @@ summary<-list(
  included_record_ids_sha256=digest(file=file.path(output_dir,"workflow04_included_record_ids.txt"),algo="sha256",serialize=FALSE),
  excluded_record_ids_sha256=digest(file=file.path(output_dir,"workflow04_excluded_record_ids.txt"),algo="sha256",serialize=FALSE),
  human_resolution_records=length(decisions),
+ citation_chasing_rule_exclusions=length(auto_ids)+as.integer(src$citation_chasing_rule_exclusions%||%0L),
  human_abstract_edits=abstract_edit_n,
  human_abstract_corrections_sha256=digest(file=file.path(output_dir,"workflow04_human_abstract_corrections.jsonl"),algo="sha256",serialize=FALSE),
  generated_at_utc=format(Sys.time(),tz="UTC",format="%Y-%m-%dT%H:%M:%SZ")
