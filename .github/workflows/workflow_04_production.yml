@@ -533,6 +533,7 @@ jobs:
             --reused-layer prepared/outputs/workflow04_prepare/reused_workflow04_layer.jsonl
             --new-consensus new_consensus/workflow04_consensus_layer.jsonl
             --prepare-manifest prepared/outputs/workflow04_prepare/prepare_manifest.json
+            --citation-policy true
             --output-dir outputs/workflow04_final
           )
           if [ -n "$MANUAL_PATH" ]; then ARGS+=(--manual-decisions "$MANUAL_PATH"); fi
