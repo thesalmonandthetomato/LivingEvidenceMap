@@ -1,7 +1,19 @@
 #!/usr/bin/env Rscript
 # Keep monthly reporting baseline immutable. Pin same-update processing inputs
 # before any supplemental stages can overwrite their live pointers.
-suppressPackageStartupMessages({library(jsonlite);library(digest)})
+suppressPackageStartupMessages(library(jsonlite))
+# Handoff jobs install jsonlite only. Use the runner's SHA-256 utility
+# when digest is absent; never skip or weaken checksum verification.
+processing_baseline_sha256 <- function(path){
+  stopifnot(file.exists(path))
+  if(requireNamespace("digest",quietly=TRUE))
+    return(digest::digest(file=path,algo="sha256",serialize=FALSE))
+  exe<-Sys.which("sha256sum")
+  if(!nzchar(exe))stop("No SHA-256 verifier available")
+  out<-system2(exe,c("--",shQuote(path)),stdout=TRUE,stderr=TRUE)
+  stopifnot(is.null(attr(out,"status")),length(out)==1L,grepl("^[0-9a-f]{64}  ",out))
+  substr(out,1L,64L)
+}
 resolve_processing_baseline <- function(status_path="docs/current_run/current_run_status.json",root="."){
   readj<-function(p)fromJSON(file.path(root,p),simplifyVector=FALSE)
   s<-readj(status_path);id<-s$update_id
@@ -40,7 +52,7 @@ resolve_processing_baseline <- function(status_path="docs/current_run/current_ru
     stopifnot(grepl(paste0("^docs/",directory,"/zenodo/run-[0-9]+\\.json$"),p$path))
     z<-readj(p$path)
     stopifnot(identical(as.character(z$source_github_run_id),sub("^.*run-([0-9]+)\\.json$","\\1",p$path)))
-    stopifnot(identical(p$sha256,digest(file=file.path(root,p$path),algo="sha256",serialize=FALSE)),identical(readj(p$path)$status,"published"))
+    stopifnot(identical(p$sha256,processing_baseline_sha256(file.path(root,p$path))),identical(readj(p$path)$status,"published"))
   }
   out<-lapply(pin$pointers,function(p)p$path)
   stopifnot(identical(readj(out$workflow08_pointer)$source_github_run_id,route$original_w08_run_id))
