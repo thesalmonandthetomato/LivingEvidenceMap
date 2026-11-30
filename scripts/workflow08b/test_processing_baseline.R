@@ -73,6 +73,6 @@ local({
   cat("PASS: ordinary and supplemental monthly baselines, immutable receipt, and fail-closed cases\n")
 })
 row<-function(v,technical=FALSE,human=NULL,decision="uncertain",id="new")list(record_id=id,screening=list(decision=decision,votes=as.list(v),technical_failure_present=technical,human_adjudication=human))
-for(v in list(c("exclude","uncertain","uncertain"),rep("uncertain",3),c("retain","exclude","uncertain")))stopifnot(citation_rule_exclude(row(v),"new"))
-for(z in list(row(c("retain","uncertain","uncertain")),row(c("exclude","uncertain")),row(c("exclude","uncertain","error")),row(rep("uncertain",3),TRUE),row(rep("uncertain",3),human=list(decision="retain")),row(rep("uncertain",3),id="old")))stopifnot(!citation_rule_exclude(z,"new"))
+for(v in list(c("exclude","uncertain","uncertain"),rep("uncertain",3),c("retain","exclude","uncertain"),c("retain","uncertain","uncertain")))stopifnot(citation_rule_exclude(row(v),"new"))
+for(z in list(row(c("retain","retain","uncertain")),row(c("exclude","uncertain")),row(c("exclude","uncertain","error")),row(rep("uncertain",3),TRUE),row(rep("uncertain",3),human=list(decision="retain")),row(rep("uncertain",3),id="old")))stopifnot(!citation_rule_exclude(z,"new"))
 cat("PASS: citation-only screening policy and human decision protection\n")
