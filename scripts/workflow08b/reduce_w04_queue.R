@@ -7,7 +7,17 @@ stopifnot(grepl("^[0-9]+$",run))
 s<-fromJSON("docs/current_run/current_run_status.json",simplifyVector=FALSE)
 stopifnot(identical(as.character(s$workflow_runs$W04),run),identical(s$progress$current_stage,"W04"))
 lean<-fromJSON(file.path("docs/compaction/zenodo",paste0("run-",s$workflow_runs$W02,".json")))
-stopifnot(identical(lean$status,"published"),identical(lean$lean_canonical_sha256,digest(file=canonical,algo="sha256",serialize=FALSE)))
+# W04 overlays cumulative human abstract corrections on the W02 checkpoint.
+# Verify the actual immutable W04 input against BOTH W04 output manifests.
+source_summary<-fromJSON(file.path(final,"workflow04_final/summary.json"),simplifyVector=FALSE)
+source_manifest<-fromJSON(file.path(final,"workflow04_resolution/workflow04_resolution_queue_manifest.json"),simplifyVector=FALSE)
+actual_sha<-digest(file=canonical,algo="sha256",serialize=FALSE)
+stopifnot(identical(lean$status,"published"),
+  identical(source_summary$canonical_input_sha256,actual_sha),
+  identical(source_manifest$canonical_sha256,actual_sha),
+  identical(source_summary$complete_layer_sha256,digest(file=file.path(final,"workflow04_final/workflow04_final_screening_layer.jsonl"),algo="sha256",serialize=FALSE)),
+  as.integer(source_summary$canonical_records)==as.integer(lean$canonical_records))
+cat("PASS: exact W04 screening input and layer checksums verified\n")
 ids<-character();con<-file(canonical,"rt")
 repeat{
   lines<-readLines(con,n=2000L,warn=FALSE);if(!length(lines))break
