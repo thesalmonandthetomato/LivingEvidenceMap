@@ -24,11 +24,11 @@
       "status": "verified_archive",
       "direction_edges": 2740188,
       "provider_candidate_ids": 848433,
-      "post_chasing_w08_source_run_id": "",
-      "post_chasing_w08_sha256": "",
+      "post_chasing_w08_source_run_id": "46479930999",
+      "post_chasing_w08_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa",
       "original_w08_source_run_id": "45999469513",
       "original_w08_sha256": "605b6d4299967dbb6360ea39a223300e497912a22bdcecf7d998777b4fdf0b51",
-      "note": "Complete discovery checkpoint. Final W08 SHA is added after supplemental publication."
+      "note": "Discovery checkpoint and completed canonical publication checksum both accepted."
     }
   ]
 }

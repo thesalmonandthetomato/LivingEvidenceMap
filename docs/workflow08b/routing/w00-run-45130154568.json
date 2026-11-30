@@ -5,9 +5,11 @@
   "original_w08_run_id": "45999469513",
   "original_w08_sha256": "605b6d4299967dbb6360ea39a223300e497912a22bdcecf7d998777b4fdf0b51",
   "original_w01_run_id": "45459473670",
-  "stage": "supplemental_w01_started",
+  "stage": "completed",
   "stages_completed": [],
   "same_update_required": true,
   "second_generation_forbidden": true,
-  "supplemental_w01_run_id": "46272808147"
+  "supplemental_w01_run_id": "46272808147",
+  "final_w08_run_id": "46479930999",
+  "final_w08_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa"
 }
