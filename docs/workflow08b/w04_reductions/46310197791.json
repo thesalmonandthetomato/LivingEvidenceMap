@@ -1,0 +1,11 @@
+{
+  "schema": "w04-citation-policy-reduction-v1",
+  "source_run_id": "46310197791",
+  "original_queue_sha256": "3e232ddbb768572dd530cdb643329c3b654abeceb2b709995453d7cedc24c084",
+  "reduced_queue_sha256": "432e8b8e7b0a119a751c61a6331831eb6123d83b0f5be31dfb8735125c2608d3",
+  "source_layer_sha256": "529057458f61d953d4c8c7bbc40c5b94c50bdb670c8ac9b576eaeea51430fb5f",
+  "original_cases": 920,
+  "citation_cohort_cases": 831,
+  "automated_exclusions": 711,
+  "remaining_review": 209
+}
