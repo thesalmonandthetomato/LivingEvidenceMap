@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Resolve push-based W04 resume request
         if: ${{ github.event_name == 'push' }}
@@ -152,12 +152,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p outputs/workflow04_final
+          POLICY="docs/workflow08b/w04_reductions/$SOURCE_RUN_ID.json"
+          POLICY_ARGS=()
+          if [ -f "$POLICY" ]; then
+            POLICY_ARGS+=(--citation-policy-receipt "$POLICY")
+          fi
           Rscript scripts/updater/workflow_04_apply_human_resolution.R \
             --source-layer source/final/workflow04_final/workflow04_final_screening_layer.jsonl \
             --canonical source/prepared/inputs/current/canonical_lean.jsonl \
             --decisions outputs/w04_resume/human_resolution_decisions.jsonl \
             --source-summary source/final/workflow04_final/summary.json \
-            --output-dir outputs/workflow04_final
+            --output-dir outputs/workflow04_final "${POLICY_ARGS[@]}"
           STATUS="$(Rscript -e 'x<-jsonlite::fromJSON("outputs/workflow04_final/summary.json");cat(x$status)')"
           test "$STATUS" = "PASS"
           cp source/prepared/outputs/workflow04_prepare/prompt_provenance.json outputs/workflow04_final/prompt_provenance.json
