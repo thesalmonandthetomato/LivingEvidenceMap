@@ -36,9 +36,13 @@ jobs:
           test -s "$PRIOR"
           Rscript -e 'p<-jsonlite::fromJSON("docs/workflow04/zenodo/run-45968696491.json");stopifnot(identical(digest::digest(file=Sys.getenv("PRIOR"),algo="sha256",serialize=FALSE),p$workflow04_final_screening_layer_sha256))'
           cp "$PRIOR" source/prior_layer.jsonl
+          mkdir -p source/prior_prepared
+          gh run download 45968696491 --name workflow04-prepared-45968696491 --dir source/prior_prepared
+          test -s source/prior_prepared/inputs/current/canonical_lean.jsonl
+          Rscript -e 'p<-jsonlite::fromJSON("docs/workflow04/zenodo/run-45968696491.json");stopifnot(identical(digest::digest(file="source/prior_prepared/inputs/current/canonical_lean.jsonl",algo="sha256",serialize=FALSE),p$upstream_lean_canonical_sha256));cat("PASS: exact historical W04 canonical input verified\n")'
       - name: Determine legitimate incremental workload using existing scientific policy
         run: |
-          Rscript scripts/updater/workflow_04_prepare_incremental.R --canonical source/prepared/inputs/current/canonical_lean.jsonl --workflow03-status source/prepared/inputs/current/publication_status.jsonl --prior-workflow04 source/prior_layer.jsonl --output-dir corrected_prepare
+          Rscript scripts/updater/workflow_04_prepare_incremental.R --canonical source/prepared/inputs/current/canonical_lean.jsonl --workflow03-status source/prepared/inputs/current/publication_status.jsonl --prior-workflow04 source/prior_layer.jsonl --prior-canonical source/prior_prepared/inputs/current/canonical_lean.jsonl --output-dir corrected_prepare
       - name: Reconcile existing decisions and produce audit only
         shell: Rscript {0}
         run: |
