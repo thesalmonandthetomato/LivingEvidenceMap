@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_run_id": "46428322544",
+  "previous_source_run_id": "46412821213",
+  "old_queue_sha256": "6c6cb752c747654878322735b14bf08da2db43b86b4f87944317651eb7ee4cbf",
+  "queue_sha256": "ce78fc675c68b1ada275964a77f970fc5324441d264173393a9525b4d85f158f",
+  "assessed": 184,
+  "rule_matches": 184,
+  "automated_exclusions": 104,
+  "protected_rule_matches": 80,
+  "saved_decisions": 80,
+  "saved_edits": 15,
+  "unresolved": 80,
+  "outstanding": 0,
+  "additional_paid_calls": 0,
+  "transition_sha256": "e79c497a5cbe8b41b27236d0fdb81d1ca17316395d24aebf3abe47899a296197"
+}
