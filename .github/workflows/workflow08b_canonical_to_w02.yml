@@ -172,6 +172,15 @@ jobs:
               echo "::warning::W08b final candidate KPI unavailable; canonical handoff unaffected"
             fi
           fi
+          # Match ordinary W01 reporting: use the already materialised canonical,
+          # not a later replay of the entire historical deduplication state.
+          Rscript scripts/reporting/write_workflow09_stage_summary.R --stage W01 --run-id "$GITHUB_RUN_ID"
+          Rscript scripts/reporting/write_workflow09_source_snapshot.R \
+            --stage W01 --run-id "$GITHUB_RUN_ID" \
+            --canonical "$RUNNER_TEMP/w08b_adapted/canonical/records.jsonl"
+          Rscript scripts/workflow08b/validate_w01_source_snapshot.R "$POINTER" docs/reporting/workflow_09_inputs/current
+          Rscript scripts/reporting/refresh_workflow09_input_manifest.R
+          git add docs/reporting/workflow_09_inputs/current
           mkdir -p docs/workflow08b/resolved_queues
           jq -n --arg sha "$W08B_QUEUE_SHA" --arg batch "$(jq -er .batch_id docs/workflow08b/.run_canonical_handoff)" --arg archive "$W08B_REVIEW_ZENODO" --arg run "$GITHUB_RUN_ID" --arg output "$(jq -er .canonical_jsonl_sha256 "$POINTER")" '{queue_sha256:$sha,batch_id:$batch,review_zenodo_id:$archive,w01_run_id:$run,canonical_sha256:$output,status:"resolved"}' > "docs/workflow08b/resolved_queues/$W08B_QUEUE_SHA.json"
           git add "docs/workflow08b/resolved_queues/$W08B_QUEUE_SHA.json"
