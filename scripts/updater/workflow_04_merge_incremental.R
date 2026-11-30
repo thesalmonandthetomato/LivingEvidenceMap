@@ -88,6 +88,13 @@ if(length(manual)){
   }
 }
 final<-unname(m[eligible_ids])
+# Apply only to the verified supplemental W08b cohort, after manual decisions.
+source("scripts/workflow08b/w04_citation_policy.R")
+citation_ids<-citation_cohort(cids)
+auto<-vapply(final,citation_rule_exclude,logical(1),cohort=citation_ids)
+if(any(auto))final[auto]<-lapply(final[auto],citation_rule_apply)
+cat(sprintf("W08b citation screening rule: %d automated exclusions\n",sum(auto)))
+
 final_dec<-vapply(final,function(x)scalar((x$screening %||% list())$decision),character(1))
 if(any(!final_dec%in%c("retain","exclude","uncertain")))stop("Invalid decision in complete W04 layer",call.=FALSE)
 
@@ -132,6 +139,7 @@ summary<-list(
   final_retain=length(included_ids),
   final_exclude=length(excluded_ids),
   unresolved=length(uncertain),
+  citation_chasing_rule_exclusions=sum(auto),
   inclusion_rate=if(length(eligible_ids))length(included_ids)/length(eligible_ids)else NA_real_,
   canonical_input_sha256=digest(file=canonical_path,algo="sha256",serialize=FALSE),
   workflow03_input_sha256=digest(file=w03_path,algo="sha256",serialize=FALSE),
