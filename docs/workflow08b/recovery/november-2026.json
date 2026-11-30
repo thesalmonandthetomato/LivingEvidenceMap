@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "source_run_id": "46412821213",
+  "queue_sha256": "6c6cb752c747654878322735b14bf08da2db43b86b4f87944317651eb7ee4cbf",
+  "eligible": 101189,
+  "reused": 90357,
+  "legitimate_paid_results": 10832,
+  "redundant_paid_records": 11452,
+  "retained": 29907,
+  "excluded": 71098,
+  "unresolved": 184,
+  "saved_decisions": 6,
+  "saved_edits": 3,
+  "outstanding": 178,
+  "human_protected_reuse": 1,
+  "human_conflicts": 0,
+  "conflict_record_ids": [],
+  "additional_paid_calls": 0,
+  "transition_sha256": "f96a8389296713afb1b758e80ea5593b8e425a0f52c05b0792476eec6d622356"
+}
