@@ -3,7 +3,7 @@
   "update_id": "w00-run-45130154568",
   "branch": "workflow01-final-architecture",
   "started_at_utc": "2026-11-23T07:37:32Z",
-  "last_updated_at_utc": "2026-11-30T13:37:12Z",
+  "last_updated_at_utc": "2026-11-30T13:58:11Z",
   "baseline": {
     "release_update_id": "w08b-citation-run-40191412234",
     "workflow01_source_run_id": "40218882441",
@@ -137,7 +137,7 @@
     "retraction_exclusions": 40,
     "screened_include": 29919,
     "screened_exclude": 71270,
-    "species_records": 28472,
+    "species_records": 29919,
     "geography": {
       "with": 10111,
       "without": 17921
@@ -164,10 +164,10 @@
       "status": "complete"
     },
     "W05": {
-      "status": "active"
+      "status": "complete"
     },
     "W06": {
-      "status": "pending"
+      "status": "active"
     },
     "W07": {
       "status": "pending"
@@ -181,10 +181,10 @@
     "W10": {
       "status": "pending"
     },
-    "current_stage": "W04",
-    "completed_through": 5,
-    "active_position": 6,
-    "status_label": "Screening complete; awaiting species coding"
+    "current_stage": "W05",
+    "completed_through": 6,
+    "active_position": 7,
+    "status_label": "Species coding complete; awaiting geography coding"
   },
   "workflow_runs": {
     "W00": "45130154568",
@@ -192,7 +192,7 @@
     "W02": "46303212744",
     "W03": "46307481463",
     "W04": "46428322544",
-    "W05": "45989191441",
+    "W05": "46429230011",
     "W06": "45989191441",
     "W07": "45989191441",
     "W08": "45999469513"
