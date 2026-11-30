@@ -1,0 +1,1486 @@
+{
+  "schema": "living-evidence-map-internal-output-registry-v1",
+  "generated_at_utc": "2026-11-30T20:58:59Z",
+  "search_date": "2026-11-23",
+  "update_id": "w00-run-45130154568",
+  "note": "Internal repository registry. Not intended for publication.",
+  "zenodo_policy": "All workflow Zenodo deposits listed here are restricted.",
+  "database_searches": [
+    {
+      "database": "AGRICOLA",
+      "code": "agricola",
+      "search_date": "2026-11-23",
+      "results": 2746
+    },
+    {
+      "database": "CAB Abstracts",
+      "code": "cab",
+      "search_date": "2026-09-30",
+      "results": 26907
+    },
+    {
+      "database": "Citation chasing",
+      "code": "citation_chasing",
+      "search_date": "2026-11-23",
+      "results": 33316
+    },
+    {
+      "database": "Ebsco Africa Wide",
+      "code": "ebsco_africa_wide",
+      "search_date": "2026-11-23",
+      "results": 867
+    },
+    {
+      "database": "Ebsco Amed",
+      "code": "ebsco_amed",
+      "search_date": "2026-11-23",
+      "results": 6
+    },
+    {
+      "database": "Ebsco Atla Religion",
+      "code": "ebsco_atla_religion",
+      "search_date": "2026-11-23",
+      "results": 1
+    },
+    {
+      "database": "Ebsco Biological Agricultural Index",
+      "code": "ebsco_biological_agricultural_index",
+      "search_date": "2026-11-23",
+      "results": 5869
+    },
+    {
+      "database": "Ebsco Cinahl",
+      "code": "ebsco_cinahl",
+      "search_date": "2026-11-23",
+      "results": 204
+    },
+    {
+      "database": "Ebsco Econlit",
+      "code": "ebsco_econlit",
+      "search_date": "2026-11-23",
+      "results": 628
+    },
+    {
+      "database": "Ebsco Family Society",
+      "code": "ebsco_family_society",
+      "search_date": "2026-11-23",
+      "results": 242
+    },
+    {
+      "database": "Ebsco Greenfile",
+      "code": "ebsco_greenfile",
+      "search_date": "2026-11-23",
+      "results": 1834
+    },
+    {
+      "database": "Ebsco Medline",
+      "code": "ebsco_medline",
+      "search_date": "2026-11-23",
+      "results": 13784
+    },
+    {
+      "database": "Ebsco Mla",
+      "code": "ebsco_mla",
+      "search_date": "2026-11-23",
+      "results": 10
+    },
+    {
+      "database": "Ebsco Political Science",
+      "code": "ebsco_political_science",
+      "search_date": "2026-11-23",
+      "results": 83
+    },
+    {
+      "database": "Ebsco Psycinfo",
+      "code": "ebsco_psycinfo",
+      "search_date": "2026-11-23",
+      "results": 195
+    },
+    {
+      "database": "Ebsco Waters Oceans",
+      "code": "ebsco_waters_oceans",
+      "search_date": "2026-11-23",
+      "results": 10567
+    },
+    {
+      "database": "Ethos",
+      "code": "ethos",
+      "search_date": "2026-11-23",
+      "results": 212
+    },
+    {
+      "database": "OpenAlex",
+      "code": "openalex",
+      "search_date": "2026-11-23",
+      "results": 29800
+    },
+    {
+      "database": "ProQuest/PQD&T",
+      "code": "proquest",
+      "search_date": "2026-10-18",
+      "results": 1577
+    },
+    {
+      "database": "Scopus",
+      "code": "scopus",
+      "search_date": "2026-11-23",
+      "results": 20154
+    },
+    {
+      "database": "The Lens",
+      "code": "lens",
+      "search_date": "2026-11-23",
+      "results": 24367
+    },
+    {
+      "database": "WoSCC",
+      "code": "wos",
+      "search_date": "2026-11-23",
+      "results": 43030
+    }
+  ],
+  "zenodo_records": [
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "full",
+      "doi": "10.5281/zenodo.22921060",
+      "record_url": "https://zenodo.org/records/22921060",
+      "visibility": "restricted",
+      "source_run_id": "35730574878",
+      "published_at_utc": "2026-09-23T20:47:03Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "full",
+      "doi": "10.5281/zenodo.22925311",
+      "record_url": "https://zenodo.org/records/22925311",
+      "visibility": "restricted",
+      "source_run_id": "35731899007",
+      "published_at_utc": "2026-09-23T20:47:16Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "full",
+      "doi": "10.5281/zenodo.22920797",
+      "record_url": "https://zenodo.org/records/22920797",
+      "visibility": "restricted",
+      "source_run_id": "35735412308",
+      "published_at_utc": "2026-09-23T15:26:10Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "full",
+      "doi": "10.5281/zenodo.23165151",
+      "record_url": "https://zenodo.org/records/23165151",
+      "visibility": "restricted",
+      "source_run_id": "37326710853",
+      "published_at_utc": "2026-10-05T14:51:52Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "full",
+      "doi": "10.5281/zenodo.23168156",
+      "record_url": "https://zenodo.org/records/23168156",
+      "visibility": "restricted",
+      "source_run_id": "37346236893",
+      "published_at_utc": "2026-10-05T17:20:05Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "expansion",
+      "doi": "10.5281/zenodo.23452358",
+      "record_url": "https://zenodo.org/records/23452358",
+      "visibility": "restricted",
+      "source_run_id": "39127932051",
+      "published_at_utc": "2026-10-18T12:46:20Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "monthly",
+      "doi": "10.5281/zenodo.23480586",
+      "record_url": "https://zenodo.org/records/23480586",
+      "visibility": "restricted",
+      "source_run_id": "39293785276",
+      "published_at_utc": "2026-10-19T17:32:41Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "monthly",
+      "doi": "10.5281/zenodo.23481172",
+      "record_url": "https://zenodo.org/records/23481172",
+      "visibility": "restricted",
+      "source_run_id": "39298022062",
+      "published_at_utc": "2026-10-19T18:02:58Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "citation_chasing",
+      "doi": "10.5281/zenodo.23639325",
+      "record_url": "https://zenodo.org/records/23639325",
+      "visibility": "restricted",
+      "source_run_id": "40183769181",
+      "published_at_utc": "2026-10-25T10:15:08Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "citation_chasing",
+      "doi": "10.5281/zenodo.23639507",
+      "record_url": "https://zenodo.org/records/23639507",
+      "visibility": "restricted",
+      "source_run_id": "40184177676",
+      "published_at_utc": "2026-10-25T10:25:29Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "citation_chasing",
+      "doi": "10.5281/zenodo.23641402",
+      "record_url": "https://zenodo.org/records/23641402",
+      "visibility": "restricted",
+      "source_run_id": "40191412234",
+      "published_at_utc": "2026-10-25T12:06:17Z"
+    },
+    {
+      "stage": "W00",
+      "description": "Database-search archives and search provenance",
+      "state": "monthly",
+      "doi": "10.5281/zenodo.24458095",
+      "record_url": "https://zenodo.org/records/24458095",
+      "visibility": "restricted",
+      "source_run_id": "45130154568",
+      "published_at_utc": "2026-11-23T07:37:30Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "pre_adjudication",
+      "doi": "10.5281/zenodo.22932524",
+      "record_url": "https://zenodo.org/records/22932524",
+      "visibility": "restricted",
+      "source_run_id": "35964195676",
+      "published_at_utc": "2026-09-24T06:49:37Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "final",
+      "doi": "10.5281/zenodo.22953437",
+      "record_url": "https://zenodo.org/records/22953437",
+      "visibility": "restricted",
+      "source_run_id": "36103542054",
+      "published_at_utc": "2026-09-25T07:16:18Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.22958748",
+      "record_url": "https://zenodo.org/records/22958748",
+      "visibility": "restricted",
+      "source_run_id": "36128255337",
+      "published_at_utc": "2026-09-25T12:07:04Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.23096518",
+      "record_url": "https://zenodo.org/records/23096518",
+      "visibility": "restricted",
+      "source_run_id": "36971418284",
+      "published_at_utc": "2026-10-02T06:30:47Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.23172862",
+      "record_url": "https://zenodo.org/records/23172862",
+      "visibility": "restricted",
+      "source_run_id": "37373748707",
+      "published_at_utc": "2026-10-05T22:12:01Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "final",
+      "doi": "10.5281/zenodo.23211736",
+      "record_url": "https://zenodo.org/records/23211736",
+      "visibility": "restricted",
+      "source_run_id": "37608813159",
+      "published_at_utc": "2026-10-07T12:00:29Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.23455348",
+      "record_url": "https://zenodo.org/records/23455348",
+      "visibility": "restricted",
+      "source_run_id": "39140209398",
+      "published_at_utc": "2026-10-18T16:15:02Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.23602204",
+      "record_url": "https://zenodo.org/records/23602204",
+      "visibility": "restricted",
+      "source_run_id": "39990028078",
+      "published_at_utc": "2026-10-23T18:05:58Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.23648657",
+      "record_url": "https://zenodo.org/records/23648657",
+      "visibility": "restricted",
+      "source_run_id": "40218882441",
+      "published_at_utc": "2026-10-25T19:11:44Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.24516526",
+      "record_url": "https://zenodo.org/records/24516526",
+      "visibility": "restricted",
+      "source_run_id": "45459473670",
+      "published_at_utc": "2026-11-24T22:12:19Z"
+    },
+    {
+      "stage": "W01",
+      "description": "Deduplication state and canonical record set",
+      "state": "delta",
+      "doi": "10.5281/zenodo.24656318",
+      "record_url": "https://zenodo.org/records/24656318",
+      "visibility": "restricted",
+      "source_run_id": "46272808147",
+      "published_at_utc": "2026-11-29T16:02:46Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.22960664",
+      "record_url": "https://zenodo.org/records/22960664",
+      "visibility": "restricted",
+      "source_run_id": "36137804187",
+      "published_at_utc": "2026-09-25T14:01:15Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "canonical_correction_patch",
+      "doi": "10.5281/zenodo.22963024",
+      "record_url": "https://zenodo.org/records/22963024",
+      "visibility": "restricted",
+      "source_run_id": "36159140553",
+      "published_at_utc": "2026-09-25T16:19:02Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23066757",
+      "record_url": "https://zenodo.org/records/23066757",
+      "visibility": "restricted",
+      "source_run_id": "36725200424",
+      "published_at_utc": "2026-09-30T17:13:18Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23104611",
+      "record_url": "https://zenodo.org/records/23104611",
+      "visibility": "restricted",
+      "source_run_id": "37016080508",
+      "published_at_utc": "2026-10-02T14:18:03Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23173268",
+      "record_url": "https://zenodo.org/records/23173268",
+      "visibility": "restricted",
+      "source_run_id": "37381023181",
+      "published_at_utc": "2026-10-05T22:44:34Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23218257",
+      "record_url": "https://zenodo.org/records/23218257",
+      "visibility": "restricted",
+      "source_run_id": "37648955012",
+      "published_at_utc": "2026-10-07T16:20:55Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23455864",
+      "record_url": "https://zenodo.org/records/23455864",
+      "visibility": "restricted",
+      "source_run_id": "39144383368",
+      "published_at_utc": "2026-10-18T16:47:56Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23602786",
+      "record_url": "https://zenodo.org/records/23602786",
+      "visibility": "restricted",
+      "source_run_id": "40000668150",
+      "published_at_utc": "2026-10-23T18:49:55Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.23660521",
+      "record_url": "https://zenodo.org/records/23660521",
+      "visibility": "restricted",
+      "source_run_id": "40289685551",
+      "published_at_utc": "2026-10-26T08:27:28Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.24570425",
+      "record_url": "https://zenodo.org/records/24570425",
+      "visibility": "restricted",
+      "source_run_id": "45886317416",
+      "published_at_utc": "2026-11-26T20:12:51Z"
+    },
+    {
+      "stage": "W02",
+      "description": "Bibliographic enrichment patch/state",
+      "state": "enrichment_patch",
+      "doi": "10.5281/zenodo.24662365",
+      "record_url": "https://zenodo.org/records/24662365",
+      "visibility": "restricted",
+      "source_run_id": "46303212744",
+      "published_at_utc": "2026-11-29T20:14:56Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.22965938",
+      "record_url": "https://zenodo.org/records/22965938",
+      "visibility": "restricted",
+      "source_run_id": "36172718538",
+      "published_at_utc": "2026-09-25T18:55:05Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.23105974",
+      "record_url": "https://zenodo.org/records/23105974",
+      "visibility": "restricted",
+      "source_run_id": "37024164176",
+      "published_at_utc": "2026-10-02T15:40:17Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.23173931",
+      "record_url": "https://zenodo.org/records/23173931",
+      "visibility": "restricted",
+      "source_run_id": "37385439517",
+      "published_at_utc": "2026-10-05T23:22:00Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.23218820",
+      "record_url": "https://zenodo.org/records/23218820",
+      "visibility": "restricted",
+      "source_run_id": "37654051293",
+      "published_at_utc": "2026-10-07T16:46:49Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.23456242",
+      "record_url": "https://zenodo.org/records/23456242",
+      "visibility": "restricted",
+      "source_run_id": "39147451019",
+      "published_at_utc": "2026-10-18T17:17:42Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.23604279",
+      "record_url": "https://zenodo.org/records/23604279",
+      "visibility": "restricted",
+      "source_run_id": "40015813902",
+      "published_at_utc": "2026-10-23T20:25:25Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.23661418",
+      "record_url": "https://zenodo.org/records/23661418",
+      "visibility": "restricted",
+      "source_run_id": "40295089149",
+      "published_at_utc": "2026-10-26T09:17:47Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.24570999",
+      "record_url": "https://zenodo.org/records/24570999",
+      "visibility": "restricted",
+      "source_run_id": "45891636461",
+      "published_at_utc": "2026-11-26T20:51:59Z"
+    },
+    {
+      "stage": "W03",
+      "description": "Retraction and publication-status assessment",
+      "state": "",
+      "doi": "10.5281/zenodo.24663091",
+      "record_url": "https://zenodo.org/records/24663091",
+      "visibility": "restricted",
+      "source_run_id": "46307481463",
+      "published_at_utc": "2026-11-29T21:05:23Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.22973914",
+      "record_url": "https://zenodo.org/records/22973914",
+      "visibility": "restricted",
+      "source_run_id": "36227737500",
+      "published_at_utc": "2026-09-26T08:03:33Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.23117851",
+      "record_url": "https://zenodo.org/records/23117851",
+      "visibility": "restricted",
+      "source_run_id": "37051672356",
+      "published_at_utc": "2026-10-03T08:24:48Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.23195313",
+      "record_url": "https://zenodo.org/records/23195313",
+      "visibility": "restricted",
+      "source_run_id": "37456188910",
+      "published_at_utc": "2026-10-06T18:37:46Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.23231406",
+      "record_url": "https://zenodo.org/records/23231406",
+      "visibility": "restricted",
+      "source_run_id": "37679581307",
+      "published_at_utc": "2026-10-08T06:24:56Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.23458458",
+      "record_url": "https://zenodo.org/records/23458458",
+      "visibility": "restricted",
+      "source_run_id": "39150923062",
+      "published_at_utc": "2026-10-18T19:56:56Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.23605686",
+      "record_url": "https://zenodo.org/records/23605686",
+      "visibility": "restricted",
+      "source_run_id": "40028381004",
+      "published_at_utc": "2026-10-23T22:19:42Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.23685468",
+      "record_url": "https://zenodo.org/records/23685468",
+      "visibility": "restricted",
+      "source_run_id": "40298490744",
+      "published_at_utc": "2026-10-27T08:04:22Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.24586301",
+      "record_url": "https://zenodo.org/records/24586301",
+      "visibility": "restricted",
+      "source_run_id": "45968696491",
+      "published_at_utc": "2026-11-27T11:20:15Z"
+    },
+    {
+      "stage": "W04",
+      "description": "Title/abstract relevance-screening state",
+      "state": "",
+      "doi": "10.5281/zenodo.24685719",
+      "record_url": "https://zenodo.org/records/24685719",
+      "visibility": "restricted",
+      "source_run_id": "46428322544",
+      "published_at_utc": "2026-11-30T13:36:31Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.22982751",
+      "record_url": "https://zenodo.org/records/22982751",
+      "visibility": "restricted",
+      "source_run_id": "36268840588",
+      "published_at_utc": "2026-09-26T20:32:22Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23118205",
+      "record_url": "https://zenodo.org/records/23118205",
+      "visibility": "restricted",
+      "source_run_id": "37110114836",
+      "published_at_utc": "2026-10-03T08:52:23Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23195813",
+      "record_url": "https://zenodo.org/records/23195813",
+      "visibility": "restricted",
+      "source_run_id": "37511638503",
+      "published_at_utc": "2026-10-06T18:55:34Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23232100",
+      "record_url": "https://zenodo.org/records/23232100",
+      "visibility": "restricted",
+      "source_run_id": "37739192921",
+      "published_at_utc": "2026-10-08T07:02:28Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23458662",
+      "record_url": "https://zenodo.org/records/23458662",
+      "visibility": "restricted",
+      "source_run_id": "39160841782",
+      "published_at_utc": "2026-10-18T20:12:09Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23605796",
+      "record_url": "https://zenodo.org/records/23605796",
+      "visibility": "restricted",
+      "source_run_id": "40028381004",
+      "published_at_utc": "2026-10-23T22:40:38Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23686007",
+      "record_url": "https://zenodo.org/records/23686007",
+      "visibility": "restricted",
+      "source_run_id": "40471893503",
+      "published_at_utc": "2026-10-27T08:34:51Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.24586845",
+      "record_url": "https://zenodo.org/records/24586845",
+      "visibility": "restricted",
+      "source_run_id": "45989191441",
+      "published_at_utc": "2026-11-27T11:38:55Z"
+    },
+    {
+      "stage": "W05",
+      "description": "Deterministic species annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.24686290",
+      "record_url": "https://zenodo.org/records/24686290",
+      "visibility": "restricted",
+      "source_run_id": "46429230011",
+      "published_at_utc": "2026-11-30T13:58:08Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.22983049",
+      "record_url": "https://zenodo.org/records/22983049",
+      "visibility": "restricted",
+      "source_run_id": "36265092530",
+      "published_at_utc": "2026-09-26T21:02:43Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23119991",
+      "record_url": "https://zenodo.org/records/23119991",
+      "visibility": "restricted",
+      "source_run_id": "37114864202",
+      "published_at_utc": "2026-10-03T11:08:20Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23196317",
+      "record_url": "https://zenodo.org/records/23196317",
+      "visibility": "restricted",
+      "source_run_id": "37515511948",
+      "published_at_utc": "2026-10-06T19:31:00Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23233658",
+      "record_url": "https://zenodo.org/records/23233658",
+      "visibility": "restricted",
+      "source_run_id": "37744038306",
+      "published_at_utc": "2026-10-08T08:15:02Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23459040",
+      "record_url": "https://zenodo.org/records/23459040",
+      "visibility": "restricted",
+      "source_run_id": "39160841782",
+      "published_at_utc": "2026-10-18T20:40:56Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23606754",
+      "record_url": "https://zenodo.org/records/23606754",
+      "visibility": "restricted",
+      "source_run_id": "40028381004",
+      "published_at_utc": "2026-10-23T23:31:57Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23687311",
+      "record_url": "https://zenodo.org/records/23687311",
+      "visibility": "restricted",
+      "source_run_id": "40471893503",
+      "published_at_utc": "2026-10-27T09:44:51Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.24587611",
+      "record_url": "https://zenodo.org/records/24587611",
+      "visibility": "restricted",
+      "source_run_id": "45989191441",
+      "published_at_utc": "2026-11-27T12:01:01Z"
+    },
+    {
+      "stage": "W06",
+      "description": "Geographic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.24689225",
+      "record_url": "https://zenodo.org/records/24689225",
+      "visibility": "restricted",
+      "source_run_id": "46429230011",
+      "published_at_utc": "2026-11-30T15:45:38Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23070343",
+      "record_url": "https://zenodo.org/records/23070343",
+      "visibility": "restricted",
+      "source_run_id": "36772700615",
+      "published_at_utc": "2026-09-30T20:38:17Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23131972",
+      "record_url": "https://zenodo.org/records/23131972",
+      "visibility": "restricted",
+      "source_run_id": "37153534771",
+      "published_at_utc": "2026-10-04T05:36:33Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23198066",
+      "record_url": "https://zenodo.org/records/23198066",
+      "visibility": "restricted",
+      "source_run_id": "37515511948",
+      "published_at_utc": "2026-10-06T21:28:33Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23236608",
+      "record_url": "https://zenodo.org/records/23236608",
+      "visibility": "restricted",
+      "source_run_id": "37751063787",
+      "published_at_utc": "2026-10-08T10:34:10Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23459323",
+      "record_url": "https://zenodo.org/records/23459323",
+      "visibility": "restricted",
+      "source_run_id": "39160841782",
+      "published_at_utc": "2026-10-18T21:04:05Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23606995",
+      "record_url": "https://zenodo.org/records/23606995",
+      "visibility": "restricted",
+      "source_run_id": "40028381004",
+      "published_at_utc": "2026-10-23T23:58:56Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.23723166",
+      "record_url": "https://zenodo.org/records/23723166",
+      "visibility": "restricted",
+      "source_run_id": "40649939237",
+      "published_at_utc": "2026-10-28T07:27:19Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.24588212",
+      "record_url": "https://zenodo.org/records/24588212",
+      "visibility": "restricted",
+      "source_run_id": "45989191441",
+      "published_at_utc": "2026-11-27T12:22:41Z"
+    },
+    {
+      "stage": "W07",
+      "description": "Topic annotation state",
+      "state": "",
+      "doi": "10.5281/zenodo.24692077",
+      "record_url": "https://zenodo.org/records/24692077",
+      "visibility": "restricted",
+      "source_run_id": "46429230011",
+      "published_at_utc": "2026-11-30T17:34:24Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.22998606",
+      "record_url": "https://doi.org/10.5281/zenodo.22998606",
+      "visibility": "restricted",
+      "source_run_id": "36328298079",
+      "published_at_utc": "2026-09-27T15:16:12Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.22998934",
+      "record_url": "https://doi.org/10.5281/zenodo.22998934",
+      "visibility": "restricted",
+      "source_run_id": "36329841121",
+      "published_at_utc": "2026-09-27T15:39:33Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23020526",
+      "record_url": "https://doi.org/10.5281/zenodo.23020526",
+      "visibility": "restricted",
+      "source_run_id": "36442875006",
+      "published_at_utc": "2026-09-28T16:51:01Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23138991",
+      "record_url": "https://doi.org/10.5281/zenodo.23138991",
+      "visibility": "restricted",
+      "source_run_id": "37211675882",
+      "published_at_utc": "2026-10-04T15:20:03Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23145712",
+      "record_url": "https://doi.org/10.5281/zenodo.23145712",
+      "visibility": "restricted",
+      "source_run_id": "37234697766",
+      "published_at_utc": "2026-10-04T21:24:22Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23238386",
+      "record_url": "https://doi.org/10.5281/zenodo.23238386",
+      "visibility": "restricted",
+      "source_run_id": "37772061455",
+      "published_at_utc": "2026-10-08T12:14:06Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23459613",
+      "record_url": "https://doi.org/10.5281/zenodo.23459613",
+      "visibility": "restricted",
+      "source_run_id": "39166740853",
+      "published_at_utc": "2026-10-18T21:27:32Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23607235",
+      "record_url": "https://doi.org/10.5281/zenodo.23607235",
+      "visibility": "restricted",
+      "source_run_id": "40028381004",
+      "published_at_utc": "2026-10-24T00:26:44Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.23725124",
+      "record_url": "https://doi.org/10.5281/zenodo.23725124",
+      "visibility": "restricted",
+      "source_run_id": "40656599532",
+      "published_at_utc": "2026-10-28T08:59:05Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "superseded",
+      "doi": "10.5281/zenodo.24589202",
+      "record_url": "https://doi.org/10.5281/zenodo.24589202",
+      "visibility": "restricted",
+      "source_run_id": "45999469513",
+      "published_at_utc": "2026-11-27T13:08:58Z"
+    },
+    {
+      "stage": "W08",
+      "description": "Final adjudicated canonical evidence-map state",
+      "state": "authoritative",
+      "doi": "10.5281/zenodo.24693730",
+      "record_url": "https://doi.org/10.5281/zenodo.24693730",
+      "visibility": "restricted",
+      "source_run_id": "46479930999",
+      "published_at_utc": "2026-11-30T18:44:51Z"
+    }
+  ],
+  "files": [
+    {
+      "category": "Data",
+      "path": "docs/reporting/workflow_09/data/living_evidence_map_canonical_final.ris",
+      "description": "RIS export of the final canonical included-record set",
+      "format": "RIS",
+      "bytes": 68601065,
+      "sha256": "5dd60779a5e443fcfb555b73f0edcebd1457bbcc85b7b04f6a52ea42da3e83a2"
+    },
+    {
+      "category": "Data",
+      "path": "docs/reporting/workflow_09/data/living_evidence_map_canonical_final.ris.manifest.json",
+      "description": "Manifest and checksum for the final RIS export",
+      "format": "JSON",
+      "bytes": 831,
+      "sha256": "5f758060cbfc6bf12dc1f7c118053d5e99ac3d9f4cacb9113bc9640f7ba63e7f"
+    },
+    {
+      "category": "Report",
+      "path": "docs/reporting/workflow_09/manuscript/methods.html",
+      "description": "Rendered methods report",
+      "format": "HTML",
+      "bytes": 944661,
+      "sha256": "83f4b1b24a408f0ecf397a001e0ac1974286c7487a3f0cbec5ada4d0cb9a22fd"
+    },
+    {
+      "category": "Report",
+      "path": "docs/reporting/workflow_09/manuscript/methods.pdf",
+      "description": "PDF methods report",
+      "format": "PDF",
+      "bytes": 123117,
+      "sha256": "48b7bb792d7ff4aac93db5b4230d6f5fdff5d770218c9353ecda9074a82dd6d9"
+    },
+    {
+      "category": "Report",
+      "path": "docs/reporting/workflow_09/manuscript/results.html",
+      "description": "Rendered results report",
+      "format": "HTML",
+      "bytes": 11777898,
+      "sha256": "3b226649ca4fce9d9b20f00dc9abb2162e34907f824e4c582811a1be4a652ccb"
+    },
+    {
+      "category": "Report",
+      "path": "docs/reporting/workflow_09/manuscript/results.pdf",
+      "description": "PDF results report",
+      "format": "PDF",
+      "bytes": 2733051,
+      "sha256": "7af0979298ab8cfbd4fcba689e8c71522d729860a1128ed688de9b4e36370cfc"
+    },
+    {
+      "category": "Metadata",
+      "path": "docs/reporting/workflow_09/flow_counts.json",
+      "description": "Workflow flow counts used for reporting",
+      "format": "JSON",
+      "bytes": 5382,
+      "sha256": "6f6966cd047d662ec10958537b30315b5dd4884ee93536baebb6e9cc4564fd1f"
+    },
+    {
+      "category": "Metadata",
+      "path": "docs/reporting/workflow_09/flow_human_validation.csv",
+      "description": "Human-validation flow summary",
+      "format": "CSV",
+      "bytes": 6431,
+      "sha256": "23cbbffd2a630f856f28d91418fef4918b7cdf5a251b80432cadfac054d83e3c"
+    },
+    {
+      "category": "Validation",
+      "path": "docs/reporting/workflow_09/data/human_validation/human_validation_summary.json",
+      "description": "Human/model validation summary",
+      "format": "JSON",
+      "bytes": 835,
+      "sha256": "da09c17ed8184d252d9b90e486bbddbe6d87510c76b42a511169f2aa66e27d07"
+    },
+    {
+      "category": "Validation",
+      "path": "docs/reporting/workflow_09/data/human_validation/model_validation_history.csv",
+      "description": "Model validation history",
+      "format": "CSV",
+      "bytes": 294,
+      "sha256": "d53309fb0af1f08bb0ce9625127f960aa473525c6ffdcfea69a88491e5ca72d0"
+    },
+    {
+      "category": "Validation",
+      "path": "docs/reporting/workflow_09/data/human_validation/human_consistency_history.csv",
+      "description": "Human consistency history",
+      "format": "CSV",
+      "bytes": 375,
+      "sha256": "fa98be23e3757a55efb1b8275d7eb66e57bb402870a59f8b5d3c288eea0cfa66"
+    },
+    {
+      "category": "Validation",
+      "path": "docs/reporting/workflow_09/data/human_validation/human_consistency_cumulative.csv",
+      "description": "Cumulative human consistency statistics",
+      "format": "CSV",
+      "bytes": 109,
+      "sha256": "0d6de22644de49f51b01afd9a09fb7775625d2659d003551203b2a7783c7a7c7"
+    },
+    {
+      "category": "Codebook",
+      "path": "user_input/workflow04_screening_highlight_terms.csv",
+      "description": "W04 screening highlight-term configuration",
+      "format": "CSV",
+      "bytes": 3050,
+      "sha256": "901dcded3fb117299db3c182531a496da7a7e62716497803d3b91d9f5caab0e8"
+    },
+    {
+      "category": "Codebook",
+      "path": "user_input/workflow05_deterministic_concepts.csv",
+      "description": "Deterministic W05 concept definitions",
+      "format": "CSV",
+      "bytes": 2579,
+      "sha256": "e86468bf2972da16987bc0b1b4c0cb106e5f4de7229de1399e82ca79ba3b8059"
+    },
+    {
+      "category": "Codebook",
+      "path": "user_input/workflow05_species_dictionary_reference.csv",
+      "description": "Species dictionary reference",
+      "format": "CSV",
+      "bytes": 15272,
+      "sha256": "11fb9468cd64d91e7053f6443eb7e801afe6c0c0ea00c6f929f96571c4d72eaa"
+    },
+    {
+      "category": "Codebook",
+      "path": "user_input/workflow07_topic_ontology.csv",
+      "description": "Topic ontology used for W07/W08 coding",
+      "format": "CSV",
+      "bytes": 134574,
+      "sha256": "4ad41f90e35099fdf5f0eb463c86d9245d07b357940804a4faa090eba452f798"
+    },
+    {
+      "category": "Dashboard",
+      "path": "docs/index.html",
+      "description": "Dashboard HTML source",
+      "format": "HTML",
+      "bytes": 66868,
+      "sha256": "0cf0d41b4b0a5abbdf5db740a14f85837f7e8280b68439afc0013684dd892899"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_01_flow_diagram.pdf",
+      "description": "Workflow 09 figure: figure_01_flow_diagram.pdf",
+      "format": "PDF",
+      "bytes": 29107,
+      "sha256": "24445dbb3a69b10ca27046cdd916ef659e008fbfef032bb4623a0a7bd4ae70c0"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_02_database_unique_contribution.pdf",
+      "description": "Workflow 09 figure: figure_02_database_unique_contribution.pdf",
+      "format": "PDF",
+      "bytes": 5594,
+      "sha256": "ae83f04a822f4bbd0ea6dea4161eb8713bada433a5fb6712bcd61432a7eb63c5"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_03_database_overlap.pdf",
+      "description": "Workflow 09 figure: figure_03_database_overlap.pdf",
+      "format": "PDF",
+      "bytes": 492617,
+      "sha256": "203ffe81e7b7d1ad93a186c50863eddaf16336724cb1fcaa17e72edbf13bce1a"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_04_publication_year_species.pdf",
+      "description": "Workflow 09 figure: figure_04_publication_year_species.pdf",
+      "format": "PDF",
+      "bytes": 30180,
+      "sha256": "85c1036532234f12deaa37352597475a6c548f66c7d016d239738f4fac3e8062"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_05_publication_year_topics.pdf",
+      "description": "Workflow 09 figure: figure_05_publication_year_topics.pdf",
+      "format": "PDF",
+      "bytes": 27598,
+      "sha256": "7e087465b33b882bb1f410aa45604a97aa4a6a9dbf10f4e9edd7b7c79ac13199"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_06_country_choropleth.pdf",
+      "description": "Workflow 09 figure: figure_06_country_choropleth.pdf",
+      "format": "PDF",
+      "bytes": 637286,
+      "sha256": "896aaae397bf54326a471781923ea43923b1d2efa37ef1c2acc16875f29fb7a9"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_07_country_species.pdf",
+      "description": "Workflow 09 figure: figure_07_country_species.pdf",
+      "format": "PDF",
+      "bytes": 25919,
+      "sha256": "855e601516f0b1e6d6dc9937acb9927e20e5051888eb75e8c84167e0d2d2c1e2"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_08_top_level_topics.pdf",
+      "description": "Workflow 09 figure: figure_08_top_level_topics.pdf",
+      "format": "PDF",
+      "bytes": 25110,
+      "sha256": "39b1af0318260748d4f345c641e2205383581cff09b8d68dd4911068cbc725b3"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_09_production.pdf",
+      "description": "Workflow 09 figure: figure_09_production.pdf",
+      "format": "PDF",
+      "bytes": 34780,
+      "sha256": "454ced70b56a6a6b8b5c98eef37456f7dfd9dfe289fe3f0a4a9fd785c5de3150"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_10_environment.pdf",
+      "description": "Workflow 09 figure: figure_10_environment.pdf",
+      "format": "PDF",
+      "bytes": 32863,
+      "sha256": "7b793725b4b2cfca646afa715639de6831dd4598dbdc5d57a1ff19814f8ad424"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_11_methods.pdf",
+      "description": "Workflow 09 figure: figure_11_methods.pdf",
+      "format": "PDF",
+      "bytes": 23991,
+      "sha256": "6e44bf0a15922a3bb5a00c7d9b1f3d2d7ba19e8e10c8923b0e4a58def5f4e0b9"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_12_industry_and_governance.pdf",
+      "description": "Workflow 09 figure: figure_12_industry_and_governance.pdf",
+      "format": "PDF",
+      "bytes": 25410,
+      "sha256": "cb4afcce7c82b7f1d76887f1fe8d6f1fd3a80e07c699429a1a1913634532304e"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_13_product.pdf",
+      "description": "Workflow 09 figure: figure_13_product.pdf",
+      "format": "PDF",
+      "bytes": 25727,
+      "sha256": "14aa68a05d56b99e4d42d571409e3735451baa55d78d81ac273dc04483deeca8"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_14_people_and_society.pdf",
+      "description": "Workflow 09 figure: figure_14_people_and_society.pdf",
+      "format": "PDF",
+      "bytes": 26135,
+      "sha256": "59db5d325130290ff4eedb49721b5af17fbed21c7b83a6ddad374c3c9b013a7c"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_15_inputs_and_resources.pdf",
+      "description": "Workflow 09 figure: figure_15_inputs_and_resources.pdf",
+      "format": "PDF",
+      "bytes": 24617,
+      "sha256": "ad76a25ce2d3470b476e4d2a10fadc08054ad8e6d3e2480c6f72c99c23187a75"
+    },
+    {
+      "category": "Figure",
+      "path": "docs/reporting/workflow_09/figures/figure_16_umbrella_review.pdf",
+      "description": "Workflow 09 figure: figure_16_umbrella_review.pdf",
+      "format": "PDF",
+      "bytes": 33087,
+      "sha256": "0f99cb9459bca5a7fd50bf77feefd1c8b741b4dc2d483ef51f7d8450d48bd018"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/manifest.json",
+      "description": "Compact workflow reporting input: manifest.json",
+      "format": "JSON",
+      "bytes": 3735,
+      "sha256": "56de53912fa393fec8784d9d755b510e1220f5a8514396ceb8af62f895f7fb7e"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w00_database_search_hits.csv",
+      "description": "Compact workflow reporting input: w00_database_search_hits.csv",
+      "format": "CSV",
+      "bytes": 444,
+      "sha256": "d510b456eb6b13e00c546d2625cc9a672247b864f75c0665d1bb1e5075bf974e"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w00_summary.json",
+      "description": "Compact workflow reporting input: w00_summary.json",
+      "format": "JSON",
+      "bytes": 594,
+      "sha256": "d5a67be2dfb3dd1bd5e6cb53f27cd3f0fc80e65308f73bd106ee0eb030a7a3a0"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w01_source_intersections.csv",
+      "description": "Compact workflow reporting input: w01_source_intersections.csv",
+      "format": "CSV",
+      "bytes": 24482,
+      "sha256": "a6d0f96f114b2bebe41696b13a0f1857c3c171cf917fba6c0ba94c04da66c3c8"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w01_source_manifest.json",
+      "description": "Compact workflow reporting input: w01_source_manifest.json",
+      "format": "JSON",
+      "bytes": 797,
+      "sha256": "d94e59899ea4a9a01893109e07563e2652418fc4eef59f63f59fc4788f81624c"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w01_source_membership.csv",
+      "description": "Compact workflow reporting input: w01_source_membership.csv",
+      "format": "CSV",
+      "bytes": 4538326,
+      "sha256": "f9cc852be63498651b8acdba8f31d8b7e48e99cfd45f7181363ba2cf6fbdbb5a"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w01_source_summary.csv",
+      "description": "Compact workflow reporting input: w01_source_summary.csv",
+      "format": "CSV",
+      "bytes": 1205,
+      "sha256": "85befaeb5458872891687409526c662d974d9bb81bce654cdeee964d2de42089"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w01_summary.json",
+      "description": "Compact workflow reporting input: w01_summary.json",
+      "format": "JSON",
+      "bytes": 597,
+      "sha256": "b71562161873b8bc0ffd0842dab8994e330f778295aad6ec1a9a106bfde82759"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w02_summary.json",
+      "description": "Compact workflow reporting input: w02_summary.json",
+      "format": "JSON",
+      "bytes": 677,
+      "sha256": "f5d46072d5599eaf4bc80e1ccb2c784ef05484dffa7b47cea40e0a1eec2b0aa5"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w03_summary.json",
+      "description": "Compact workflow reporting input: w03_summary.json",
+      "format": "JSON",
+      "bytes": 638,
+      "sha256": "b2d287c2bd0cecc28f57665417d7ab6fc75307c085d6a7eb13bc366ba82b7c2a"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w04_summary.json",
+      "description": "Compact workflow reporting input: w04_summary.json",
+      "format": "JSON",
+      "bytes": 488,
+      "sha256": "13cccdbd4672de5787fa66e533e34ac9e2f93b361b447da918794eefc7ba7e43"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w05_summary.json",
+      "description": "Compact workflow reporting input: w05_summary.json",
+      "format": "JSON",
+      "bytes": 473,
+      "sha256": "2f1e111363f1baa1dfa77a95a08ec57f8f2590c3a667b9b2d7ca0fa5522bacf1"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w06_summary.json",
+      "description": "Compact workflow reporting input: w06_summary.json",
+      "format": "JSON",
+      "bytes": 544,
+      "sha256": "376b2dee9d779b63cdf6ba2bfe32b8ca0e8a17c46a5314c4a9e907d0266c1924"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w07_summary.json",
+      "description": "Compact workflow reporting input: w07_summary.json",
+      "format": "JSON",
+      "bytes": 600,
+      "sha256": "f5fd455bec23f2768335c57d7bf5813944b7d3a90513de762abc4e5dba750723"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w08_source_intersections.csv",
+      "description": "Compact workflow reporting input: w08_source_intersections.csv",
+      "format": "CSV",
+      "bytes": 20666,
+      "sha256": "e3f0b4878a6bccc9b98285ea17f8b2e45d33982213034fea997fa7e504b4b709"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w08_source_manifest.json",
+      "description": "Compact workflow reporting input: w08_source_manifest.json",
+      "format": "JSON",
+      "bytes": 796,
+      "sha256": "22c0ef5178db9d9e0da70ef1f74b5a6347d24dba2fce8e6ae6319917f2bd67c4"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w08_source_summary.csv",
+      "description": "Compact workflow reporting input: w08_source_summary.csv",
+      "format": "CSV",
+      "bytes": 1174,
+      "sha256": "d890ec69bcf096ba5342111021f63e3c923702b027cb8fc9dd71c8fa1b59a08d"
+    },
+    {
+      "category": "Workflow metadata",
+      "path": "docs/reporting/workflow_09/data/workflow_inputs/w08_summary.json",
+      "description": "Compact workflow reporting input: w08_summary.json",
+      "format": "JSON",
+      "bytes": 898,
+      "sha256": "ccb27ef9a072c4464cfc64ca8d20e0c6246601f850036d24bc54a4b2d37fed02"
+    },
+    {
+      "category": "W10 build artefact",
+      "path": "outputs/workflow10/living_evidence_map-internal.csv",
+      "description": "W10 internal dashboard source table",
+      "format": "CSV",
+      "bytes": 59156652,
+      "sha256": "89b9a8058b278242dc36976f38f885e99de14483231676382580bbbed42e218b"
+    },
+    {
+      "category": "W10 build artefact",
+      "path": "outputs/workflow10/dashboard-internal-data.js",
+      "description": "W10 internal dashboard data payload",
+      "format": "JS",
+      "bytes": 92981290,
+      "sha256": "1ced79adb4a73d43d6869e36ae2f0ddb5d722b536cd96732e8649692cf002143"
+    },
+    {
+      "category": "W10 build artefact",
+      "path": "outputs/workflow10/dashboard-data.js",
+      "description": "W10 public-projection dashboard data payload",
+      "format": "JS",
+      "bytes": 55354433,
+      "sha256": "f4bd371fb3d976fd1dc403ebf21fd7a35e538f517aa2cfe39aa58abf9028bb67"
+    },
+    {
+      "category": "W10 build artefact",
+      "path": "outputs/workflow10/index.html",
+      "description": "W10 dashboard HTML build",
+      "format": "HTML",
+      "bytes": 66868,
+      "sha256": "0cf0d41b4b0a5abbdf5db740a14f85837f7e8280b68439afc0013684dd892899"
+    }
+  ]
+}
