@@ -82,3 +82,5 @@ jobs:
             reduced/receipt.json
             reduced/publish_receipt.json
           if-no-files-found: ignore
+
+# Retry with exact W04 input checksum verification.
