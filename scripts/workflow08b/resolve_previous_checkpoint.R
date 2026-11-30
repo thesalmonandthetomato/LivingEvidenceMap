@@ -2,6 +2,7 @@
 # W08b: select exactly the previous completed monthly checkpoint, read-only.
 # Usage: Rscript resolve_previous_checkpoint.R registry.json target_YYYY-MM output.json
 suppressPackageStartupMessages(library(jsonlite))
+`%||%`<-function(x,y)if(is.null(x)||!length(x))y else x
 a<-commandArgs(trailingOnly=TRUE)
 if(length(a)!=3L)stop("Usage: resolve_previous_checkpoint.R registry.json YYYY-MM output.json")
 registry<-a[[1L]];month<-a[[2L]];output<-a[[3L]]
@@ -22,7 +23,10 @@ final_sha<-tolower(as.character(z$post_chasing_w08_sha256))
 if(length(final_run)!=1L||!grepl("^[0-9]+$",final_run)||
    length(final_sha)!=1L||!grepl("^[a-f0-9]{64}$",final_sha))
  stop("Previous month citation chasing is not finally accepted in W08; fail closed")
-result<-list(schema="workflow08b-previous-checkpoint-selection-v1",
+archive_sha<-tolower(as.character(z$discovery_archive_sha256 %||% ""))
+if(nzchar(archive_sha)&&!grepl("^[a-f0-9]{64}$",archive_sha))stop("Invalid historical archive SHA256")
+if(previous>="2026-11"&&!nzchar(archive_sha))stop("Accepted monthly archive SHA256 missing")
+result<-list(discovery_archive_sha256=archive_sha,schema="workflow08b-previous-checkpoint-selection-v1",
  target_month=month,previous_month=previous,zenodo_record_id=id,
  inventory_run_id=as.character(z$archive_inventory_run_id),
  previous_provider_candidates=as.integer(z$provider_candidate_ids),
