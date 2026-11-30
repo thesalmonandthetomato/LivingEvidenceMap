@@ -371,11 +371,27 @@ jobs:
         shell: Rscript {0}
         run: install.packages(c('httr2','jsonlite','readr','digest'))
 
-      - name: Download zero-topic preparation
-        uses: actions/download-artifact@v4
-        with:
-          name: workflow07-topic-complete-${{ github.run_id }}
-          path: topic
+      - name: Download and verify zero-topic preparation (retry incomplete transfers)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            rm -rf topic.incomplete
+            mkdir -p topic.incomplete
+            if gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "workflow07-topic-complete-$GITHUB_RUN_ID" --dir topic.incomplete &&
+               test -s topic.incomplete/workflow07_zero_prepare/zero_topic_rescreen_queue.csv; then
+              rm -rf topic
+              mv topic.incomplete topic
+              echo "PASS: zero-topic queue downloaded and present"
+              exit 0
+            fi
+            echo "::warning::Incomplete zero-topic artifact transfer (attempt $attempt of 4)"
+            if [ "$attempt" -lt 4 ]; then sleep "$((attempt * 10))"; fi
+          done
+          echo "::error::Cannot restore complete zero-topic queue; no model calls initiated"
+          exit 1
 
       - name: Rescreen zero-topic queue shard
         env:
