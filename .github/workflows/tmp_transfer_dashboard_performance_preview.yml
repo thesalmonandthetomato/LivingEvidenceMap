@@ -1,0 +1,69 @@
+name: TEMP transfer and deploy validated W10 preview
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/tmp_transfer_dashboard_performance_preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tmp-transfer-dashboard-performance-preview
+  cancel-in-progress: false
+jobs:
+  transfer:
+    if: github.ref == 'refs/heads/workflow01-final-architecture'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 05011a94b53e2499d835f58ef0e9db87b3c2d65d
+          persist-credentials: false
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          repository: thesalmonandthetomato/salmonevidencemap
+          ref: main
+          token: ${{ secrets.SALMON_EVIDENCE_MAP_PUBLISH_TOKEN }}
+          path: public-site
+          fetch-depth: 1
+      - name: Verify and transfer only isolated files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C public-site rev-parse HEAD)" = "173e322dbcce04f90f71d1a80253fb49ade6e479"
+          test ! -e public-site/preview
+          cp -a source/tmp/dashboard_performance_preview public-site/preview
+          cd public-site
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('preview')
+          m=json.loads((root/'manifest.json').read_text())
+          assert m['records']==29411 and m['blocks']==59 and len(m['files'])==63
+          assert m['source_commit']=='68ae101e95cf4c5c71818f0a247fdf586a80ee19'
+          expected={e['path'] for e in m['files']}|{'manifest.json'}
+          assert {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}==expected
+          for e in m['files']:
+              p=root/e['path']
+              assert p.stat().st_size==e['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==e['sha256']
+          for name,digest in m['source_hashes'].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest
+          print('PASS: all 64 preview files verified; production hashes match')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- preview/
+          test "$(git diff --cached --name-only | wc -l)" -eq 64
+          git diff --cached --name-status | awk '$1!="A" || $2!~/^preview\// {bad=1} END {exit bad}'
+          git commit -m "Transfer validated W10 performance preview run 47539284289"
+          git push origin HEAD:main
+          git rev-parse HEAD
+      - name: Dispatch temporary Pages deployment only
+        env:
+          GH_TOKEN: ${{ secrets.SALMON_EVIDENCE_MAP_PUBLISH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(git -C public-site rev-parse HEAD)"
+          gh api --method POST repos/thesalmonandthetomato/salmonevidencemap/dispatches -f event_type=w10_performance_preview_publish -f "client_payload[published_sha]=$sha"
+          echo "Dispatched isolated Pages deployment for $sha"
