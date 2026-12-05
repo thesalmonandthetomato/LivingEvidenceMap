@@ -4,6 +4,11 @@ run-name: ${{ inputs.expected_update_id != '' && format('W10 release {0} / {1} /
 on:
   workflow_dispatch:
     inputs:
+      dashboard_refresh:
+        description: 'Refresh the already-published dashboard without changing W08/W09 or current-run status'
+        required: false
+        default: false
+        type: boolean
       expected_update_id:
         required: false
         default: ''
@@ -19,6 +24,8 @@ on:
   push:
     branches: [workflow01-final-architecture]
     paths:
+      - '.github/workflows/workflow_10_dashboard.yml'
+      - 'scripts/reporting/workflow_10_paginated_dashboard.cjs'
       - 'docs/reporting/.run_workflow10_dashboard'
       - 'R/workflow_10_dashboard_from_canonical_jsonl.R'
       - 'R/workflow_10_make_public_dashboard.R'
@@ -43,6 +50,7 @@ env:
 
 jobs:
   preflight:
+    if: ${{ !(inputs.dashboard_refresh == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[w10-refresh-published]'))) }}
     runs-on: ubuntu-latest
     outputs:
       run_dashboard: ${{ steps.gate.outputs.run_dashboard }}
@@ -403,6 +411,25 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build validated paginated public dashboard
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/reporting/workflow_10_paginated_dashboard.cjs outputs/workflow10 outputs/workflow10-paginated
+          test -s outputs/workflow10-paginated/dashboard-manifest.json
+
+      - name: Upload paginated dashboard artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow10-paginated-dashboard-${{ github.run_id }}
+          path: outputs/workflow10-paginated/
+          retention-days: 30
+          if-no-files-found: error
+
       - name: Checkout public salmon evidence map repository
         uses: actions/checkout@v4
         with:
@@ -425,7 +452,10 @@ jobs:
           test -s docs/reporting/workflow_09/manuscript/results.html
           # Structural, provenance and record-count validation is performed in the preceding W10 validation step.
 
-          cp outputs/workflow10/index.html public-site/index.html
+          cp outputs/workflow10-paginated/index.html public-site/index.html
+          cp outputs/workflow10-paginated/dashboard-meta.js outputs/workflow10-paginated/search-worker.js outputs/workflow10-paginated/dashboard-manifest.json public-site/
+          rm -rf public-site/blocks
+          cp -a outputs/workflow10-paginated/blocks public-site/blocks
           cp outputs/workflow10/dashboard-data.js public-site/dashboard-data.js
           cp outputs/workflow10/dashboard-search-index.js public-site/dashboard-search-index.js
           cp docs/reporting/workflow_09/manuscript/methods.html public-site/methodology.html
@@ -433,14 +463,15 @@ jobs:
           Rscript scripts/reporting/enlarge_overlap_html.R public-site/results.html
           touch public-site/.nojekyll
 
-          grep -q './dashboard-data.js' public-site/index.html
+          grep -q './dashboard-meta.js' public-site/index.html
           grep -q './methodology.html' public-site/index.html
           grep -q './results.html' public-site/index.html
 
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html dashboard-data.js dashboard-search-index.js methodology.html results.html .nojekyll
+          git add index.html dashboard-data.js dashboard-search-index.js methodology.html results.html .nojekyll dashboard-meta.js search-worker.js dashboard-manifest.json
+          git add -A -- blocks
 
           if git diff --cached --quiet; then
             echo "Public salmon evidence map is already current."
@@ -516,6 +547,9 @@ jobs:
             exit 1
           fi
           echo "PASS: Live Methods and Results verified on custom domain"
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 "$SITE/dashboard-manifest.json?deploy=$published_sha" -o "$RUNNER_TEMP/live-dashboard-manifest.json"
+          cmp "$RUNNER_TEMP/live-dashboard-manifest.json" public-site/dashboard-manifest.json
+          echo 'PASS: Live paginated dashboard manifest matches the published release'
 
 
       - name: Mark current-run dashboard stage complete
@@ -554,3 +588,105 @@ jobs:
           git commit -m "Complete current-run live status [skip ci]"
           git pull --rebase origin workflow01-final-architecture
           git push origin HEAD:workflow01-final-architecture
+
+  refresh-published-dashboard:
+    if: ${{ inputs.dashboard_refresh == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[w10-refresh-published]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow01-final-architecture
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: thesalmonandthetomato/salmonevidencemap
+          ref: main
+          token: ${{ secrets.SALMON_EVIDENCE_MAP_PUBLISH_TOKEN }}
+          path: public-site
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build from existing public data without touching canonical or status
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w10-refresh-input"
+          cp public-site/dashboard-data.js public-site/dashboard-search-index.js "$RUNNER_TEMP/w10-refresh-input/"
+          if [ -s public-site/dashboard-manifest.json ]; then
+            cp docs/index.html "$RUNNER_TEMP/w10-refresh-input/index.html"
+          else
+            cp public-site/index.html "$RUNNER_TEMP/w10-refresh-input/index.html"
+          fi
+          export SOURCE_SHA="$(git -C public-site rev-parse HEAD)"
+          sha256sum public-site/{dashboard-data.js,dashboard-search-index.js,methodology.html,results.html} > "$RUNNER_TEMP/published-data.sha256"
+          node scripts/reporting/workflow_10_paginated_dashboard.cjs "$RUNNER_TEMP/w10-refresh-input" "$RUNNER_TEMP/w10-paginated"
+          if [ -s public-site/preview/manifest.json ]; then
+            python3 - <<'PY'
+          import json, os
+          a=json.load(open('public-site/preview/manifest.json'))
+          b=json.load(open(os.environ['RUNNER_TEMP']+'/w10-paginated/dashboard-manifest.json'))
+          assert a['records']==b['records'] and a['blocks']==b['blocks']
+          assert a['source_hashes']['dashboard-data.js']==b['source_hashes']['dashboard-data.js']
+          assert a['source_hashes']['dashboard-search-index.js']==b['source_hashes']['dashboard-search-index.js']
+          aa={e['path']:e['sha256'] for e in a['files'] if e['path'].startswith('blocks/') or e['path']=='dashboard-meta.js'}
+          bb={e['path']:e['sha256'] for e in b['files'] if e['path'].startswith('blocks/') or e['path']=='dashboard-meta.js'}
+          assert aa==bb
+          print('PASS: production data and all blocks identical to the approved preview')
+          PY
+          fi
+          sha256sum -c "$RUNNER_TEMP/published-data.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workflow10-paginated-refresh-${{ github.run_id }}
+          path: ${{ runner.temp }}/w10-paginated/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish only optimised dashboard assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/w10-paginated/"{index.html,dashboard-meta.js,search-worker.js,dashboard-manifest.json} public-site/
+          rm -rf public-site/blocks
+          cp -a "$RUNNER_TEMP/w10-paginated/blocks" public-site/blocks
+          sha256sum -c "$RUNNER_TEMP/published-data.sha256"
+          cd public-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html dashboard-meta.js search-worker.js dashboard-manifest.json
+          git add -A -- blocks
+          git diff --cached --name-only | awk '!/^(index\.html|dashboard-meta\.js|search-worker\.js|dashboard-manifest\.json|blocks\/[^/]+\.json)$/ {bad=1} END {exit bad}'
+          git diff --cached --quiet || git commit -m "Publish paginated W10 dashboard refresh ${GITHUB_RUN_ID}"
+          git push origin HEAD:main
+          git rev-parse HEAD
+      - name: Deploy and verify live production dashboard
+        env:
+          GH_TOKEN: ${{ secrets.SALMON_EVIDENCE_MAP_PUBLISH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=thesalmonandthetomato/salmonevidencemap
+          sha="$(git -C public-site rev-parse HEAD)"
+          gh api --method POST "repos/$repo/dispatches" -f event_type=w10_publish -f "client_payload[published_sha]=$sha"
+          id=""
+          for attempt in $(seq 1 60); do
+            id="$(gh run list --repo "$repo" --workflow deploy-pages.yml --event repository_dispatch --limit 20 --json databaseId,headSha --jq '.[] | select(.headSha == "'"$sha"'") | .databaseId' | head -n 1 || true)"
+            [ -n "$id" ] && break
+            sleep 5
+          done
+          test -n "$id"
+          echo "Production Pages run: $id"
+          gh run watch "$id" --repo "$repo" --exit-status
+          site=https://thesalmonandthetomato.org/salmonevidencemap
+          for f in dashboard-manifest.json index.html blocks/0.json; do
+            ok=0
+            for attempt in $(seq 1 12); do
+              if curl --fail --silent --show-error --location --connect-timeout 10 --max-time 30 "$site/$f?deploy=$sha" -o "$RUNNER_TEMP/live-w10-file" && cmp -s "$RUNNER_TEMP/live-w10-file" "public-site/$f"; then
+                ok=1; break
+              fi
+              sleep 5
+            done
+            test "$ok" -eq 1
+          done
+          echo "PASS: Live production manifest, HTML and first database block are byte-identical to the verified release."
