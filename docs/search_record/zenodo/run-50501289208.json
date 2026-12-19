@@ -1,0 +1,204 @@
+{
+  "status": "published",
+  "github_run_id": "50501289208",
+  "github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/50501289208",
+  "run_type": "monthly",
+  "search_version": "v2",
+  "sources": ["lens", "scopus", "openalex", "agricola", "ethos", "wos", "ebsco_africa_wide", "ebsco_amed", "ebsco_psycinfo", "ebsco_atla_religion", "ebsco_biological_agricultural_index", "ebsco_cinahl", "ebsco_econlit", "ebsco_family_society", "ebsco_greenfile", "ebsco_medline", "ebsco_mla", "ebsco_political_science", "ebsco_waters_oceans"],
+  "handoff_sources": {
+    "lens": {
+      "tree_sha256": "4e7d620276f01184ff471dd477238c0454812079fcfb2eeef9521fe9937e534c"
+    },
+    "scopus": {
+      "tree_sha256": "77e82cde72bc4f5dc8680ef895523eb166dae2fe84906d759e83d83fa29ade65"
+    },
+    "openalex": {
+      "tree_sha256": "9291cb651b87bd847e6e72f09d32a7ef7d523acb82eb46fe31f3cab12c6f55c1"
+    },
+    "agricola": {
+      "tree_sha256": "01838421e756f823a4e422b0c4090c58a7db0cc0f81763f9139bdfe34e98f8a8"
+    },
+    "ethos": {
+      "tree_sha256": "df059225a51cd4c607b923a22f6cf88e6fb317c9e4ed5647f9199b6408dc5d87"
+    },
+    "wos": {
+      "tree_sha256": "d0695df6185ac6072545bf88e5afe3eae3570aedc3bb684581f58f97a1148e78"
+    },
+    "ebsco_africa_wide": {
+      "tree_sha256": "4af5761c1211c630c491c04f4c612c70413bd699386ffdb9205c48c5db397cf7"
+    },
+    "ebsco_amed": {
+      "tree_sha256": "4ba93753274788a8da7bf5d84b344a6412d6ca97f8bb2d161a6ba94a9207faf9"
+    },
+    "ebsco_psycinfo": {
+      "tree_sha256": "7cb5718387a5a7437b99b9308038ab161b0a8da58b171c2271623d9237d8d180"
+    },
+    "ebsco_atla_religion": {
+      "tree_sha256": "fd5a0a40d52c804f9f3d9293d2edac1e0a53db60dac6bd3e380ddaf09a6764af"
+    },
+    "ebsco_biological_agricultural_index": {
+      "tree_sha256": "2c9b5366da2365630ef19c6ebc3bb3ac5b79e56eed58a4757553b328645dbc08"
+    },
+    "ebsco_cinahl": {
+      "tree_sha256": "602826c0715c5344c0aa9c7e451976b208fe2bdf626ce473808eb370ab63842d"
+    },
+    "ebsco_econlit": {
+      "tree_sha256": "c4528528eceb615c1b07d0eb167359e05b04bfda63b9b4017f786576643eb9bc"
+    },
+    "ebsco_family_society": {
+      "tree_sha256": "f4ed47fa6ff3fb56efbb97f928da041b268d6c07c201c55e8d7d22757beef58f"
+    },
+    "ebsco_greenfile": {
+      "tree_sha256": "5ebf71b37b8f2f097f52ab35867f524425329f1eab5a7e05959fae25dd0f61e7"
+    },
+    "ebsco_medline": {
+      "tree_sha256": "341860a969d4cba682f56c08c68173fc702d07543930946a71cec5caf53214a5"
+    },
+    "ebsco_mla": {
+      "tree_sha256": "c1747d119bce4520511b5869611df52d4500bd7281e0857bdb45378d918bd113"
+    },
+    "ebsco_political_science": {
+      "tree_sha256": "efe08cc8962c7d27ebddc266de0f1e7f85f45a9f1e7bcba87b055fd1174bcfc4"
+    },
+    "ebsco_waters_oceans": {
+      "tree_sha256": "dae17f1d0c27ed6cfd770bc7bea59c850c1deee7b8be876f2033f8ce24d3dc35"
+    }
+  },
+  "zenodo_record_id": "25420538",
+  "zenodo_deposition_id": "25420538",
+  "doi": "10.5281/zenodo.25420538",
+  "record_url": "https://zenodo.org/records/25420538",
+  "title": "Living Evidence Map search archive | monthly | Workflow 00 run 50501289208",
+  "visibility": "restricted",
+  "total_bytes": 38120117,
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_lens-harvest.tar.gz",
+      "bytes": 789397,
+      "sha256": "501f02d95304ac88f9b9c1a2fe780187e694f2a26eecb5c670a65beaff04def3",
+      "zenodo_checksum": "md5:cec0aaaf1da49e1bd9c8e2744b638376"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_scopus-harvest.tar.gz",
+      "bytes": 186324,
+      "sha256": "d6f71e34f6b8283965f34d0a31062cc93c753667f4271d1bd3e356bc30aaa620",
+      "zenodo_checksum": "md5:a9b4611b0b88a02aa59930e09a50d811"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_openalex-harvest.tar.gz",
+      "bytes": 9010362,
+      "sha256": "54b577059f145fe4415b257be392ee7937dca85f6893d43d0e3f70fbade21c5c",
+      "zenodo_checksum": "md5:4b7a3d98c0b9518a44a9a7973dbf5823"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_agricola-harvest.tar.gz",
+      "bytes": 11765,
+      "sha256": "b652403eddd0ede3b9b199a65eae626fb5f38a72a75f7403eeca21b80fe9b722",
+      "zenodo_checksum": "md5:178b917dfb2bf5cc59d79be1af3b223d"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ethos-harvest.tar.gz",
+      "bytes": 2877,
+      "sha256": "cff47bab149c597cee42f341efe0f769b9c4cd00cf6cb9894976e649fc9f54a7",
+      "zenodo_checksum": "md5:13adf93a2313726089c0cedb8ef8eb9c"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_wos-harvest.tar.gz",
+      "bytes": 509345,
+      "sha256": "ee68f30a8a4f5c692aa48cefde533077582353fe920ae891c0b30dd37665b033",
+      "zenodo_checksum": "md5:50677cae455a8b797ec828c3a1ce0c18"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_africa_wide-harvest.tar.gz",
+      "bytes": 684303,
+      "sha256": "701dac03b8b8b2f188fc3aaf018a80abb5ee0416a8cc933c8031fc7dfe3f7c63",
+      "zenodo_checksum": "md5:977f649c7eab4b62a80f66eb5ae5c94e"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_amed-harvest.tar.gz",
+      "bytes": 6199,
+      "sha256": "cf43c8fb3d98f6d2fabf736d3452be4d8c553c4e259c350d704d53265ba8ea8f",
+      "zenodo_checksum": "md5:141787ce6a933fc7cec34209c44fa0e5"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_psycinfo-harvest.tar.gz",
+      "bytes": 193127,
+      "sha256": "d06e70ab962c9f5f59e113985c1aa0acd7637de049e87a5a3955ae0e04c02e2d",
+      "zenodo_checksum": "md5:c78ab90d30b9b75a18aa9540f4af50cb"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_atla_religion-harvest.tar.gz",
+      "bytes": 2815,
+      "sha256": "0718301aaea2386376658450166c91b450c30f6a0a90c94b11784ee25668729f",
+      "zenodo_checksum": "md5:2771419a9da5d08f1e313fbe7d4ebf88"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_biological_agricultural_index-harvest.tar.gz",
+      "bytes": 5698278,
+      "sha256": "f12092c7a8f5029640b466d076c817c792e929e8430602781570618325e4dd43",
+      "zenodo_checksum": "md5:5e0c5d6f680bb164e8d2155664e67f4f"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_cinahl-harvest.tar.gz",
+      "bytes": 191811,
+      "sha256": "65c2684cf367ec1ad0bb60aac6da87732deee902eee7f3c0922dd1d86b590b69",
+      "zenodo_checksum": "md5:abb1e4d4b024d97ad3b0891eb83d4ba8"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_econlit-harvest.tar.gz",
+      "bytes": 385015,
+      "sha256": "afc6f6a43de1b7e1c0acc706cce33cb337a002e240154e915f3997d9a6017fe5",
+      "zenodo_checksum": "md5:f72d84c65cd866c10b0cdcad4eafcb1c"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_family_society-harvest.tar.gz",
+      "bytes": 199261,
+      "sha256": "d59d02daf8baa32692751cf30bf8f35fe9fff22d64b28f813af16ead2d2b2df1",
+      "zenodo_checksum": "md5:0f7e0489c0ad68b077298699745ad85e"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_greenfile-harvest.tar.gz",
+      "bytes": 1618765,
+      "sha256": "c66163240ed7dfc175141ac68bccd8e13968ebf2ee6d740501625220e53f7c6c",
+      "zenodo_checksum": "md5:7d0a8712689649f285fb096a45200fff"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_medline-harvest.tar.gz",
+      "bytes": 13497867,
+      "sha256": "8eaeb001a0c2acbfc5f83a2b2bb3d235498864b2f3105ac3794edf2cba8a8164",
+      "zenodo_checksum": "md5:5cc49da8c58f14ed25f6bfe3086b0267"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_mla-harvest.tar.gz",
+      "bytes": 6387,
+      "sha256": "0a6d20f186af156aaa1d3da8eba7f253574e534441fa699b9451c3be63541d42",
+      "zenodo_checksum": "md5:2c5c7e5cc808b7e606b0702641a3af8b"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_political_science-harvest.tar.gz",
+      "bytes": 72102,
+      "sha256": "3fbebfb05d79c96054b2cfb43ea6559752573730364c85fb49b18a7c596e49b9",
+      "zenodo_checksum": "md5:37cc1283282d9498dadd4556f6bcc9f6"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_ebsco_waters_oceans-harvest.tar.gz",
+      "bytes": 5036593,
+      "sha256": "cba654279a871238d1a0f8809b5503c2c500a04af383ad9100ea3c985e1cbad8",
+      "zenodo_checksum": "md5:bf4436ee7d4e34935829a1800d57f355"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_search-documentation.tar.gz",
+      "bytes": 8711,
+      "sha256": "11d250d69726553794bde389ef1bbb8ac7b41da81ad94c7ffc2200eb8b40e2ac",
+      "zenodo_checksum": "md5:8a2c2ec9830cd629a7597deca5cb9931"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow00_run-50501289208_manifest.json",
+      "bytes": 8813,
+      "sha256": "3cac101ecfd6d2b1d9f94ebcc19986238f1f1a35a48ed8336d0aa023c895434d",
+      "zenodo_checksum": "md5:4e563ed04ece8f5fe57831be1ebcdaf0"
+    }
+  ],
+  "manifest_sha256": "3cac101ecfd6d2b1d9f94ebcc19986238f1f1a35a48ed8336d0aa023c895434d",
+  "published_at_utc": "2026-12-19T15:03:48Z"
+}
