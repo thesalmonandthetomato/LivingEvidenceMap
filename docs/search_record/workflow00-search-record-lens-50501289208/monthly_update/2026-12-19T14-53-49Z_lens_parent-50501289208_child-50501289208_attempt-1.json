@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.2",
+  "recorded_at_utc": "2026-12-19T14:53:49Z",
+  "source": "lens",
+  "run_type": "monthly",
+  "search_version": "v2",
+  "additional_search_term": null,
+  "search_string": "(((title:(salmon OR salmonid* OR Salmo OR Oncorhynchus OR \"rainbow trout\") OR abstract:(salmon OR salmonid* OR Salmo OR Oncorhynchus OR \"rainbow trout\") OR keyword:(salmon OR salmonid* OR Salmo OR Oncorhynchus OR \"rainbow trout\")) AND (title:(farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*) OR abstract:(farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*) OR keyword:(farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*)))) AND created:[2026-11-14 TO 2026-12-19]",
+  "database_scope": null,
+  "search_window": {
+    "from": "2026-11-14",
+    "to": "2026-12-19"
+  },
+  "reported_search_results": 73,
+  "successfully_downloaded_results": 73,
+  "complete_download": true,
+  "native_id_reconciliation": {
+    "already_known": 20,
+    "new": 53,
+    "matching": "exact source-native identifier",
+    "records_passed_downstream": 53
+  },
+  "github": {
+    "repository": "thesalmonandthetomato/LivingEvidenceMap",
+    "parent_workflow_run_id": "50501289208",
+    "child_workflow_run_id": "50501289208",
+    "run_attempt": "1",
+    "ref": "workflow01-final-architecture",
+    "triggering_sha": "43a3d4cb6737ddf39187098753d7724def757579",
+    "orchestrator_sha": "43a3d4cb6737ddf39187098753d7724def757579",
+    "source_handler_sha": "43a3d4cb6737ddf39187098753d7724def757579"
+  },
+  "artifact_name": "workflow00-lens-harvest-50501289208"
+}

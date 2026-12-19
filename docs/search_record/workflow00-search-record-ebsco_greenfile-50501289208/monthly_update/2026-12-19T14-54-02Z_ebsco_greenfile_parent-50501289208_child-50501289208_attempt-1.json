@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.2",
+  "recorded_at_utc": "2026-12-19T14:54:02Z",
+  "source": "ebsco_greenfile",
+  "run_type": "monthly",
+  "search_version": "v2",
+  "additional_search_term": null,
+  "search_string": "((TI (salmon OR salmonid* OR Salmo OR Oncorhynchus OR \"rainbow trout\") OR AB (salmon OR salmonid* OR Salmo OR Oncorhynchus OR \"rainbow trout\") OR KW (salmon OR salmonid* OR Salmo OR Oncorhynchus OR \"rainbow trout\")) AND (TI (farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*) OR AB (farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*) OR KW (farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*)))",
+  "database_scope": {
+    "provider": "EBSCOhost EIT",
+    "database_code": "8gh",
+    "database_name": "GreenFILE",
+    "field_scope": [
+      "TI",
+      "AB",
+      "KW"
+    ]
+  },
+  "search_window": {
+    "from": "2026-11-14",
+    "to": "2026-12-19"
+  },
+  "reported_search_results": 923,
+  "successfully_downloaded_results": 923,
+  "complete_download": true,
+  "native_id_reconciliation": {
+    "already_known": 918,
+    "new": 5,
+    "matching": "exact source-native identifier",
+    "records_passed_downstream": 5
+  },
+  "github": {
+    "repository": "thesalmonandthetomato/LivingEvidenceMap",
+    "parent_workflow_run_id": "50501289208",
+    "child_workflow_run_id": "50501289208",
+    "run_attempt": "1",
+    "ref": "workflow01-final-architecture",
+    "triggering_sha": "43a3d4cb6737ddf39187098753d7724def757579",
+    "orchestrator_sha": "43a3d4cb6737ddf39187098753d7724def757579",
+    "source_handler_sha": "43a3d4cb6737ddf39187098753d7724def757579"
+  },
+  "artifact_name": "workflow00-ebsco_greenfile-harvest-50501289208"
+}
