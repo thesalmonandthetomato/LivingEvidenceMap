@@ -1,20 +1,20 @@
 {
   "schema": "living-evidence-map-workflow09-stage-summary-v1",
   "stage": "W00",
-  "source_run_id": "45130154568",
-  "update_id": "w00-run-45130154568",
-  "generated_at_utc": "2026-11-30T20:16:36Z",
+  "source_run_id": "50501289208",
+  "update_id": "w00-run-50501289208",
+  "generated_at_utc": "2026-12-19T15:03:54Z",
   "pointer_path": null,
   "pointer_sha256": null,
   "status": "complete",
   "metrics": {
-    "search_results": 216399,
-    "search_date": "2026-11-23",
+    "search_results": 236058,
+    "search_date": "2026-12-19",
     "search_mode": "database_search",
     "citation_chasing_records": 33316,
     "citation_chasing_sources": [],
-    "database_search_results": 183083,
-    "combined_search_results": 216399,
+    "database_search_results": 202742,
+    "combined_search_results": 236058,
     "citation_chasing_total_results": 33316
   }
 }

@@ -1,50 +1,50 @@
 {
   "schema": "living-evidence-map-current-run-status-v1",
-  "update_id": "w00-run-45130154568",
+  "update_id": "w00-run-50501289208",
   "branch": "workflow01-final-architecture",
-  "started_at_utc": "2026-11-23T07:37:32Z",
-  "last_updated_at_utc": "2026-11-30T21:07:15Z",
+  "started_at_utc": "2026-12-19T15:03:50Z",
+  "last_updated_at_utc": "2026-12-19T15:03:50Z",
   "baseline": {
-    "release_update_id": "w08b-citation-run-40191412234",
-    "workflow01_source_run_id": "40218882441",
-    "workflow01_pointer": "docs/deduplication/zenodo/run-40218882441.json",
-    "workflow02_source_run_id": "40289685551",
-    "workflow02_pointer": "docs/enrichment/zenodo/run-40289685551.json",
-    "lean_pointer": "docs/compaction/zenodo/run-40289685551.json",
-    "workflow04_source_run_id": "40298490744",
-    "workflow04_pointer": "docs/workflow04/zenodo/run-40298490744.json",
-    "workflow05_source_run_id": "40471893503",
-    "workflow05_pointer": "docs/workflow05/zenodo/run-40471893503.json",
-    "workflow06_source_run_id": "40471893503",
-    "workflow06_pointer": "docs/workflow06/zenodo/run-40471893503.json",
-    "workflow07_source_run_id": "40649939237",
-    "workflow07_pointer": "docs/workflow07/zenodo/run-40649939237.json",
-    "workflow08_pointer": "docs/workflow08/zenodo/run-40656599532.json",
-    "workflow08_source_run_id": "40656599532",
-    "canonical_records": 27726,
-    "canonical_sha256": "778ec0fce106756e5fce7ed3d8092a5c9734ad9927ac4d616dbf88cfa77399ef",
+    "release_update_id": "w00-run-45130154568",
+    "workflow01_source_run_id": "46272808147",
+    "workflow01_pointer": "docs/deduplication/zenodo/run-46272808147.json",
+    "workflow02_source_run_id": "46303212744",
+    "workflow02_pointer": "docs/enrichment/zenodo/run-46303212744.json",
+    "lean_pointer": "docs/compaction/zenodo/run-46303212744.json",
+    "workflow04_source_run_id": "46428322544",
+    "workflow04_pointer": "docs/workflow04/zenodo/run-46428322544.json",
+    "workflow05_source_run_id": "46429230011",
+    "workflow05_pointer": "docs/workflow05/zenodo/run-46429230011.json",
+    "workflow06_source_run_id": "46429230011",
+    "workflow06_pointer": "docs/workflow06/zenodo/run-46429230011.json",
+    "workflow07_source_run_id": "46429230011",
+    "workflow07_pointer": "docs/workflow07/zenodo/run-46429230011.json",
+    "workflow08_pointer": "docs/workflow08/zenodo/run-46479930999.json",
+    "workflow08_source_run_id": "46479930999",
+    "canonical_records": 29411,
+    "canonical_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa",
     "previous_counts": {
-      "search_results": 169373,
-      "deduplicated_records": 79554,
-      "enriched_records": 6046,
-      "retraction_exclusions": 27,
-      "screened_include": 28144,
-      "screened_exclude": 51383,
-      "species_records": 28144,
+      "search_results": 216399,
+      "deduplicated_records": 101229,
+      "enriched_records": 13318,
+      "retraction_exclusions": 40,
+      "screened_include": 29919,
+      "screened_exclude": 71270,
+      "species_records": 29919,
       "geography": {
-        "with": 9986,
-        "without": 17740
+        "with": 10484,
+        "without": 18927
       },
       "topics": {
-        "with": 27412,
-        "without": 314
+        "with": 29086,
+        "without": 325
       }
     }
   },
   "search": {
-    "workflow00_run_id": "45130154568",
-    "search_date": "2026-11-23",
-    "search_results": 47026,
+    "workflow00_run_id": "50501289208",
+    "search_date": "2026-12-19",
+    "search_results": 19659,
     "sources": {
       "agricola": {
         "reported_search_results": 0,
@@ -63,8 +63,8 @@
         "successfully_downloaded_results": 1
       },
       "ebsco_biological_agricultural_index": {
-        "reported_search_results": 2956,
-        "successfully_downloaded_results": 2956
+        "reported_search_results": 2965,
+        "successfully_downloaded_results": 2965
       },
       "ebsco_cinahl": {
         "reported_search_results": 102,
@@ -79,12 +79,12 @@
         "successfully_downloaded_results": 121
       },
       "ebsco_greenfile": {
-        "reported_search_results": 918,
-        "successfully_downloaded_results": 918
+        "reported_search_results": 923,
+        "successfully_downloaded_results": 923
       },
       "ebsco_medline": {
-        "reported_search_results": 6930,
-        "successfully_downloaded_results": 6930
+        "reported_search_results": 6985,
+        "successfully_downloaded_results": 6985
       },
       "ebsco_mla": {
         "reported_search_results": 5,
@@ -107,31 +107,32 @@
         "successfully_downloaded_results": 0
       },
       "lens": {
-        "reported_search_results": 192,
-        "successfully_downloaded_results": 192
+        "reported_search_results": 73,
+        "successfully_downloaded_results": 73
       },
       "openalex": {
-        "reported_search_results": 1616,
-        "successfully_downloaded_results": 1616
+        "reported_search_results": 1804,
+        "successfully_downloaded_results": 1804
       },
       "scopus": {
-        "reported_search_results": 139,
-        "successfully_downloaded_results": 139
+        "reported_search_results": 155,
+        "successfully_downloaded_results": 155
       },
       "wos": {
-        "reported_search_results": 27828,
-        "successfully_downloaded_results": 27828
+        "reported_search_results": 307,
+        "successfully_downloaded_results": 307
       }
     },
-    "database_search_results": 183083,
+    "database_search_results": 202742,
     "citation_chasing_total_results": 33316
   },
   "cohort": {
     "record_ids_path": "docs/current_run/current_run_record_ids.txt",
-    "deduplicated_records": 101229
+    "record_ids_sha256": null,
+    "deduplicated_records": null
   },
   "counts": {
-    "search_results": 216399,
+    "search_results": 236058,
     "deduplicated_records": 101229,
     "enriched_records": 13318,
     "retraction_exclusions": 40,
@@ -152,50 +153,41 @@
       "status": "complete"
     },
     "W01": {
-      "status": "complete"
+      "status": "active"
     },
     "W02": {
-      "status": "complete"
+      "status": "pending"
     },
     "W03": {
-      "status": "complete"
+      "status": "pending"
     },
     "W04": {
-      "status": "complete"
+      "status": "pending"
     },
     "W05": {
-      "status": "complete"
+      "status": "pending"
     },
     "W06": {
-      "status": "complete"
+      "status": "pending"
     },
     "W07": {
-      "status": "complete"
+      "status": "pending"
     },
     "W08": {
-      "status": "complete"
+      "status": "pending"
     },
     "W09": {
-      "status": "complete"
+      "status": "pending"
     },
     "W10": {
-      "status": "complete"
+      "status": "pending"
     },
-    "current_stage": "W10",
-    "completed_through": 11,
-    "status_label": "Current update complete"
+    "current_stage": "W00",
+    "completed_through": 1,
+    "active_position": 2,
+    "status_label": "Search complete; awaiting deduplication"
   },
   "workflow_runs": {
-    "W00": "45130154568",
-    "W01": "46272808147",
-    "W02": "46303212744",
-    "W03": "46307481463",
-    "W04": "46428322544",
-    "W05": "46429230011",
-    "W06": "46429230011",
-    "W07": "46429230011",
-    "W08": "46479930999",
-    "W09": "46504679499",
-    "W10": "46507209062"
+    "W00": "50501289208"
   }
 }
