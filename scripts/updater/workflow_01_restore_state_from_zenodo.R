@@ -161,7 +161,16 @@ if (!is.null(x$manifest_sha256)&&!identical(tolower(manifest_sha),tolower(as.cha
 }
 
 tar_paths <- unlist(local)[grepl("\\.tar\\.gz$",unlist(local))]
-for (p in tar_paths) utils::untar(p,exdir=output_root)
+if ("--canonical-only" %in% args) {
+  for (p in tar_paths) {
+    members <- utils::untar(p,list=TRUE)
+    records <- members[grepl("^(\\./)?canonical/records[.]jsonl$",members)]
+    if(length(records)) utils::untar(p,files=records,exdir=output_root)
+  }
+  stopifnot(file.exists(file.path(output_root,"canonical","records.jsonl")))
+} else {
+  for (p in tar_paths) utils::untar(p,exdir=output_root)
+}
 
 audit <- list(
   schema="living-evidence-map-workflow01-zenodo-restore-audit-v1",

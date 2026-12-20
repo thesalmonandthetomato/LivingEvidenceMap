@@ -201,6 +201,7 @@ jobs:
                 if [ "$ACTUAL_SHA" = "$EXPECTED_SHA" ]; then
                   mkdir -p workflow01_state/canonical
                   cp "$P" workflow01_state/canonical/records.jsonl
+                  echo "Verified GitHub handoff for W01 $RUN_ID"
                   CACHE_OK=true
                 fi
               fi
@@ -208,7 +209,10 @@ jobs:
           fi
           if [ "$CACHE_OK" != true ]; then
             rm -rf workflow01_state
-            Rscript scripts/updater/workflow_01_restore_current_state.R               --pointer "$W01_POINTER"               --pointer-dir docs/deduplication/zenodo               --output-root workflow01_state
+            echo "No verified W01 handoff. Restoring only canonical records from Zenodo."
+            Rscript scripts/updater/workflow_01_restore_current_state.R \
+              --pointer "$W01_POINTER" --pointer-dir docs/deduplication/zenodo \
+              --output-root workflow01_state --canonical-only
           fi
           test -s workflow01_state/canonical/records.jsonl
           ACTUAL_SHA="$(Rscript -e "cat(digest::digest(file='workflow01_state/canonical/records.jsonl',algo='sha256',serialize=FALSE))")"

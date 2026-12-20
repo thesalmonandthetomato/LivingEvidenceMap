@@ -15,6 +15,18 @@ arg <- function(flag,default=NULL){
   args[[i+1L]]
 }
 
+canonical_only <- "--canonical-only" %in% args
+scope_args <- if(canonical_only) "--canonical-only" else character()
+verify_records <- function(root,pointer){
+  if(!canonical_only) return(invisible(NULL))
+  path <- file.path(root,"canonical","records.jsonl")
+  if(!file.exists(path) || !identical(digest(file=path,algo="sha256",serialize=FALSE),
+                                      pointer$canonical_jsonl_sha256)){
+    stop("Canonical checksum mismatch for W01 run ",pointer$github_run_id,call.=FALSE)
+  }
+  message("Verified canonical records for W01 run ",pointer$github_run_id)
+}
+
 latest_pointer <- normalizePath(arg("--pointer"),mustWork=TRUE)
 pointer_dir <- normalizePath(arg("--pointer-dir"),mustWork=TRUE)
 output_root <- arg("--output-root")
@@ -74,9 +86,11 @@ baseline_pointer <- chain_paths[[1L]]
 status <- system2("Rscript",c(
   "scripts/updater/workflow_01_restore_state_from_zenodo.R",
   "--pointer",baseline_pointer,
-  "--output-root",state_dir
+  "--output-root",state_dir,scope_args
 ))
 if(status!=0L) stop("Failed to restore Workflow 01 full baseline",call.=FALSE)
+
+verify_records(state_dir,chain[[1L]])
 
 auth <- function(req) req |> req_headers(Authorization=paste("Bearer",token))
 
@@ -213,7 +227,9 @@ download_delta <- function(pointer, dest_root){
   dir.create(extract,showWarnings=FALSE)
   tar_bin <- Sys.which("tar")
   if(!nzchar(tar_bin)) stop("System tar required for W01 delta extraction",call.=FALSE)
-  status <- system2(tar_bin,c("-xzf",shQuote(tar),"-C",shQuote(extract)))
+  members <- if(canonical_only) c("--no-anchored","delta_manifest.json",
+      "canonical_upserts.jsonl","canonical_retired_ids.txt") else character()
+  status <- system2(tar_bin,c("-xzf",shQuote(tar),"-C",shQuote(extract),members))
   if(status!=0L) stop("W01 delta extraction failed",call.=FALSE)
   manifests <- list.files(extract,pattern="^delta_manifest\\.json$",recursive=TRUE,full.names=TRUE)
   if(length(manifests)!=1L) stop("Expected exactly one restored delta_manifest.json",call.=FALSE)
@@ -230,9 +246,10 @@ if(length(chain)>1L){
       "scripts/updater/workflow_01_replay_delta.R",
       "--previous-root",state_dir,
       "--delta-dir",delta_root,
-      "--output-root",next_state
+      "--output-root",next_state,scope_args
     ))
     if(status!=0L) stop(sprintf("Failed replaying Workflow 01 delta run %s",p$github_run_id),call.=FALSE)
+    verify_records(next_state,p)
     unlink(state_dir,recursive=TRUE,force=TRUE)
     state_dir <- next_state
   }
@@ -249,6 +266,7 @@ latest <- chain[[length(chain)]]
 audit <- list(
   schema="living-evidence-map-workflow01-current-state-restore-v1",
   status="PASS",
+  restore_scope=if(canonical_only) "canonical" else "full",
   baseline_github_run_id=as.character(chain[[1L]]$github_run_id),
   baseline_zenodo_record_id=as.character(chain[[1L]]$zenodo_record_id),
   latest_github_run_id=as.character(latest$github_run_id),

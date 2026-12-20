@@ -489,6 +489,16 @@ jobs:
             --output-sha256 "$OUTPUT_SHA" \
             --message "Workflow 01 decisions applied; validated delta archived and registered."
 
+      - name: Upload validated Workflow 01 handoff cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow01-handoff-${{ github.run_id }}
+          path: |
+            outputs/canonical/records.jsonl
+            outputs/canonical/canonical_manifest.json
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Trigger Workflow 02 after resumed Workflow 01
         env:
           GH_TOKEN: ${{ github.token }}

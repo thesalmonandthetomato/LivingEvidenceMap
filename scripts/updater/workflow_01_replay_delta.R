@@ -82,6 +82,8 @@ append_file <- function(base,delta,out){
   close(out_con); on.exit(NULL,add=FALSE)
 }
 
+canonical_only <- "--canonical-only" %in% args
+if(!canonical_only){
 # 1. Replay append-only source manifestations.
 source_target <- m$target$source_files
 if(is.null(source_target) || !length(source_target) || is.null(names(source_target))) {
@@ -185,6 +187,8 @@ if(!identical(tolower(map_state_sha),tolower(as.character(m$target$cluster_map_s
 file.copy(file.path(delta_dir,"target_summary.json"),
           file.path(output_root,"workflow01_full_five_source","summary.json"),overwrite=TRUE)
 
+}
+
 # 4. Replay canonical JSONL as a sorted merge of previous records and upserts.
 record_id <- function(line){
   z <- fromJSON(line,simplifyVector=FALSE)
@@ -229,6 +233,10 @@ close(pin); close(pout); on.exit(NULL,add=FALSE)
 target_canonical_sha <- as.character(m$target$canonical_jsonl_sha256)
 if(!identical(tolower(sha(canonical_out)),tolower(target_canonical_sha))) {
   stop("Replayed canonical JSONL SHA-256 does not match target",call.=FALSE)
+}
+if(canonical_only){
+  message("Verified canonical delta without replaying pair decisions")
+  quit(status=0L)
 }
 file.copy(file.path(delta_dir,"target_canonical_manifest.json"),
           file.path(output_root,"canonical","canonical_manifest.json"),overwrite=TRUE)
