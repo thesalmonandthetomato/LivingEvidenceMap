@@ -1,11 +1,11 @@
 {
-  "update_month": "2026-11",
+  "update_month": "2026-12",
   "sources": {
     "cab": {
-      "zenodo_doi": "10.5281/zenodo.24461555"
+      "zenodo_doi": "10.5281/zenodo.25443322"
     },
     "proquest": {
-      "zenodo_doi": "10.5281/zenodo.24461375"
+      "zenodo_doi": "10.5281/zenodo.25443526"
     }
   }
 }
