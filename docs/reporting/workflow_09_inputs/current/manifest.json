@@ -1,6 +1,6 @@
 {
   "schema": "living-evidence-map-workflow09-input-manifest-v1",
-  "generated_at_utc": "2026-12-19T15:03:54Z",
+  "generated_at_utc": "2026-12-20T16:48:56Z",
   "stages": [
     {
       "stage": "W00",
@@ -9,7 +9,7 @@
     },
     {
       "stage": "W01",
-      "source_run_id": "46272808147",
+      "source_run_id": "50632586452",
       "file": "w01_summary.json"
     },
     {
@@ -61,28 +61,28 @@
     },
     {
       "file": "w01_source_intersections.csv",
-      "bytes": 24482,
-      "sha256": "a6d0f96f114b2bebe41696b13a0f1857c3c171cf917fba6c0ba94c04da66c3c8"
+      "bytes": 24606,
+      "sha256": "51007216a5db3eca9b127ad6e870fd9a91faf4e70b17d5e59fe02877639bb070"
     },
     {
       "file": "w01_source_manifest.json",
       "bytes": 797,
-      "sha256": "d94e59899ea4a9a01893109e07563e2652418fc4eef59f63f59fc4788f81624c"
+      "sha256": "a857050f17387bdf5d27ca69bcfe5cf16136b3618a7f2cbb1b463e7fbb1910e3"
     },
     {
       "file": "w01_source_membership.csv",
-      "bytes": 4538326,
-      "sha256": "f9cc852be63498651b8acdba8f31d8b7e48e99cfd45f7181363ba2cf6fbdbb5a"
+      "bytes": 4550048,
+      "sha256": "952d73b272a517e9f8eb219e306c1c15890b5c742025a17a8e5bb17d0da0ce37"
     },
     {
       "file": "w01_source_summary.csv",
       "bytes": 1205,
-      "sha256": "85befaeb5458872891687409526c662d974d9bb81bce654cdeee964d2de42089"
+      "sha256": "f430847ed283ce466c42d875c20da827cccb9821d192aeb5cbbda79879a656b4"
     },
     {
       "file": "w01_summary.json",
       "bytes": 597,
-      "sha256": "5747d0721343b39230802ac702d2b755c113900769b4459c270b15557acdf165"
+      "sha256": "84d0ddb5be1998bffb8a9ff339f5519a27ee292cdab8f936359d9fb72ce7adb3"
     },
     {
       "file": "w02_summary.json",
