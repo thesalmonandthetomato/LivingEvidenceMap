@@ -1,0 +1,106 @@
+name: Export December pre-deduplication RIS to restricted draft
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/export_december_prededup_50599989370.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/reporting/workflow_09_inputs/current
+      - name: Retrieve December source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17359990149/zip" -o input.zip
+          python3 -m pip install --quiet requests
+      - name: Convert only the source union and verify counts
+        shell: python
+        run: |
+          import csv, json, zipfile, re, os, hashlib, requests
+          from pathlib import Path
+          counts={x['source_code']:(x['database'],int(x['manifestations'])) for x in csv.DictReader(open('docs/reporting/workflow_09_inputs/current/w01_source_summary.csv'))}
+          assert len(counts)==21 and sum(n for _,n in counts.values())==223314
+          def clean(x):
+              if isinstance(x,dict):
+                  return clean(x.get('display_name') or x.get('full_name') or x.get('name') or x.get('title') or x.get('value') or x.get('keyword') or ', '.join(filter(None,[x.get('surname') or x.get('family') or x.get('last_name'),x.get('given_name') or x.get('given') or x.get('first_name')])))
+              if isinstance(x,list):return '; '.join(map(clean,x))
+              return ' '.join(str(x or '').replace('\0',' ').split())
+          def many(x):
+              return x if isinstance(x,list) else ([x] if x else [])
+          path=Path('Salmon_farming_pre_deduplication_2026-12_223314.ris')
+          with zipfile.ZipFile('input.zip') as z,path.open('w',encoding='utf8',newline='\r\n') as out:
+              def tag(k,v):
+                  s=clean(v)
+                  if s:out.write(k+'  - '+s+'\n')
+              for src,(db,expected) in counts.items():
+                  n=nt=na=0
+                  with z.open('outputs/workflow01_union/'+src+'_records_for_deduplication.jsonl') as stream:
+                      for line in stream:
+                          if not line.strip(): continue
+                          r=json.loads(line)
+                          m=r.get('mapped_fields') or r.get('canonical') or {}
+                          raw=(r.get('lens') or {}).get('raw_payload') or {}
+                          sid=r.get('sidecar_identity') or r.get('identity') or {}
+                          def val(*keys):
+                              return next((d[k] for k in keys for d in (m,raw) if d.get(k)),None)
+                          typ=clean(val('publication_type','document_type','type')).lower()
+                          kind='THES' if src in ('ethos','proquest') or 'thesis' in typ else 'CHAP' if 'chapter' in typ else 'BOOK' if 'book' in typ else 'CONF' if 'conference' in typ else 'RPRT' if 'report' in typ else 'JOUR' if 'article' in typ or val('journal','volume','issue') else 'GEN'
+                          tag('TY',kind)
+                          tag('DB',db)
+                          tag('AN',sid.get('source_record_id') or sid.get('lens_id') or sid.get('sidecar_record_id') or sid.get('record_id'))
+                          tag('ID',src+':'+str(n+1))
+                          tag('TI',val('title'))
+                          nt+=bool(clean(val('title')))
+                          for a in many(val('authors','structured_authors','author_string','first_author')):
+                              for name in clean(a).split(';'):tag('AU',name)
+                          year=re.search(r'\b(?:18|19|20|21)\d{2}\b',clean(val('year','year_published','publication_date','date_published')))
+                          if year:tag('PY',year.group())
+                          tag('T2',val('source','journal','journal_title'))
+                          tag('VL',val('volume'));tag('IS',val('issue'))
+                          for k,v in zip(('SP','EP'),re.split('[-–]',clean(val('pages','article_number')),1)):tag(k,v)
+                          doi=val('doi') or sid.get('doi') or next((i.get('value') for i in raw.get('external_ids') or [] if isinstance(i,dict) and i.get('type','').lower()=='doi'),None)
+                          tag('DO',re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)','',clean(doi),flags=re.I))
+                          tag('UR',val('url','landing_page_url'));tag('PB',val('publisher'));tag('LA',val('language'));tag('SN',val('issn','isbn'))
+                          tag('AB',val('abstract'));na+=bool(clean(val('abstract')))
+                          for kw in many(val('keywords','author_keywords','indexing_terms')):tag('KW',kw)
+                          out.write('ER  -\n\n');n+=1
+                  print(src,n,nt,na,flush=True)
+                  assert n==expected and nt>0
+          start=end=0
+          with path.open(encoding='utf8') as f:
+              for l in f:
+                  if l.startswith('TY  - '):start+=1
+                  if l.startswith('ER  -'):end+=1
+          assert start==end==223314
+          print('Verified',end,path.stat().st_size,flush=True)
+      - name: Store unpublished restricted RIS and verify checksum
+        env:
+          TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        shell: python
+        run: |
+          import requests,os,hashlib,pathlib
+          p=next(pathlib.Path('.').glob('Salmon_farming_pre_deduplication*.ris'))
+          h={'Authorization':'Bearer '+os.environ['TOKEN']}
+          meta=dict(title='Salmon farming living evidence map, December 2026 pre-deduplication export',upload_type='dataset',description='223,314 source records across 21 databases before W01 deduplication. Private working copy.',creators=[{'name':'Haddaway, Neal'}],access_right='restricted',access_conditions='Licensed bibliographic data. No redistribution without authorisation.')
+          r=requests.post('https://zenodo.org/api/deposit/depositions',headers=h,json={'metadata':meta},timeout=90)
+          r.raise_for_status()
+          d=r.json()
+          assert not d['submitted']
+          print('Draft',d['id'],flush=True)
+          bucket=d['links']['bucket']
+          assert bucket.startswith('https://zenodo.org/')
+          md=hashlib.md5()
+          with p.open('rb') as f:
+              for block in iter(lambda:f.read(1048576),b''):md.update(block)
+          digest=md.hexdigest()
+          with p.open('rb') as f: u=requests.put(bucket+'/'+p.name,headers=h,data=f,timeout=1200)
+          u.raise_for_status()
+          assert u.json()['checksum'].split(':')[-1]==digest
+          print('Verified RIS',p.name,p.stat().st_size)
