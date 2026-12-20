@@ -3,7 +3,7 @@
   "update_id": "w00-run-50501289208",
   "branch": "workflow01-final-architecture",
   "started_at_utc": "2026-12-19T15:03:50Z",
-  "last_updated_at_utc": "2026-12-20T16:47:57Z",
+  "last_updated_at_utc": "2026-12-20T22:12:47Z",
   "baseline": {
     "release_update_id": "w00-run-45130154568",
     "workflow01_source_run_id": "46272808147",
@@ -181,13 +181,14 @@
     "W10": {
       "status": "pending"
     },
-    "current_stage": "W01",
+    "current_stage": "W02",
     "completed_through": 2,
     "active_position": 3,
-    "status_label": "Deduplication complete; Workflow 02 enrichment in progress"
+    "status_label": "Enrichment awaiting human review"
   },
   "workflow_runs": {
     "W00": "50501289208",
-    "W01": "50632586452"
+    "W01": "50632586452",
+    "W02": "50679262076"
   }
 }
