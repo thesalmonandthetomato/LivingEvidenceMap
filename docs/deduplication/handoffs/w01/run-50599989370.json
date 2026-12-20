@@ -1,0 +1,13 @@
+{
+  "schema": "living-evidence-map-workflow01-shiny-handoff-v1",
+  "status": "ready",
+  "checkpoint_pointer_path": "docs/deduplication/checkpoints/run-50599989370.json",
+  "checkpoint_run_id": "50599989370",
+  "checkpoint_zenodo_record_id": "25448819",
+  "queue_cases": 4,
+  "queue_sha256": "30ea3ca6cc37817533180cbd11defa7b63610415f88b9fed456995bfd51d0b6d",
+  "export_run_id": "50620331353",
+  "decisions_artifact": "workflow01-human-decisions-50599989370-50620331353",
+  "decisions_export_sha256": "6047cba64d131132fa9501e672802168498033403ead0e27153cd0b4a8cf7014",
+  "created_at_utc": "2026-12-20T11:41:34Z"
+}
