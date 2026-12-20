@@ -1,0 +1,27 @@
+name: Verify canonical restore and launch December enrichment
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/launch_canonical_w02_december.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  verify:
+    if: github.event.before == 'cdaf955b98da2529b1f10c0a210640ea7e3bba7d' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Verify canonical-only replay
+        run: |
+          Rscript -e 'install.packages(c("data.table","digest","jsonlite"))'
+          Rscript -e 'for (p in c("restore_current_state","restore_state_from_zenodo","replay_delta")) invisible(parse(file=paste0("scripts/updater/workflow_01_",p,".R")))'
+          Rscript scripts/updater/test_workflow_01_canonical_only.R
+      - name: Launch W02
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run workflow_02_batched_production.yml --repo "$GITHUB_REPOSITORY" --ref workflow01-final-architecture -f workflow01_pointer_path=docs/deduplication/zenodo/run-50632586452.json -f previous_workflow02_pointer_path=docs/enrichment/zenodo/run-46303212744.json
