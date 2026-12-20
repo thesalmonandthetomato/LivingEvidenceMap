@@ -1,0 +1,86 @@
+name: Scheduled monthly CAB and PQD&T reminder
+
+on:
+  schedule:
+    - cron: '0 9 15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monthly-manual-ris-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow01-final-architecture
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      - name: Install JSON dependency
+        shell: Rscript {0}
+        run: install.packages("jsonlite")
+
+      - name: Prepare reminder for outstanding monthly searches
+        id: prepare
+        env:
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          TZ: Europe/London
+        shell: Rscript {0}
+        run: |
+          library(jsonlite)
+          month <- format(Sys.Date(), "%Y-%m")
+          path <- "user_input/monthly_manual_ris.json"
+          config <- if (file.exists(path)) tryCatch(
+            fromJSON(path, simplifyVector=FALSE),
+            error=function(e) NULL
+          ) else NULL
+          valid_month <- !is.null(config) && identical(config$update_month, month)
+          missing <- c("cab", "proquest")[vapply(c("cab", "proquest"), function(source) {
+            doi <- if (valid_month) config$sources[[source]]$zenodo_doi else NULL
+            is.null(doi) || length(doi)!=1L || !grepl("^10[.]5281/zenodo[.][0-9]+$", trimws(as.character(doi)))
+          }, logical(1))]
+          cat(sprintf("send=%s\n", if (length(missing)) "true" else "false"),
+              file=Sys.getenv("GITHUB_OUTPUT"), append=TRUE)
+          if (!length(missing)) {
+            cat("Current month DOI entries already supplied; no reminder needed.\n")
+            quit(status=0)
+          }
+          recipient <- Sys.getenv("REVIEW_EMAIL")
+          if (!nzchar(recipient)) recipient <- Sys.getenv("SMTP_USERNAME")
+          if (!nzchar(recipient)) stop("No reminder recipient configured")
+          labels <- c(cab="CAB Abstracts", proquest="PQD&T")
+          payload <- list(
+            pending_count=length(missing),
+            recipient=recipient,
+            subject=paste("Monthly salmon evidence searches due", month),
+            body_text=paste(
+              paste("Please run the monthly searches for", paste(labels[missing], collapse=" and ")),
+              "Upload the RIS files to restricted Zenodo drafts and enter the DOIs for the current month in:",
+              "https://github.com/thesalmonandthetomato/LivingEvidenceMap/edit/workflow01-final-architecture/user_input/monthly_manual_ris.json",
+              "",
+              "The automated monthly update runs on the 19th. Missing or stale manual RIS files are skipped so the update can proceed.",
+              sep="\n"
+            )
+          )
+          dir.create("outputs/reminder", recursive=TRUE, showWarnings=FALSE)
+          writeLines(toJSON(payload, pretty=TRUE, auto_unbox=TRUE), "outputs/reminder/email_payload.json")
+
+      - name: Send reminder using existing SMTP sender
+        if: steps.prepare.outputs.send == 'true'
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: Rscript scripts/updater/workflow_01_send_review_email.R --payload outputs/reminder/email_payload.json
