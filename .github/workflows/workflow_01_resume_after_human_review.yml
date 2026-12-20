@@ -46,6 +46,15 @@ jobs:
     timeout-minutes: 240
 
     steps:
+      - name: Reclaim unused toolchains on the disposable hosted runner
+        if: runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h .
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h .
+
       - name: Checkout Workflow 01 branch
         uses: actions/checkout@v4
         with:
@@ -293,7 +302,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p outputs/final
-          # The reconstructed pair CSV is ~17 GiB. Free its disk footprint
+          # Metadata has already passed index validation and cluster reconstruction.
+          rm -f -- outputs/workflow01_candidates/normalised_metadata.csv
+          # Compress the reconstructed pair input
           # before streaming the full-fidelity final CSV; readr supports gzip.
           PAIR_INPUT="outputs/workflow01_pre_adjudication/combined_pair_decisions.csv"
           test -s "$PAIR_INPUT"
@@ -307,6 +318,8 @@ jobs:
             PAIR_INPUT="$PAIR_INPUT.gz"
             test -s "$PAIR_INPUT"
           fi
+          du -sh previous_state checkpoint_restore outputs/*
+          df -h .
           Rscript scripts/updater/workflow_01_apply_adjudications_and_recluster.R \
             --combined-decisions "$PAIR_INPUT" \
             --manifestation-map outputs/workflow01_pre_adjudication/manifestation_cluster_map.csv \
@@ -356,6 +369,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          du -h outputs/final/final_pair_decisions.csv
+          df -h .
           Rscript scripts/updater/workflow_01_build_delta.R \
             --previous-root previous_state \
             --current-seed-root outputs/workflow01_union \
