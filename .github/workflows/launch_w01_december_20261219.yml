@@ -1,0 +1,19 @@
+name: Resume W01 for December 2026 monthly update
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: [.github/workflows/launch_w01_december_20261219.yml]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  resume:
+    if: github.event.head_commit.message == 'Resume December 2026 W01 with supplied manual RIS drafts'
+    uses: ./.github/workflows/workflow_01_production.yml
+    with:
+      workflow00_pointer_path: docs/search_record/zenodo/run-50501289208.json
+      previous_workflow01_pointer_path: docs/deduplication/zenodo/run-46272808147.json
+      model: gpt-5.6-luna
+      auto_threshold: '0.95'
+      max_llm_cases: 5000
+    secrets: inherit
