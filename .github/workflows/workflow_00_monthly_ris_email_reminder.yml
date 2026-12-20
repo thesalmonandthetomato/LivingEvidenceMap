@@ -44,6 +44,12 @@ jobs:
             recipient=recipient,
             subject="Monthly CAB Abstracts and PQD&T searches due",
             body_text=paste(
+              "CAB Abstracts — search Title and Abstract:",
+              '(salmon OR salmonid* OR Salmo OR Oncorhynchus OR "rainbow trout") AND (farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*)',
+              "",
+              "PQD&T Global — search Title, Abstract and author keywords:",
+              '(salmon OR salmonid* OR Salmo OR Oncorhynchus OR "rainbow trout") AND (farm* OR cage* OR pens OR penned OR pen OR aquacultur* OR commercial* OR maricultur*)',
+              "",
               "Please run the monthly CAB Abstracts and PQD&T searches, upload RIS files",
               "to restricted Zenodo drafts and enter the two DOIs in",
               "Edit the monthly DOI file on the production branch:",
