@@ -1,0 +1,54 @@
+{
+  "schema": "living-evidence-map-workflow04-screening-archive-v1",
+  "workflow": "04",
+  "state": "relevance_screening",
+  "source_github_run_id": "50756582913",
+  "publication_github_run_id": "50826881560",
+  "source_github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/50756582913",
+  "repository": "thesalmonandthetomato/LivingEvidenceMap",
+  "upstream_lean_canonical_sha256": "4e90747302aca563107e6c9e75f7fdf569190e687e8cec32d16db983d395dce2",
+  "upstream_workflow03_publication_status_sha256": "791e658dfec1107798e797cfcdeb6d78da65fe4ce65b77b39bccc2ea33c1bde2",
+  "prompt_sha256": "ab71cad800996f2aea4cf1313c3ab749017f01094946830671f2f579a4710f69",
+  "records": 101452,
+  "retained": 30080,
+  "excluded": 71372,
+  "unresolved": 0,
+  "inclusion_rate": 0.296494894137129,
+  "workflow04_final_screening_layer_sha256": "1e48e52ebe082f68456ccb8ad0581eeed4809025b6a9e49ae9071164ee18b537",
+  "included_record_ids_sha256": "68640e7f4075934ef6a7ef0843844d412424b4129b13c140f0b3c597be425867",
+  "excluded_record_ids_sha256": "84420ed532003701ac55f2cc9938e1e8d9f2ae76f7e3cb80f0d5de0019cb0e62",
+  "summary_sha256": "229eb17b53d3b37d8f6e0ea286032f461b1c9254cf94883667fee50cc89007e1",
+  "agreement_summary_sha256": null,
+  "human_abstract_corrections": 0,
+  "human_abstract_corrections_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "file_visibility": "restricted",
+  "files": {
+    "state_archive": {
+      "filename": "LivingEvidenceMap_workflow04_run-50756582913_screening_state.tar.gz",
+      "bytes": 36085087,
+      "sha256": "a70faa1eb2a3845130a0351dd0e41f25eb140d89904739d49cb3e69ec00ed296"
+    }
+  },
+  "status": "published",
+  "zenodo_record_id": "25494382",
+  "zenodo_deposition_id": "25494382",
+  "doi": "10.5281/zenodo.25494382",
+  "record_url": "https://zenodo.org/records/25494382",
+  "visibility": "restricted",
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow04_run-50756582913_screening_state.tar.gz",
+      "bytes": 36085087,
+      "sha256": "a70faa1eb2a3845130a0351dd0e41f25eb140d89904739d49cb3e69ec00ed296",
+      "zenodo_checksum": "md5:f2074117967999ec6b0ceecc6463a2b3"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow04_run-50756582913_manifest.json",
+      "bytes": 1673,
+      "sha256": "9a1df2b11ec42ecf42c0e927bd63de63cc8e406cbe3f817dc36f17a7eca41976",
+      "zenodo_checksum": "md5:1b692e95bacfbe65fd00b6ea9ab303eb"
+    }
+  ],
+  "manifest_sha256": "9a1df2b11ec42ecf42c0e927bd63de63cc8e406cbe3f817dc36f17a7eca41976",
+  "published_at_utc": "2026-12-21T14:58:56Z"
+}
