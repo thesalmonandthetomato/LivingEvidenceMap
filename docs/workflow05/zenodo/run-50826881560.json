@@ -1,0 +1,58 @@
+{
+  "schema": "living-evidence-map-workflow05-species-archive-v1",
+  "workflow": "05",
+  "state": "deterministic_species_coding",
+  "source_github_run_id": "50826881560",
+  "source_github_commit": "20274c45b24efb284c7ee9928187667851324cd1",
+  "publication_github_run_id": "50826881560",
+  "source_github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/50826881560",
+  "repository": "thesalmonandthetomato/LivingEvidenceMap",
+  "upstream_workflow04_zenodo_record_id": "25494382",
+  "upstream_workflow04_final_screening_layer_sha256": "1e48e52ebe082f68456ccb8ad0581eeed4809025b6a9e49ae9071164ee18b537",
+  "records": 30080,
+  "coded_records": 29774,
+  "none_records": 306,
+  "species_matches": 119134,
+  "concept_rows": 9,
+  "concept_schema": ["coding", "entity", "terms"],
+  "entity_value": "farmed species",
+  "generic_code": "UNSPEC_SALMON",
+  "none_code": "NONE",
+  "workflow05_coding_config_sha256": "ddb09cb9621c957283d9e0a68d51e098b7ef9ef5e8beec7ead8f73ca5e409010",
+  "workflow05_species_layer_sha256": "94634fa662037746c485e2e971e7b4591433ec8e1949eca3710e0708461350a8",
+  "species_codes_long_sha256": "f7ebe117beec0542402011a513139eed3adec4a6d47c74a4d9e03ee5abfdcb17",
+  "species_matches_sha256": "daf8e840e4a14c339931a9d102a1261b10153fba0e53b8a25dfaaecc2f9bfeb3",
+  "species_record_counts_sha256": "3b4c4cbc971627afa3b037271c40885a50d067a2f88cf3f9650e424f5cc4ffa7",
+  "workflow05_run_manifest_sha256": "6ddfd4469877294d9113643d9958485618cbfee6eaa63f9871f1a8943e4df65e",
+  "deterministic_concepts_sha256": "e86468bf2972da16987bc0b1b4c0cb106e5f4de7229de1399e82ca79ba3b8059",
+  "file_visibility": "restricted",
+  "files": {
+    "state_archive": {
+      "filename": "LivingEvidenceMap_workflow05_run-50826881560_species_state.tar.gz",
+      "bytes": 2281331,
+      "sha256": "bc423e382786c65fdc841ef81af4d64e34c37907f1d71a1b9509bc2d0794ef4e"
+    }
+  },
+  "status": "published",
+  "zenodo_record_id": "25495685",
+  "zenodo_deposition_id": "25495685",
+  "doi": "10.5281/zenodo.25495685",
+  "record_url": "https://zenodo.org/records/25495685",
+  "visibility": "restricted",
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow05_run-50826881560_species_state.tar.gz",
+      "bytes": 2281331,
+      "sha256": "bc423e382786c65fdc841ef81af4d64e34c37907f1d71a1b9509bc2d0794ef4e",
+      "zenodo_checksum": "md5:45a9aa6c25d05119bcd8bc165a36e425"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow05_run-50826881560_manifest.json",
+      "bytes": 1891,
+      "sha256": "383feec63b67cc20b4480c7e55de48b4abaaf92ccbc8351803c868c8d8761378",
+      "zenodo_checksum": "md5:25efcc07111331a886970e7a45463026"
+    }
+  ],
+  "manifest_sha256": "383feec63b67cc20b4480c7e55de48b4abaaf92ccbc8351803c868c8d8761378",
+  "published_at_utc": "2026-12-21T15:26:28Z"
+}
