@@ -86,11 +86,81 @@ metadata<-list(metadata=list(
  access_conditions="Files contain bibliographic record identifiers and model-derived topic coding provenance.",
  keywords=list("Living Evidence Map","Workflow 07","topic coding","evidence synthesis")
 ))
-created<-perform(request(api)|>req_method("POST")|>auth()|>req_headers("Content-Type"="application/json")|>req_body_raw(charToRaw("{}"),type="application/json"),201L,"draft creation",60)|>resp_body_json(simplifyVector=FALSE)
-dep_id<-as.character(created$id);bucket<-as.character(created$links$bucket)
-perform(request(paste0(api,"/",dep_id))|>req_method("PUT")|>auth()|>req_headers("Content-Type"="application/json")|>req_body_json(metadata,auto_unbox=TRUE),200L,"metadata update",60)
-upload_paths<-c(archive_path,manifest_path);uploaded<-vector("list",length(upload_paths))
-for(i in seq_along(upload_paths)){p<-upload_paths[[i]];fn<-basename(p);resp<-request(paste0(bucket,"/",URLencode(fn,reserved=TRUE)))|>req_method("PUT")|>auth()|>req_headers(Expect="")|>req_body_file(p)|>req_timeout(1800)|>req_retry(max_tries=5)|>req_perform();uploaded[[i]]<-resp_body_json(resp,simplifyVector=FALSE)}
+# Only retry idempotent reads and file PUTs. Never blindly repeat creation or publication.
+transient <- function(resp) resp_status(resp) %in% c(408L,425L,429L,500L,502L,503L,504L)
+read_draft <- function(id) {
+  request(paste0(api,"/",id)) |> auth() |> req_timeout(90) |>
+    req_retry(max_tries=5,is_transient=transient,retry_on_failure=TRUE) |>
+    req_perform() |> resp_body_json(simplifyVector=FALSE)
+}
+dep_id <- arg("--resume-deposition","")
+if(nzchar(dep_id)){
+  stopifnot(grepl("^[0-9]+$",dep_id))
+  created <- read_draft(dep_id)
+} else {
+  created<-perform(request(api)|>req_method("POST")|>auth()|>req_headers("Content-Type"="application/json")|>req_body_raw(charToRaw("{}"),type="application/json"),201L,"draft creation",60)|>resp_body_json(simplifyVector=FALSE)
+  dep_id <- as.character(created$id)
+  perform(request(paste0(api,"/",dep_id)) |> req_method("PUT") |> auth() |>
+    req_body_json(metadata,auto_unbox=TRUE),200L,"metadata update",60)
+  created <- read_draft(dep_id)
+}
+upload_paths <- c(archive_path,manifest_path)
+check_draft <- function(d){
+  stopifnot(identical(as.character(d$id),dep_id),identical(d$submitted,FALSE),
+            identical(d$metadata$title,metadata$metadata$title),
+            identical(d$metadata$access_right,"restricted"))
+  names <- vapply(d$files,function(z) z$filename,character(1))
+  stopifnot(!anyDuplicated(names),all(names %in% basename(upload_paths)))
+  message("Verified restricted W07 draft ",dep_id," with ",length(names)," files")
+}
+check_draft(created)
+bucket <- created$links$bucket
+stopifnot(length(bucket)==1L,grepl("^https://zenodo[.]org/api/files/",bucket))
+matches <- function(z,p) {
+  !is.null(z) && identical(as.numeric(z$filesize %||% z$size),as.numeric(file.size(p))) &&
+    identical(sub("^md5:","",tolower(z$checksum %||% "")),unname(tools::md5sum(p)))
+}
+remote <- function(d,p) {
+  hits <- Filter(function(z) identical(z$filename,basename(p)),d$files)
+  if(length(hits)) hits[[1]] else NULL
+}
+upload_one <- function(p){
+  fn <- basename(p)
+  for(attempt in 1:5){
+    d <- read_draft(dep_id)
+    check_draft(d)
+    if(matches(remote(d,p),p)){
+      message("Verified existing file ",fn)
+      return(invisible(NULL))
+    }
+    message("Uploading ",fn," attempt ",attempt,"/5")
+    req <- request(paste0(sub("/$","",bucket),"/",URLencode(fn,reserved=TRUE))) |>
+      req_method("PUT") |> auth() |> req_headers(Expect="") |> req_body_file(p) |>
+      req_timeout(1800) |> req_error(is_error=function(resp) FALSE)
+    resp <- tryCatch(req_perform(req),httr2_failure=function(e) NULL,
+                     curl_error=function(e) NULL)
+    if(!is.null(resp) && resp_status(resp) %in% c(200L,201L,204L)) return(invisible(NULL))
+    if(!is.null(resp) && !transient(resp)) stop("Zenodo upload HTTP ",resp_status(resp))
+    delay <- 5*2^(attempt-1)
+    if(!is.null(resp)){
+      retry <- suppressWarnings(as.numeric(resp_header(resp,"retry-after")))
+      if(length(retry)==1L && is.finite(retry)) delay <- max(delay,min(300,retry))
+    }
+    message("Transient upload failure ",if(is.null(resp)) "network" else resp_status(resp),
+            ". Checking draft again in ",delay," seconds.")
+    Sys.sleep(delay)
+  }
+  if(!matches(remote(read_draft(dep_id),p),p)) stop("Upload retries exhausted for ",fn)
+}
+for(p in upload_paths) upload_one(p)
+verified <- read_draft(dep_id)
+check_draft(verified)
+uploaded <- lapply(upload_paths,function(p){
+  z <- remote(verified,p)
+  if(!matches(z,p)) stop("Zenodo size or checksum mismatch for ",basename(p))
+  message("Verified bytes and checksum for ",basename(p))
+  z
+})
 published<-perform(request(paste0(api,"/",dep_id,"/actions/publish"))|>req_method("POST")|>auth(),c(200L,201L,202L),"publish",120)|>resp_body_json(simplifyVector=FALSE)
 record_id<-as.character(if(is.null(published$record_id))published$id else published$record_id)
 receipt<-c(manifest,list(status="published",zenodo_record_id=record_id,zenodo_deposition_id=dep_id,
