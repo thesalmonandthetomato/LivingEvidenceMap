@@ -108,6 +108,13 @@ published_release_baseline <- function(){
     workflow08_source_run_id=auth$run_id,
     canonical_records=auth$records,
     canonical_sha256=auth$sha256,
+    # Keep the final comparison separate until W08 replaces the stage counts.
+    final_annotation_counts=list(
+      geography=list(with=as.integer(summaries$W08$metrics$geography_with),
+                     without=as.integer(summaries$W08$metrics$geography_without)),
+      topics=list(with=as.integer(summaries$W08$metrics$topic_with),
+                  without=as.integer(summaries$W08$metrics$topic_without))
+    ),
     previous_counts=list(
       search_results={
         flow_path <- "docs/reporting/workflow_09/flow_counts.json"
@@ -124,12 +131,12 @@ published_release_baseline <- function(){
       screened_exclude=as.integer(summaries$W04$metrics$excluded),
       species_records=as.integer(summaries$W05$metrics$records),
       geography=list(
-        with=as.integer(summaries$W08$metrics$geography_with),
-        without=as.integer(summaries$W08$metrics$geography_without)
+        with=as.integer(summaries$W06$metrics$resolved),
+        without=as.integer(summaries$W06$metrics$records - summaries$W06$metrics$resolved)
       ),
       topics=list(
-        with=as.integer(summaries$W08$metrics$topic_with),
-        without=as.integer(summaries$W08$metrics$topic_without)
+        with=as.integer(summaries$W07$metrics$records - summaries$W07$metrics$zero_topic_records),
+        without=as.integer(summaries$W07$metrics$zero_topic_records)
       )
     )
   )
@@ -498,6 +505,12 @@ if(stage=="W08"){
   rr<-read_jsonl(canon)
   gw<-sum(vapply(rr,function(z)identical(clean((z$geography%||%list())$status),"RESOLVED"),logical(1)))
   tw<-sum(vapply(rr,function(z)length((z$topics%||%list())$path_ids%||%character())>0L,logical(1)))
+  # Older status files already use final W08 baselines.
+  final <- s$baseline$final_annotation_counts
+  if(!is.null(final)){
+    s$baseline$previous_counts$geography <- final$geography
+    s$baseline$previous_counts$topics <- final$topics
+  }
   s$counts$geography<-list(with=as.integer(gw),without=as.integer(length(rr)-gw))
   s$counts$topics<-list(with=as.integer(tw),without=as.integer(length(rr)-tw))
   s<-set_run(s,"W08",run_id,9L,10L,"Final adjudication complete; awaiting report build")

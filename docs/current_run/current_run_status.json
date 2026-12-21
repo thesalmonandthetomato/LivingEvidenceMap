@@ -23,6 +23,10 @@
     "workflow08_source_run_id": "46479930999",
     "canonical_records": 29411,
     "canonical_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa",
+    "final_annotation_counts": {
+      "geography": {"with": 10484, "without": 18927},
+      "topics": {"with": 29086, "without": 325}
+    },
     "previous_counts": {
       "search_results": 216399,
       "deduplicated_records": 101229,
@@ -32,12 +36,12 @@
       "screened_exclude": 71270,
       "species_records": 29919,
       "geography": {
-        "with": 10484,
-        "without": 18927
+        "with": 10677,
+        "without": 19242
       },
       "topics": {
-        "with": 29086,
-        "without": 325
+        "with": 29377,
+        "without": 542
       }
     }
   },
