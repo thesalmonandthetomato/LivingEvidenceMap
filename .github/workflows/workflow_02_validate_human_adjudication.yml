@@ -5,6 +5,7 @@ on:
     branches:
       - workflow01-final-architecture
     paths:
+      - 'scripts/updater/workflow_build_review_email_payload.R'
       - 'scripts/updater/workflow_02_apply_human_decisions.R'
       - 'scripts/updater/workflow_02_build_human_review.R'
       - 'scripts/updater/workflow_02_publish_human_review_queue_to_shiny.R'
@@ -89,6 +90,25 @@ jobs:
             identical(unlist(z$provider_response$author_keywords,use.names=FALSE),c("salmon","aquaculture"))
           )
           cat("PASS: W02 keyword conflict carries the FULL Scopus provider response into adjudication\n")
+
+      - name: Check W02 email using the test review queue without sending
+        env:
+          REVIEW_EMAIL: reviewer@example.invalid
+        run: |
+          Rscript scripts/updater/workflow_build_review_email_payload.R \
+            --workflow 02 --manifest tmp/w02kw/status.json \
+            --artifact-url https://example.invalid/package \
+            --workflow-url https://example.invalid/run \
+            --output tmp/w02kw/email.json
+          Rscript - <<'RS'
+          x <- jsonlite::fromJSON("tmp/w02kw/email.json")
+          stopifnot(x$recipient == Sys.getenv("REVIEW_EMAIL"), x$pending_count == 1,
+                    grepl("Workflow 02 review ready", x$subject, fixed=TRUE),
+                    all(vapply(c("Pending records: 1","Quarantined conflicts: 1",
+                                 "Open the Shiny adjudication app","https://example.invalid/package",
+                                 "https://example.invalid/run"), function(s)
+                      grepl(s, x$body_text, fixed=TRUE), logical(1))))
+          RS
 
       - name: Validate accepted and rejected decisions
         shell: Rscript {0}
