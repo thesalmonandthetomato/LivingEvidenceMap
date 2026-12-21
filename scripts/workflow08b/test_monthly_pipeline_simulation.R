@@ -8,10 +8,17 @@ source("scripts/workflow08b/pin_processing_baseline.R")
 source("scripts/workflow08b/w04_citation_policy.R")
 source("scripts/workflow08b/ensure_w09_handoff.R")
 source("scripts/workflow08b/ensure_w10_handoff.R")
-actual<-fromJSON("docs/current_run/current_run_status.json",simplifyVector=FALSE)
+# The active run may be mid-month. Use one completed release for every fixture input.
+summary_path <- "docs/reporting/workflow_09/data/workflow_inputs"
+published02 <- fromJSON(file.path(summary_path,"w02_summary.json"))
+published08 <- fromJSON(file.path(summary_path,"w08_summary.json"))
 registry<-fromJSON("docs/workflow08b/monthly_checkpoint_registry.json",simplifyVector=FALSE)
 month<-format(seq(as.Date(paste0(registry$latest_completed_month,"-01")),by="month",length.out=2)[2],"%Y-%m")
-stopifnot(actual$progress$completed_through==11L)
+previous <- Filter(function(z) identical(z$month,registry$latest_completed_month),registry$checkpoints)
+stopifnot(length(previous)==1L,identical(previous[[1]]$status,"verified_archive"),
+          identical(published02$status,"complete"),identical(published08$status,"complete"),
+          identical(published08$source_run_id,previous[[1]]$post_chasing_w08_source_run_id),
+          identical(published08$metrics$final_canonical_sha256,previous[[1]]$post_chasing_w08_sha256))
 root<-tempfile("monthly-simulation-");dir.create(root)
 local({
  old<-getwd();on.exit({setwd(old);unlink(root,recursive=TRUE)},add=TRUE)
@@ -35,7 +42,7 @@ local({
   key<-paste0("workflow",substring(stage,2),"_pointer")
   baseline[[key]]<-sum$pointer_path
  }
- baseline$lean_pointer<-paste0("docs/compaction/zenodo/run-",actual$workflow_runs$W02,".json")
+ baseline$lean_pointer<-paste0("docs/compaction/zenodo/run-",published02$source_run_id,".json")
  for(p in baseline){dir.create(dirname(p),recursive=TRUE,showWarnings=FALSE);stopifnot(file.copy(file.path(repo,p),p))}
  for(scenario in c("supplemental","no_candidates")){
   id<-paste0("w00-run-fixture-",scenario)
