@@ -1,22 +1,22 @@
 {
   "schema": "living-evidence-map-workflow09-stage-summary-v1",
   "stage": "W08",
-  "source_run_id": "46479930999",
-  "update_id": "w00-run-45130154568",
-  "generated_at_utc": "2026-11-30T18:47:01Z",
-  "pointer_path": "docs/workflow08/zenodo/run-46479930999.json",
-  "pointer_sha256": "abc6842585095d1d10353aea00acb2e4b811d544fb5246cd8b3f24e8df7ae6e4",
+  "source_run_id": "50854177023",
+  "update_id": "w00-run-50501289208",
+  "generated_at_utc": "2026-12-21T18:09:47Z",
+  "pointer_path": "docs/workflow08/zenodo/run-50854177023.json",
+  "pointer_sha256": "afea52493f132d30ca43f86910cd8b25a539993b12d1b997167e2e246f7aa987",
   "status": "complete",
   "metrics": {
-    "source_canonical_population": 101229,
-    "canonical_records": 29411,
-    "excluded_records": 71818,
+    "source_canonical_population": 101493,
+    "canonical_records": 29572,
+    "excluded_records": 71921,
     "decision_issues": 185,
-    "geography_with": 10484,
-    "geography_without": 18927,
-    "topic_with": 29086,
+    "geography_with": 10542,
+    "geography_without": 19030,
+    "topic_with": 29247,
     "topic_without": 325,
-    "final_canonical_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa",
-    "exclusions_sha256": "388ffd991b4ee45709b7975b9992450154bfd4e73a6e29ca293cbe1e195371f2"
+    "final_canonical_sha256": "a554fbc5515f743406d006b794c820e032ab8cd7cc00f3470339462b3d8990f2",
+    "exclusions_sha256": "440f8c6138783a0061b34d329f914540208e7f25447e98b92d257f795f5305f9"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "living-evidence-map-workflow09-input-manifest-v1",
-  "generated_at_utc": "2026-12-21T17:08:02Z",
+  "generated_at_utc": "2026-12-21T18:10:04Z",
   "stages": [
     {
       "stage": "W00",
@@ -44,7 +44,7 @@
     },
     {
       "stage": "W08",
-      "source_run_id": "46479930999",
+      "source_run_id": "50854177023",
       "file": "w08_summary.json"
     }
   ],
@@ -57,7 +57,7 @@
     {
       "file": "w00_summary.json",
       "bytes": 594,
-      "sha256": "18955bd2d4352cc2a01da4afb606d9bdadd31269e1157b0eb402dd878ae09275"
+      "sha256": "fcd63a0b8a0d5ab91d100d874e547ac2ac3661415e44cfeb43e69506b59c84ac"
     },
     {
       "file": "w01_source_intersections.csv",
@@ -82,7 +82,7 @@
     {
       "file": "w01_summary.json",
       "bytes": 597,
-      "sha256": "84d0ddb5be1998bffb8a9ff339f5519a27ee292cdab8f936359d9fb72ce7adb3"
+      "sha256": "1869213dbd76ec9fab4abf6a0bd4080b47f823670f86801869d8a13117815c58"
     },
     {
       "file": "w02_summary.json",
@@ -116,23 +116,23 @@
     },
     {
       "file": "w08_source_intersections.csv",
-      "bytes": 20666,
-      "sha256": "e3f0b4878a6bccc9b98285ea17f8b2e45d33982213034fea997fa7e504b4b709"
+      "bytes": 20701,
+      "sha256": "facc61ed2e165906a9b6c6e68c56b4e659ccdca044a1cd03edd8f945d1a48013"
     },
     {
       "file": "w08_source_manifest.json",
       "bytes": 796,
-      "sha256": "22c0ef5178db9d9e0da70ef1f74b5a6347d24dba2fce8e6ae6319917f2bd67c4"
+      "sha256": "5f7b75e377f69bc3465a9b2c67bb3aa74cfa005fa2dc2f41c3d41582e16ba54b"
     },
     {
       "file": "w08_source_summary.csv",
       "bytes": 1174,
-      "sha256": "d890ec69bcf096ba5342111021f63e3c923702b027cb8fc9dd71c8fa1b59a08d"
+      "sha256": "e5976250ed308edfaa6e7a04907be126a69348f0a8659c9289d3ee3f1038510c"
     },
     {
       "file": "w08_summary.json",
       "bytes": 835,
-      "sha256": "ff4b471e88a4210ce25d8a3d9acb25bdcf11bac65a922fc70686a32878911e10"
+      "sha256": "454dc56135c3e5dfe8bb4ea84d183ea7ccd66194324a308515e2b4148d296a02"
     }
   ]
 }

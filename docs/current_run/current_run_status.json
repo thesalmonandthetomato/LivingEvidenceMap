@@ -3,7 +3,7 @@
   "update_id": "w00-run-50501289208",
   "branch": "workflow01-final-architecture",
   "started_at_utc": "2026-12-19T15:03:50Z",
-  "last_updated_at_utc": "2026-12-21T17:07:58Z",
+  "last_updated_at_utc": "2026-12-21T18:09:41Z",
   "baseline": {
     "release_update_id": "w00-run-45130154568",
     "workflow01_source_run_id": "46272808147",
@@ -24,8 +24,14 @@
     "canonical_records": 29411,
     "canonical_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa",
     "final_annotation_counts": {
-      "geography": {"with": 10484, "without": 18927},
-      "topics": {"with": 29086, "without": 325}
+      "geography": {
+        "with": 10484,
+        "without": 18927
+      },
+      "topics": {
+        "with": 29086,
+        "without": 325
+      }
     },
     "previous_counts": {
       "search_results": 216399,
@@ -36,12 +42,12 @@
       "screened_exclude": 71270,
       "species_records": 29919,
       "geography": {
-        "with": 10677,
-        "without": 19242
+        "with": 10484,
+        "without": 18927
       },
       "topics": {
-        "with": 29377,
-        "without": 542
+        "with": 29086,
+        "without": 325
       }
     }
   },
@@ -143,12 +149,12 @@
     "screened_exclude": 71372,
     "species_records": 30080,
     "geography": {
-      "with": 10735,
-      "without": 19345
+      "with": 10542,
+      "without": 19030
     },
     "topics": {
-      "with": 29538,
-      "without": 542
+      "with": 29247,
+      "without": 325
     }
   },
   "progress": {
@@ -177,18 +183,18 @@
       "status": "complete"
     },
     "W08": {
-      "status": "active"
+      "status": "complete"
     },
     "W09": {
-      "status": "pending"
+      "status": "active"
     },
     "W10": {
       "status": "pending"
     },
-    "current_stage": "W07",
-    "completed_through": 8,
-    "active_position": 9,
-    "status_label": "Topic coding complete; awaiting final adjudication"
+    "current_stage": "W08",
+    "completed_through": 9,
+    "active_position": 10,
+    "status_label": "Final adjudication complete; awaiting report build"
   },
   "workflow_runs": {
     "W00": "50501289208",
@@ -198,6 +204,7 @@
     "W04": "50756582913",
     "W05": "50826881560",
     "W06": "50826881560",
-    "W07": "50826881560"
+    "W07": "50826881560",
+    "W08": "50854177023"
   }
 }
