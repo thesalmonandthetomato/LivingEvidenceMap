@@ -136,7 +136,10 @@ cur_pairs_path <- file.path(current_final_root,"final_pair_decisions.csv")
 # The combined pair CSV may exceed 17 GiB. The full-field comparison and
 # state hash must never fread the whole previous/current pair corpus.
 source("scripts/updater/workflow_01_pair_state_stream.R",local=TRUE)
-pair_diff <- w01_pair_diff(
+pair_diff <- if("--inherit-pairs" %in% args) {
+  stopifnot(!file.exists(prev_pairs_path),!file.exists(cur_pairs_path))
+  w01_inherit_pairs(previous_root,previous_pointer,file.path(output_dir,"pair_decision_upserts.csv"))
+} else w01_pair_diff(
   prev_pairs_path,cur_pairs_path,file.path(output_dir,"pair_decision_upserts.csv")
 )
 

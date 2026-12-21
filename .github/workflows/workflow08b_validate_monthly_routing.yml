@@ -3,6 +3,8 @@ on:
   push:
     branches: [workflow01-final-architecture]
     paths:
+      - 'tests/test_workflow01_pair_streaming.R'
+      - 'scripts/updater/workflow_01_pair_state_stream.R'
       - '.github/workflows/workflow08b_validate_monthly_routing.yml'
       - 'scripts/workflow08b/test_processing_baseline.R'
       - 'scripts/workflow08b/test_handoff_recovery.R'
@@ -61,7 +63,8 @@ jobs:
         with:
           r-version: release
           use-public-rspm: true
-      - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2"))'
+      - run: Rscript -e 'install.packages(c("jsonlite","httr2","digest","data.table","stringi","xml2","readr"))'
+      - run: Rscript tests/test_workflow01_pair_streaming.R
       - run: Rscript scripts/workflow08b/test_processing_baseline.R
       - run: Rscript scripts/workflow08b/test_handoff_recovery.R
       - run: Rscript scripts/workflow08b/test_monthly_pipeline_simulation.R

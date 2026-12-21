@@ -95,7 +95,7 @@ jobs:
         env:
           ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
         run: |
-          Rscript scripts/updater/workflow_01_restore_current_state.R \
+          Rscript scripts/updater/workflow_01_restore_current_state.R --without-pairs \
             --pointer "$W08B_PREV_W01" --pointer-dir docs/deduplication/zenodo \
             --output-root "$RUNNER_TEMP/w01_previous"
       - name: Apply existing W08b classifications and human decisions to W01 map
@@ -121,7 +121,7 @@ jobs:
             --manifest "$RUNNER_TEMP/w08b_adapted/canonical/canonical_manifest.json"
       - name: Construct standard incremental W01 delta without rerunning deduplication
         run: |
-          Rscript scripts/updater/workflow_01_build_delta.R \
+          Rscript scripts/updater/workflow_01_build_delta.R --inherit-pairs \
             --previous-root "$RUNNER_TEMP/w01_previous" \
             --current-seed-root "$RUNNER_TEMP/w08b_adapted/workflow01_seed" \
             --current-final-root "$RUNNER_TEMP/w08b_adapted/final" \

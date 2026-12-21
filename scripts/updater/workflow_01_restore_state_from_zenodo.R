@@ -168,6 +168,12 @@ if ("--canonical-only" %in% args) {
     if(length(records)) utils::untar(p,files=records,exdir=output_root)
   }
   stopifnot(file.exists(file.path(output_root,"canonical","records.jsonl")))
+} else if ("--without-pairs" %in% args) {
+  for (p in tar_paths) {
+    status <- system2("tar",c("-xzf",shQuote(p),"-C",shQuote(output_root),
+                              "--exclude=final_pair_decisions.csv"))
+    if(status!=0L) stop("W01 selective baseline extraction failed")
+  }
 } else {
   for (p in tar_paths) utils::untar(p,exdir=output_root)
 }

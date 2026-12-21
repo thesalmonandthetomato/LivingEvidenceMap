@@ -16,9 +16,11 @@ arg <- function(flag,default=NULL){
 }
 
 canonical_only <- "--canonical-only" %in% args
-scope_args <- if(canonical_only) "--canonical-only" else character()
+without_pairs <- "--without-pairs" %in% args
+scope_args <- intersect(args,c("--canonical-only","--without-pairs"))
+if(length(scope_args)>1L) stop("Choose one restore scope")
 verify_records <- function(root,pointer){
-  if(!canonical_only) return(invisible(NULL))
+  if(!canonical_only && !without_pairs) return(invisible(NULL))
   path <- file.path(root,"canonical","records.jsonl")
   if(!file.exists(path) || !identical(digest(file=path,algo="sha256",serialize=FALSE),
                                       pointer$canonical_jsonl_sha256)){
@@ -69,6 +71,7 @@ chain <- rev(chain)
 chain_paths <- rev(chain_paths)
 if(!identical(chain[[1L]]$state,"final")) stop("Workflow 01 lineage does not terminate in a full final baseline",call.=FALSE)
 
+if(without_pairs && length(chain)<2L) stop("Pair inheritance requires a published delta")
 # Check replay dependencies before downloading any baseline or delta.
 if(length(chain)>1L){
   required <- c("data.table","readr")
@@ -250,6 +253,13 @@ if(length(chain)>1L){
     ))
     if(status!=0L) stop(sprintf("Failed replaying Workflow 01 delta run %s",p$github_run_id),call.=FALSE)
     verify_records(next_state,p)
+    if(without_pairs){
+      if(i==length(chain)){
+        source("scripts/updater/workflow_01_pair_state_stream.R",local=TRUE)
+        w01_save_pair_reference(delta_root,next_state,p)
+      }
+      unlink(file.path(work,paste0("delta-",i)),recursive=TRUE)
+    }
     unlink(state_dir,recursive=TRUE,force=TRUE)
     state_dir <- next_state
   }
@@ -266,7 +276,7 @@ latest <- chain[[length(chain)]]
 audit <- list(
   schema="living-evidence-map-workflow01-current-state-restore-v1",
   status="PASS",
-  restore_scope=if(canonical_only) "canonical" else "full",
+  restore_scope=if(canonical_only) "canonical" else if(without_pairs) "without_pairs" else "full",
   baseline_github_run_id=as.character(chain[[1L]]$github_run_id),
   baseline_zenodo_record_id=as.character(chain[[1L]]$zenodo_record_id),
   latest_github_run_id=as.character(latest$github_run_id),

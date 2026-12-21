@@ -58,7 +58,7 @@ jobs:
           W01_POINTER: ${{ inputs.previous_w01_pointer || 'docs/deduplication/zenodo/run-39990028078.json' }}
         run: |
           set -euo pipefail
-          Rscript scripts/updater/workflow_01_restore_current_state.R \
+          Rscript scripts/updater/workflow_01_restore_current_state.R --canonical-only \
             --pointer "$W01_POINTER" \
             --pointer-dir docs/deduplication/zenodo \
             --output-root "$RUNNER_TEMP/w01"

@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           POINTER="$(jq -r '.w01_pointer' "$RUNNER_TEMP/release.json")"
-          Rscript scripts/updater/workflow_01_restore_current_state.R \
+          Rscript scripts/updater/workflow_01_restore_current_state.R --canonical-only \
             --pointer "$POINTER" --pointer-dir docs/deduplication/zenodo \
             --output-root "$RUNNER_TEMP/w08b_current_w01"
           test -s "$RUNNER_TEMP/w08b_current_w01/canonical/records.jsonl"

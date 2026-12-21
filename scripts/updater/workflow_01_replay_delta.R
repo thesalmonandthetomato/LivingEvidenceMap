@@ -130,7 +130,9 @@ prev_pairs_path <- file.path(previous_root,"workflow01_full_five_source","final_
 up_pairs_path <- file.path(delta_dir,"pair_decision_upserts.csv")
 pair_out <- file.path(output_root,"workflow01_full_five_source","final_pair_decisions.csv")
 hash_method <- as.character(m$target$pair_decisions_hash_method %||% "legacy-v1")
-if(identical(hash_method,"row_sha256_sorted_v2")){
+if("--without-pairs" %in% args){
+  message("Skipping pair materialisation for citation integration")
+} else if(identical(hash_method,"row_sha256_sorted_v2")){
   source("scripts/updater/workflow_01_pair_state_stream.R",local=TRUE)
   w01_pair_replay(prev_pairs_path,up_pairs_path,pair_out,
     as.character(m$target$pair_decisions_state_sha256))
@@ -296,11 +298,12 @@ audit <- list(
   source_manifestations=as.integer(m$target$source_manifestations),
   canonical_records=as.integer(m$target$canonical_records),
   canonical_jsonl_sha256=target_canonical_sha,
+  pairs_replayed=!("--without-pairs" %in% args),
   pair_decisions_state_sha256=as.character(m$target$pair_decisions_state_sha256),
   cluster_map_state_sha256=as.character(m$target$cluster_map_state_sha256),
   replayed_at_utc=format(Sys.time(),tz="UTC",format="%Y-%m-%dT%H:%M:%SZ")
 )
 writeLines(toJSON(audit,auto_unbox=TRUE,pretty=TRUE,null="null"),
            file.path(output_root,"workflow01_delta_replay_audit.json"),useBytes=TRUE)
-cat(sprintf("PASS: replayed Workflow 01 delta to %d manifestations and %d canonical records with verified target state hashes\n",
+cat(sprintf("PASS: replayed Workflow 01 delta to %d manifestations and %d canonical records with verified restored components\n",
             audit$source_manifestations,audit$canonical_records))

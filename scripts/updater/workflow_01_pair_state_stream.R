@@ -142,3 +142,27 @@ w01_pair_replay <- function(previous_path,upsert_path,output_path,expected_sha) 
               length(result$keys)))
   invisible(actual)
 }
+
+# W08b only updates the cluster map. Preserve the published pair fingerprint
+# and CSV schema so even an ordinary full W01 replay can verify the result.
+w01_save_pair_reference <- function(delta,root,pointer) {
+  m <- jsonlite::fromJSON(file.path(delta,"delta_manifest.json"),simplifyVector=FALSE)
+  path <- file.path(delta,"pair_decision_upserts.csv")
+  stopifnot(identical(as.character(m$github_run_id),as.character(pointer$github_run_id)),
+            identical(m$target$canonical_jsonl_sha256,pointer$canonical_jsonl_sha256),
+            identical(m$target$pair_decisions_hash_method,"row_sha256_sorted_v2"),
+            identical(digest(file=path,algo="sha256",serialize=FALSE),m$files$pair_decision_upserts_sha256))
+  ref <- list(run=as.character(pointer$github_run_id),manifest=pointer$manifest_sha256,
+              state=m$target$pair_decisions_state_sha256,columns=w01_pair_columns(path))
+  jsonlite::write_json(ref,file.path(root,"pair_reference.json"),auto_unbox=TRUE)
+}
+
+w01_inherit_pairs <- function(root,pointer,path) {
+  ref <- jsonlite::fromJSON(file.path(root,"pair_reference.json"))
+  stopifnot(identical(pointer$state,"delta"),identical(ref$run,as.character(pointer$github_run_id)),
+            isTRUE(grepl("^[a-f0-9]{64}$",ref$manifest)),identical(ref$manifest,pointer$manifest_sha256),
+            isTRUE(grepl("^[a-f0-9]{64}$",ref$state)), "pair_key" %in% ref$columns,
+            !anyDuplicated(ref$columns))
+  fwrite(as.data.table(setNames(rep(list(character()),length(ref$columns)),ref$columns)),path,na="")
+  list(new=0L,changed=0L,upserts=0L,state_sha256=ref$state,hash_method="row_sha256_sorted_v2")
+}

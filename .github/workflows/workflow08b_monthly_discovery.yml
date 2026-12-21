@@ -148,7 +148,7 @@ jobs:
           Rscript scripts/updater/workflow_10_restore_canonical_from_zenodo.R \
             --pointer "$(cat "$RUNNER_TEMP/w08_pointer")" \
             --output "$RUNNER_TEMP/w08b/current_w08.jsonl"
-          Rscript scripts/updater/workflow_01_restore_current_state.R \
+          Rscript scripts/updater/workflow_01_restore_current_state.R --canonical-only \
             --pointer "$(cat "$RUNNER_TEMP/w01_pointer")" \
             --pointer-dir docs/deduplication/zenodo \
             --output-root "$RUNNER_TEMP/w08b/current_w01"

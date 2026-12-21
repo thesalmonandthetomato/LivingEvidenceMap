@@ -13,7 +13,7 @@ dir.create(file.path(out,"canonical"),recursive=TRUE,showWarnings=FALSE)
 oldseed<-file.path(prev,"workflow01_seed")
 oldmap<-file.path(prev,"workflow01_full_five_source","manifestation_cluster_map.csv")
 oldpairs<-file.path(prev,"workflow01_full_five_source","final_pair_decisions.csv")
-stopifnot(file.exists(oldmap),file.exists(oldpairs))
+stopifnot(file.exists(oldmap),file.exists(oldpairs) || file.exists(file.path(prev,"pair_reference.json")))
 map<-fread(oldmap,colClasses="character",na.strings=c("","NA"))
 stopifnot(all(c("source","source_record_id","cluster_id","cluster_size","idx")%in%names(map)))
 x<-fread(cross,colClasses="character",na.strings=c("","NA"))
@@ -121,7 +121,7 @@ if(length(newrows)){
 map[,cluster_size:=as.character(.N),by=cluster_id]
 setorderv(map,c("idx","source","source_record_id"))
 fwrite(map,file.path(out,"final","manifestation_cluster_map.csv"),na="")
-file.copy(oldpairs,file.path(out,"final","final_pair_decisions.csv"),overwrite=TRUE)
+if(file.exists(oldpairs)) file.copy(oldpairs,file.path(out,"final","final_pair_decisions.csv"),overwrite=TRUE)
 for(nm in c("cluster_id_aliases.csv","abstract_strip_actions.jsonl")){
   src<-file.path(prev,"workflow01_full_five_source",nm)
   if(file.exists(src))file.copy(src,file.path(out,"final",nm),overwrite=TRUE)

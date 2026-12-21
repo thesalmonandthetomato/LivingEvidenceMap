@@ -45,4 +45,27 @@ err <- tryCatch(w01_pair_diff(prev,file.path(td,"missing.csv"),file.path(td,"bad
                 error=function(e)conditionMessage(e))
 stopifnot(is.character(err),grepl("previous pair decisions disappeared",err,fixed=TRUE))
 cat("ALL_W01_PAIR_DIFF_REPLAY_STREAMING_TESTS_PASS\n")
+# W08b emits no decision changes. Ordinary W01 replay must still recover every field.
+pointer <- list(state="delta",github_run_id="123",manifest_sha256=strrep("a",64),
+                canonical_jsonl_sha256=strrep("b",64))
+prior <- file.path(td,"pair_decision_upserts.csv")
+stopifnot(file.copy(delta,prior,overwrite=TRUE))
+jsonlite::write_json(list(github_run_id="123",target=list(
+  canonical_jsonl_sha256=pointer$canonical_jsonl_sha256,
+  pair_decisions_state_sha256=result$state_sha256,pair_decisions_hash_method=result$hash_method),
+  files=list(pair_decision_upserts_sha256=digest(file=prior,algo="sha256",serialize=FALSE))),
+  file.path(td,"delta_manifest.json"),auto_unbox=TRUE)
+w01_save_pair_reference(td,td,pointer)
+empty <- file.path(td,"inherited.csv")
+inherited <- w01_inherit_pairs(td,pointer,empty)
+stopifnot(inherited$upserts==0L,identical(inherited$state_sha256,result$state_sha256))
+out <- file.path(td,"inherited_replay.csv")
+w01_pair_replay(cur,empty,out,inherited$state_sha256)
+restored <- fread(out,na.strings=c("","NA"))
+setorder(restored,pair_key)
+stopifnot(identical(names(expected),names(restored)))
+for(nm in names(expected))stopifnot(identical(as.character(restored[[nm]]),as.character(expected[[nm]])))
+pointer$github_run_id <- "999"
+stopifnot(inherits(try(w01_inherit_pairs(td,pointer,empty),silent=TRUE),"try-error"))
+cat("PASS: W08b inherited pair history and rejected unrelated pointer\n")
 unlink(td,recursive=TRUE)
