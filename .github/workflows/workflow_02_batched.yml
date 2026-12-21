@@ -51,6 +51,16 @@ on:
         required: true
       LEM_GOOGLE_SERVICE_ACCOUNT_JSON:
         required: true
+      REVIEW_EMAIL:
+        required: false
+      SMTP_HOST:
+        required: false
+      SMTP_PORT:
+        required: false
+      SMTP_USERNAME:
+        required: false
+      SMTP_PASSWORD:
+        required: false
   workflow_dispatch:
     inputs:
       workflow01_pointer_path:
