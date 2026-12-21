@@ -1,0 +1,52 @@
+{
+  "status": "published",
+  "workflow": "08",
+  "state": "corrected_final_adjudicated_canonical",
+  "supersedes_zenodo_record_id": "24693730",
+  "supersedes_doi": "10.5281/zenodo.24693730",
+  "source_github_run_id": "50854177023",
+  "source_github_commit": "da3c32cf8a689f39708b0ff974cb3d85370342fc",
+  "source_github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/50854177023",
+  "source_canonical_population": 101493,
+  "canonical_records": 29572,
+  "excluded_records": 71921,
+  "w08_decision_issues": 185,
+  "canonical_schema_version": "living-evidence-map-canonical-v1",
+  "annotation_preservation": "lossless-upstream-handoff-v2",
+  "final_canonical_jsonl_sha256": "a554fbc5515f743406d006b794c820e032ab8cd7cc00f3470339462b3d8990f2",
+  "final_canonical_jsonl_bytes": 371486263,
+  "excluded_records_csv_sha256": "440f8c6138783a0061b34d329f914540208e7f25447e98b92d257f795f5305f9",
+  "adjudication_ledger_sha256": "d4111930552cc2980b389690b79ed955cdd56a5e7ab25aaa1857483aef64eb7e",
+  "zenodo_record_id": "25500735",
+  "zenodo_deposition_id": "25500735",
+  "doi": "10.5281/zenodo.25500735",
+  "record_url": "https://zenodo.org/records/25500735",
+  "visibility": "restricted",
+  "files": [
+    {
+      "filename": "living_evidence_map_canonical_final.jsonl",
+      "bytes": 371486263,
+      "sha256": "a554fbc5515f743406d006b794c820e032ab8cd7cc00f3470339462b3d8990f2",
+      "zenodo_checksum": "md5:2f74ca9ba7bd0b755fa89d698da81b9e"
+    },
+    {
+      "filename": "workflow08_excluded_records.csv",
+      "bytes": 20389741,
+      "sha256": "440f8c6138783a0061b34d329f914540208e7f25447e98b92d257f795f5305f9",
+      "zenodo_checksum": "md5:da5759176c9e7e2607e8f17249c1eaf8"
+    },
+    {
+      "filename": "workflow08_adjudication_ledger.jsonl",
+      "bytes": 153384,
+      "sha256": "d4111930552cc2980b389690b79ed955cdd56a5e7ab25aaa1857483aef64eb7e",
+      "zenodo_checksum": "md5:6c5bf167bda6416885ae2b971592b5f3"
+    },
+    {
+      "filename": "workflow08_final_manifest.json",
+      "bytes": 2631,
+      "sha256": "0eb61076851e8a8e4a4de4f4a27660a3924e93e299e5d8a6884d3af9b07cae81",
+      "zenodo_checksum": "md5:0a876956e648d0c72e78f49e8a443bcb"
+    }
+  ],
+  "published_at_utc": "2026-12-21T18:03:29Z"
+}
