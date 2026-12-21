@@ -3,7 +3,7 @@
   "update_id": "w00-run-50501289208",
   "branch": "workflow01-final-architecture",
   "started_at_utc": "2026-12-19T15:03:50Z",
-  "last_updated_at_utc": "2026-12-21T07:08:52Z",
+  "last_updated_at_utc": "2026-12-21T08:03:51Z",
   "baseline": {
     "release_update_id": "w00-run-45130154568",
     "workflow01_source_run_id": "46272808147",
@@ -134,7 +134,7 @@
     "search_results": 236058,
     "deduplicated_records": 101493,
     "enriched_records": 13339,
-    "retraction_exclusions": 40,
+    "retraction_exclusions": 41,
     "screened_include": 29919,
     "screened_exclude": 71270,
     "species_records": 29919,
@@ -158,10 +158,10 @@
       "status": "complete"
     },
     "W03": {
-      "status": "active"
+      "status": "complete"
     },
     "W04": {
-      "status": "pending"
+      "status": "active"
     },
     "W05": {
       "status": "pending"
@@ -181,14 +181,15 @@
     "W10": {
       "status": "pending"
     },
-    "current_stage": "W02",
-    "completed_through": 3,
-    "active_position": 4,
-    "status_label": "Enrichment complete; awaiting retraction screening"
+    "current_stage": "W03",
+    "completed_through": 4,
+    "active_position": 5,
+    "status_label": "Retraction screening complete; awaiting relevance screening"
   },
   "workflow_runs": {
     "W00": "50501289208",
     "W01": "50632586452",
-    "W02": "50745950630"
+    "W02": "50745950630",
+    "W03": "50752115903"
   }
 }
