@@ -13,6 +13,17 @@ summary_path <- "docs/reporting/workflow_09/data/workflow_inputs"
 published02 <- fromJSON(file.path(summary_path,"w02_summary.json"))
 published08 <- fromJSON(file.path(summary_path,"w08_summary.json"))
 registry<-fromJSON("docs/workflow08b/monthly_checkpoint_registry.json",simplifyVector=FALSE)
+# Discovery can finish before adjudication and publication. Build the
+# simulation registry as it stood at the verified published W08 release.
+published_checkpoint <- Filter(function(z)
+ identical(z$status,"verified_archive") &&
+ identical(z$post_chasing_w08_source_run_id,published08$source_run_id) &&
+ identical(z$post_chasing_w08_sha256,published08$metrics$final_canonical_sha256),
+ registry$checkpoints)
+stopifnot(length(published_checkpoint)==1L,nzchar(published08$source_run_id),
+          nzchar(published08$metrics$final_canonical_sha256))
+registry$latest_completed_month <- published_checkpoint[[1]]$month
+registry$checkpoints <- Filter(function(z) z$month<=registry$latest_completed_month,registry$checkpoints)
 month<-format(seq(as.Date(paste0(registry$latest_completed_month,"-01")),by="month",length.out=2)[2],"%Y-%m")
 previous <- Filter(function(z) identical(z$month,registry$latest_completed_month),registry$checkpoints)
 stopifnot(length(previous)==1L,identical(previous[[1]]$status,"verified_archive"),
