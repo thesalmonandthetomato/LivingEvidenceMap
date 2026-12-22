@@ -206,6 +206,8 @@ corpus. Multiple database records describing the same underlying
 publication were treated as manifestations of one unique record, with
 the contributing source database versions retained as provenance.
 
+We counted each publication once per database across all search dates. Repeated retrievals from the same database contributed no additional results. A publication found in three databases contributed three search results and one record after deduplication across databases. We counted records found through citation chasing under the database that supplied them, without adding a separate citation-chasing total.
+
 Deduplication combined persistent identifiers with bibliographic
 comparison. Shared DOIs were informative but were not treated as
 sufficient evidence in isolation where other metadata conflicted.

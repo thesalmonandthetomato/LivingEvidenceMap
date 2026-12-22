@@ -196,6 +196,31 @@
     "final_topic_coded": 29086,
     "final_topic_uncoded": 325,
     "final_included": 29411,
-    "final_excluded": 71818
+    "final_excluded": 71818,
+    "database_results": {
+      "AGRICOLA": 2729,
+      "CAB Abstracts": 26928,
+      "Ebsco Africa Wide": 430,
+      "Ebsco Amed": 3,
+      "Ebsco Atla Religion": 1,
+      "Ebsco Biological Agricultural Index": 2849,
+      "Ebsco Cinahl": 102,
+      "Ebsco Econlit": 313,
+      "Ebsco Family Society": 118,
+      "Ebsco Greenfile": 904,
+      "Ebsco Medline": 6868,
+      "Ebsco Mla": 5,
+      "Ebsco Political Science": 51,
+      "Ebsco Psycinfo": 98,
+      "Ebsco Waters Oceans": 5161,
+      "Ethos": 212,
+      "OpenAlex": 62482,
+      "ProQuest/PQD&T": 1531,
+      "Scopus": 19955,
+      "The Lens": 59531,
+      "WoSCC": 27646
+    },
+    "within_database_total": 217917,
+    "between_database_duplicates": 116688
   }
 }

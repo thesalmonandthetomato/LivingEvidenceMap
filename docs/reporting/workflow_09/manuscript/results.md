@@ -2,10 +2,7 @@
 
 ## Review process
 
-The review process is outlined in the flow diagram in Figure 1. Across
-the 22 databases searched, a total of 216,399 search results was
-obtained. Following deduplication, 101,229 unique candidate records
-remained. Title and abstract repair and enrichment supplemented 13,318
+The review process is outlined in the flow diagram in Figure 1. Across 21 databases, we identified 217,917 results after removing repeats within each database. Removing 116,688 duplicate occurrences across databases left 101,229 unique candidate records. Title and abstract repair and enrichment supplemented 13,318
 records, whilst a sweep for retractions identified 40 records that were
 excluded from further analysis.
 
@@ -69,7 +66,7 @@ screening comparisons were available. The cumulative raw agreement was
 </table>
 
 Database provenance was retained through deduplication, allowing the
-contribution and overlap of the 22 bibliographic sources to be compared
+contribution and overlap of the 21 bibliographic sources to be compared
 for the deduplicated corpus and the definitive final included corpus.
 Figure 2 shows records contributed uniquely by each database, while
 Figure 3 shows only multi-database overlaps.
