@@ -1,0 +1,22 @@
+name: Resume corrected Lens reader from December checkpoint
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/continue_lens_december_25506520.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  resume:
+    if: github.event.before == '6c8883ddb8d0e2cb170a80425e6cf5ed348ffe54' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch existing continuation with exact parent receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run workflow08b_continue_discovery.yml --repo "$GITHUB_REPOSITORY" --ref workflow01-final-architecture \
+            -f update_month=2026-12 -f source_w08_run_id=50854177023 \
+            -f checkpoint_id=25506520 -f checkpoint_sha256=76516f53a93f92d0385097c45084abc9290a918a8a0a20488a72482e33ea276d \
+            -f parent_run_id=50902530405 -f compartment=1
