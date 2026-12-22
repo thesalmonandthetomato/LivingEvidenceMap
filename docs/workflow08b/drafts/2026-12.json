@@ -4,8 +4,8 @@
   "w08_canonical_sha256": "a554fbc5515f743406d006b794c820e032ab8cd7cc00f3470339462b3d8990f2",
   "zenodo_record_id": "25506520",
   "status": "draft",
-  "archive_filename": "w08b-discovery-run-50996339212-oa-15-61788d0c55b1b3465e27c7baa304defa09ff398b2f9a83756354c68d936a6897.tar.gz",
-  "sha256": "61788d0c55b1b3465e27c7baa304defa09ff398b2f9a83756354c68d936a6897",
-  "md5": "a515f71506c21acbe9ed3a017eedc8ab",
-  "run_id": "50996339212-oa-15"
+  "archive_filename": "w08b-discovery-run-50996339212-oa-20-5b699a4d2002de9f21840f03df84e59d6b09fa6205a1b0fc7c921cd5c32a90a0.tar.gz",
+  "sha256": "5b699a4d2002de9f21840f03df84e59d6b09fa6205a1b0fc7c921cd5c32a90a0",
+  "md5": "328c4abe1dfc3b7988895257c01f3c0e",
+  "run_id": "50996339212-oa-20"
 }
