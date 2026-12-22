@@ -235,7 +235,8 @@ if(length(unknown_sources)) {
   stopf("W09 source ledger contains unregistered sources: %s",paste(unknown_sources,collapse=", "))
 }
 database_n <- length(union(setdiff(source_codes,supplemental_sources),registered_sources))
-search_results_n<-as.integer(flow_c$combined_search_results%||%NA_integer_)
+source("scripts/reporting/distinct_source_results.R")
+search_results_n<-distinct_source_results()
 unique_records_n<-as.integer(flow_c$deduplicated_records%||%NA_integer_)
 screened_n<-as.integer(flow_c$title_abstract_screened%||%NA_integer_)
 search_update_date<-clean(flow_counts$search_update_date)

@@ -289,3 +289,17 @@ cat(sprintf(
   stage, n_records, nrow(source_summary), nrow(intersection_summary),
   if (stage == "W01") sprintf("; membership rows=%d", nrow(membership)) else ""
 ))
+
+# Update the live display only for a matching production snapshot.
+if(stage=="W01" && identical(output_dir,"docs/reporting/workflow_09_inputs/current") &&
+   file.exists(status_path) && identical(as.character(st$workflow_runs$W01),run_id)){
+  source("scripts/reporting/distinct_source_results.R")
+  previous <- distinct_source_results(expected_run=st$baseline$workflow01_source_run_id)
+  current <- distinct_source_results(output_dir,run_id)
+  st$counts$gross_search_results <- st$counts$gross_search_results %||% st$counts$search_results
+  st$search$gross_search_results <- st$search$gross_search_results %||% st$search$search_results
+  st$counts$search_results <- current
+  st$search$search_results <- current - previous
+  st$baseline$previous_counts$search_results <- previous
+  writeLines(toJSON(st,auto_unbox=TRUE,pretty=TRUE,null="null",na="null",digits=NA),status_path,useBytes=TRUE)
+}

@@ -260,7 +260,8 @@ jobs:
                     all(vapply(seq_along(payload$records),function(i)
                       identical(as.character(internal_payload$records[[i]]$article_type),
                                 translated_types[[i]]),logical(1))))
-          stopifnot(as.integer(payload$metrics$search_results)==as.integer(flow$counts$combined_search_results))
+          source("scripts/reporting/distinct_source_results.R")
+          stopifnot(as.integer(payload$metrics$search_results)==distinct_source_results())
           stopifnot(as.integer(payload$metrics$unique_records_screened)==as.integer(flow$counts$deduplicated_records))
           stopifnot(as.integer(payload$metrics$candidate_search_results_screened)==as.integer(flow$counts$title_abstract_screened))
           source_searches <- flow$counts$source_searches
@@ -608,6 +609,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Validate source totals against the intersection tables
+        shell: Rscript {0}
+        run: |
+          install.packages(c("digest","jsonlite"))
+          source("scripts/reporting/distinct_source_results.R")
+          for(p in c("scripts/updater/workflow_current_run_status_observer.R",
+                     "scripts/reporting/write_workflow09_source_snapshot.R",
+                     "scripts/reporting/write_workflow09_stage_summary.R",
+                     "R/workflow_10_dashboard_from_canonical_jsonl.R")) invisible(parse(file=p))
+          n <- distinct_source_results()
+          s <- jsonlite::fromJSON("docs/current_run/current_run_status.json")
+          if(identical(s$progress$W01$status,"complete")){
+            live <- distinct_source_results("docs/reporting/workflow_09_inputs/current",s$workflow_runs$W01)
+            stopifnot(live==s$counts$search_results)
+            message("Verified live distinct database results: ",live)
+          }
+          writeLines(as.character(n),file.path(Sys.getenv("RUNNER_TEMP"),"published-count"))
       - name: Build from existing public data without touching canonical or status
         shell: bash
         run: |
@@ -636,6 +657,29 @@ jobs:
           print('PASS: production data and all blocks identical to the approved preview')
           PY
           fi
+          # Only the displayed KPI changes after the existing preview parity check.
+          node <<'JS'
+          const fs=require('node:fs'), crypto=require('node:crypto'), assert=require('node:assert/strict');
+          const dir=process.env.RUNNER_TEMP+'/w10-paginated/';
+          const read=p=>fs.readFileSync(p,'utf8');
+          const n=Number(read(process.env.RUNNER_TEMP+'/published-count'));
+          const w08=JSON.parse(read('docs/reporting/workflow_09/data/workflow_inputs/w08_summary.json'));
+          const prefix='window.LIVING_EVIDENCE_MAP_DASHBOARD_DATA=';
+          const file=dir+'dashboard-meta.js', raw=read(file);
+          assert(raw.startsWith(prefix)&&raw.endsWith(';'));
+          const data=JSON.parse(raw.slice(prefix.length,-1));
+          assert.equal(data.source.canonical_sha256,w08.metrics.final_canonical_sha256);
+          assert(Number.isSafeInteger(n)&&n>=data.metrics.unique_records_screened);
+          console.log('Verified published search KPI',data.metrics.search_results,'->',n);
+          data.metrics.search_results=n;
+          const updated=prefix+JSON.stringify(data)+';';
+          fs.writeFileSync(file,updated);
+          const m=JSON.parse(read(dir+'dashboard-manifest.json'));
+          const entry=m.files.find(f=>f.path==='dashboard-meta.js');
+          m.startup_metadata_bytes=entry.bytes=Buffer.byteLength(updated);
+          entry.sha256=crypto.createHash('sha256').update(updated).digest('hex');
+          fs.writeFileSync(dir+'dashboard-manifest.json',JSON.stringify(m,null,2));
+          JS
           sha256sum -c "$RUNNER_TEMP/published-data.sha256"
       - uses: actions/upload-artifact@v4
         with:
@@ -679,7 +723,7 @@ jobs:
           echo "Production Pages run: $id"
           gh run watch "$id" --repo "$repo" --exit-status
           site=https://thesalmonandthetomato.org/salmonevidencemap
-          for f in dashboard-manifest.json index.html blocks/0.json; do
+          for f in dashboard-manifest.json dashboard-meta.js index.html blocks/0.json; do
             ok=0
             for attempt in $(seq 1 12); do
               if curl --fail --silent --show-error --location --connect-timeout 10 --max-time 30 "$site/$f?deploy=$sha" -o "$RUNNER_TEMP/live-w10-file" && cmp -s "$RUNNER_TEMP/live-w10-file" "public-site/$f"; then

@@ -34,7 +34,8 @@
       }
     },
     "previous_counts": {
-      "search_results": 216399,
+      "search_results": 217917,
+      "gross_search_results": 216399,
       "deduplicated_records": 101229,
       "enriched_records": 13318,
       "retraction_exclusions": 40,
@@ -54,7 +55,8 @@
   "search": {
     "workflow00_run_id": "50501289208",
     "search_date": "2026-12-19",
-    "search_results": 19659,
+    "search_results": 651,
+    "gross_search_results": 19659,
     "sources": {
       "agricola": {
         "reported_search_results": 0,
@@ -141,7 +143,8 @@
     "deduplicated_records": 101493
   },
   "counts": {
-    "search_results": 236058,
+    "search_results": 218568,
+    "gross_search_results": 236058,
     "deduplicated_records": 101493,
     "enriched_records": 13339,
     "retraction_exclusions": 41,

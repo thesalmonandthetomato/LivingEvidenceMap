@@ -62,6 +62,8 @@ if (nzchar(pointer_path)) {
 }
 
 counts <- status$counts %||% list()
+# The audit flow retains the original W00 retrieval ledger.
+counts$search_results <- counts$gross_search_results %||% counts$search_results
 metrics <- switch(
   stage,
   W00 = list(

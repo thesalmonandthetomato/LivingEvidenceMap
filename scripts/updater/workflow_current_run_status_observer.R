@@ -219,6 +219,9 @@ if(stage=="W00"){
   parent<-if(nzchar(w00_run_id)) w00_run_id else names(sort(table(parents),decreasing=TRUE))[[1L]]
   recs<-recs[parents==parent]
   baseline<-published_release_baseline()
+  source("scripts/reporting/distinct_source_results.R")
+  baseline$previous_counts$gross_search_results <- baseline$previous_counts$search_results
+  baseline$previous_counts$search_results <- distinct_source_results(expected_run=baseline$workflow01_source_run_id)
   update_total<-sum(vapply(recs,function(z)as.integer(z$reported_search_results),integer(1)))
   # Include manual RIS expansion events as separate W00 search results.
   manual_sources <- list()
@@ -236,7 +239,7 @@ if(stage=="W00"){
     }
   }
   update_total <- update_total + sum(vapply(manual_sources,function(z)z$reported_search_results,integer(1)))
-  prior_total<-as.integer(baseline$previous_counts$search_results)
+  prior_total<-as.integer(baseline$previous_counts$gross_search_results)
   if(is.na(prior_total) || prior_total < 0L) stop("Published-release W00 baseline search-results total is invalid",call.=FALSE)
   total<-prior_total + update_total
   # Preserve citation-chasing hits across ordinary database search updates.
@@ -282,12 +285,12 @@ if(stage=="W00"){
     last_updated_at_utc=NULL,
     baseline=baseline,
     search=list(workflow00_run_id=parent,search_date=as.character(max(dates,na.rm=TRUE)),
-                search_results=update_total,sources=src,
+                search_results=NULL,gross_search_results=update_total,sources=src,
                  database_search_results=as.integer(sum(db_counts)),
                  citation_chasing_total_results=as.integer(previous_cc)),
     cohort=list(record_ids_path=ids_path,record_ids_sha256=NULL,deduplicated_records=NULL),
     counts=list(
-      search_results=total,
+      search_results=baseline$previous_counts$search_results,gross_search_results=total,
       deduplicated_records=baseline$previous_counts$deduplicated_records,
       enriched_records=baseline$previous_counts$enriched_records,
       retraction_exclusions=baseline$previous_counts$retraction_exclusions,
@@ -357,8 +360,7 @@ if(stage=="W01"){
   # reconstruction and matches the dashboard labels shown to the user.
   s$cohort$record_ids_sha256<-NULL
   s$cohort$deduplicated_records<-as.integer(p$canonical_records)
-  # W01 source manifestations measure deduplication input, not cumulative
-  # database search hits. Preserve the W00 search KPI unchanged.
+  # The W01 source snapshot calculates the search KPI after deduplication.
   s$counts$deduplicated_records<-as.integer(p$canonical_records)
   s<-set_run(s,"W01",run_id,2L,3L,"Deduplication complete; Workflow 02 enrichment in progress")
   save_status(s)
