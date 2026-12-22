@@ -1,6 +1,6 @@
 {
   "schema": "workflow08b-monthly-checkpoint-registry-v1",
-  "latest_completed_month": "2026-11",
+  "latest_completed_month": "2026-12",
   "checkpoints": [
     {
       "month": "2026-10",
@@ -29,6 +29,20 @@
       "original_w08_source_run_id": "45999469513",
       "original_w08_sha256": "605b6d4299967dbb6360ea39a223300e497912a22bdcecf7d998777b4fdf0b51",
       "note": "Discovery checkpoint and completed canonical publication checksum both accepted."
+    },
+    {
+      "month": "2026-12",
+      "discovery_zenodo_record_id": "25506520",
+      "discovery_archive_sha256": "05005952260a22f0eaff86c017f83cb0c2029ce6a6d708a2508862a0f7e8aed7",
+      "archive_inventory_run_id": "51055179289",
+      "status": "verified_archive",
+      "direction_edges": 3255589,
+      "provider_candidate_ids": 943201,
+      "post_chasing_w08_source_run_id": "",
+      "post_chasing_w08_sha256": "",
+      "original_w08_source_run_id": "50854177023",
+      "original_w08_sha256": "a554fbc5515f743406d006b794c820e032ab8cd7cc00f3470339462b3d8990f2",
+      "note": "Complete discovery checkpoint. Final W08 SHA is added after supplemental publication."
     }
   ]
 }
