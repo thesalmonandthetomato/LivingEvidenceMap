@@ -53,7 +53,7 @@ get_ids<-function(x){
 stamp<-function()format(Sys.time(),tz="UTC",format="%Y-%m-%dT%H:%M:%SZ")
 record_status<-function(x){
  f<-file(ledger,"at");on.exit(close(f))
- writeLines(toJSON(x,auto_unbox=TRUE,null="null"),f)
+ writeLines(toJSON(x,auto_unbox=TRUE,null="null",na="null"),f)
  previous[[as.character(x$lens_id)]]<<-x
 }
 save_edges<-function(x){
@@ -91,11 +91,18 @@ validated_records<-function(body,ids){
  if(any(!actual%in%ids))message("Lens bulk: quarantined ",sum(!actual%in%ids)," unexpected returned records")
  setNames(records[actual%in%ids],actual[actual%in%ids])
 }
-count_value<-function(x){
- if(is.null(x))return(NA_integer_)
- v<-suppressWarnings(as.integer(x))
- if(length(v)!=1L||is.na(v)||v<0L)stop("Invalid Lens citation count metadata")
- v
+count_value<-function(x,historical=FALSE){
+ # Older ledgers used jsonlite's string sentinel for unavailable counts.
+ # Never treat a missing count as zero or accept that sentinel from Lens.
+ if(is.null(x) || (historical && identical(x,"NA")))return(NA_integer_)
+ invalid<-function()stop("Invalid Lens citation count metadata",call.=FALSE)
+ if(length(x)!=1L || !(is.character(x)||is.numeric(x)) || is.na(x))invalid()
+ if(is.character(x)){
+   if(!grepl("^[0-9]+$",x))invalid()
+   x<-as.numeric(x)
+ }
+ if(!is.finite(x)||x<0||x>.Machine$integer.max||x!=floor(x))invalid()
+ as.integer(x)
 }
 for(indices in chunks){
  batch<-d[indices,,drop=FALSE];ids<-as.character(batch$lens_id)
@@ -143,8 +150,8 @@ for(indices in chunks){
   if(identical(status,"complete")){
    # Forward citations are always refreshed; backward edges are emitted only
    # for new/retry seeds, increased reference coverage or new associations.
-   oldbc<-if(is.null(old))NA_integer_ else count_value(old$reference_count)
-   oldrc<-if(is.null(old))NA_integer_ else count_value(old$references_resolved_count)
+   oldbc<-if(is.null(old))NA_integer_ else count_value(old[["reference_count"]],historical=TRUE)
+   oldrc<-if(is.null(old))NA_integer_ else count_value(old[["references_resolved_count"]],historical=TRUE)
    old_seeds<-if(is.null(old))character() else as.character(unlist(old$seed_record_ids %||% old$record_id))
    backward_refresh<-is.null(old)||!identical(old$status,"complete")||
      is.na(oldbc)||(!is.na(bc)&&bc>oldbc)||

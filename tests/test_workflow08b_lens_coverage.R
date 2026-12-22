@@ -54,6 +54,23 @@ library(jsonlite)
    z[[1]]$backward_ids==0L,z[[1]]$forward_ids==1L,z[[2]]$forward_ids==0L)
  e<-lapply(readLines(file.path(exact,"lens_edges_input.jsonl")),fromJSON)
  stopifnot(length(e)==3L,all(vapply(e,function(x)length(x$backward_ids)==0L,logical(1))))
+ # Historical missing counts must survive a month boundary. Zero is known.
+ ledger<-file.path(exact,"lens_seed_status.jsonl")
+ stopifnot(is.null(z[[1]]$references_resolved_count),z[[2]]$references_resolved_count==0L)
+ z[[1]]$references_resolved_count<-"NA"
+ z[[2]]$reference_count<-"NA"
+ writeLines(vapply(z,function(x)as.character(toJSON(x,auto_unbox=TRUE,null="null")),character(1)),ledger)
+ next_month<-function()system2("Rscript",c(script,shQuote(manifest),shQuote(exact),"1","2026-12"))
+ stopifnot(next_month()==0L)
+ rows<-tail(lapply(readLines(ledger),fromJSON),2L)
+ stopifnot(is.null(rows[[1]]$references_resolved_count),rows[[2]]$references_resolved_count==0L,
+           isTRUE(rows[[2]]$backward_refreshed))
+ stopifnot(next_month()==0L,length(readLines(ledger))==4L)
+ for(v in list(-1L,1.5,TRUE,"NA","bad",list(1L))){
+   write_json(list(total=1L,data=list(list(lens_id="L1",references_resolved_count=v))),fixture,auto_unbox=TRUE)
+   stopifnot(run(tempfile(tmpdir=root))!=0L)
+ }
+ cat("PASS: missing historical counts, zero, month rollover, retry and invalid live counts\n")
  # A genuinely malformed numeric relationship field is still rejected.
  write_json(list(total=1L,data=list(list(lens_id="L1",references=14L))),fixture,auto_unbox=TRUE)
  malformed<-file.path(root,"malformed");stopifnot(run(malformed)!=0L,!file.exists(file.path(malformed,"lens_seed_status.jsonl")))
