@@ -1,0 +1,64 @@
+name: Test Zenodo retries and resume December W08b
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/retry_zenodo_december.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  resume:
+    if: github.event.before == '47fa9cae54352d31cb441165e2a7e4d04b096e6b' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/workflow08b
+          persist-credentials: false
+      - name: Test transient errors, partial files and permanent errors
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-cran-httr2 > /dev/null
+          python3 - <<'PY' &
+          from http.server import HTTPServer,BaseHTTPRequestHandler
+          class Handler(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  code=int(self.path[1:])
+                  self.send_response(code)
+                  self.end_headers()
+                  self.wfile.write(str(code).encode())
+          HTTPServer(('127.0.0.1',18733),Handler).serve_forever()
+          PY
+          trap 'kill $!' EXIT
+          Rscript - <<'RS'
+          library(httr2)
+          expr <- parse(file="scripts/workflow08b/restore_discovery.R")
+          for(e in expr) if(is.call(e) && identical(e[[1]],as.name("<-")) && identical(e[[2]],as.name("checkpoint_get"))) eval(e)
+          test <- function(codes, delays, archive=FALSE){
+            i <- 0L
+            waits <- numeric()
+            p <- if(archive) tempfile() else NULL
+            send <- function(req,path){
+              i <<- i+1L
+              if(!is.null(path)) stopifnot(!file.exists(path))
+              req_perform(req_url_path(req,paste0("/",codes[i])),path=path)
+            }
+            res <- try(checkpoint_get(request("http://127.0.0.1:18733"),p,send,function(x) waits <<- c(waits,x)),silent=TRUE)
+            print(res)
+            stopifnot(i==length(codes),identical(waits,delays),inherits(res,"try-error")== (tail(codes,1)!=200))
+            if(archive) stopifnot(readLines(p,warn=FALSE)=="200")
+          }
+          test(c(504,503,200),c(5,10),TRUE)
+          test(c(429,200),5)
+          test(403,numeric())
+          test(rep(504,5),c(5,10,20,40))
+          RS
+      - name: Dispatch existing continuation with exact parent receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run workflow08b_continue_discovery.yml --repo "$GITHUB_REPOSITORY" --ref workflow01-final-architecture \
+            -f update_month=2026-12 -f source_w08_run_id=50854177023 \
+            -f checkpoint_id=25506520 -f checkpoint_sha256=76516f53a93f92d0385097c45084abc9290a918a8a0a20488a72482e33ea276d \
+            -f parent_run_id=50902530405 -f compartment=1
