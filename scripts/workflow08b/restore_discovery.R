@@ -4,22 +4,22 @@
 suppressPackageStartupMessages({library(jsonlite);library(httr2);library(digest)})
 `%||%`<-function(x,y)if(is.null(x))y else x
 # Retry only transient GET failures. Never reuse partial archive bytes.
-checkpoint_get <- function(req, path=NULL, perform=httr2::req_perform, pause=Sys.sleep) {
-  req <- httr2::req_error(req, is_error=function(resp) FALSE)
+checkpoint_get <- function(req, path=NULL, perform=req_perform, pause=Sys.sleep) {
+  req <- req_error(req, is_error=function(resp) FALSE)
   for (attempt in 1:5) {
     if (!is.null(path) && file.exists(path) && unlink(path)!=0L)
       stop("Cannot clear incomplete checkpoint download")
     response <- tryCatch(perform(req, path=path),
                          httr2_failure=function(e) NULL,
                          curl_error=function(e) NULL)
-    status <- if (is.null(response)) 0L else httr2::resp_status(response)
+    status <- if (is.null(response)) 0L else resp_status(response)
     if (status==200L) return(response)
     reason <- if (status==0L) "connection failure" else paste("HTTP",status)
     if (attempt==5L || !status %in% c(0,408,429,500,502,503,504))
       stop("Zenodo checkpoint request failed after ",attempt," attempt(s): ",reason)
     delay <- 5 * 2^(attempt-1)
     if (!is.null(response)) {
-      retry <- suppressWarnings(as.numeric(httr2::resp_header(response,"retry-after")))
+      retry <- suppressWarnings(as.numeric(resp_header(response,"retry-after")))
       if (length(retry)==1L && is.finite(retry)) delay <- max(delay,retry)
     }
     message("Zenodo checkpoint ",reason,", retrying in ",delay," seconds")
