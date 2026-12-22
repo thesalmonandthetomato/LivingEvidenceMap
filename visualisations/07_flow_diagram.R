@@ -241,7 +241,19 @@ stopifnot(
   n_post_w04_excluded >= n_species_none + n_w07_late
 )
 
+# Preserve W00 raw retrievals for the monthly audit ledger.
 source_counts <- setNames(source_meta$hits, source_meta$database)
+raw_meta <- source_meta
+raw_duplicates <- n_duplicates_removed
+source("scripts/reporting/distinct_source_results.R")
+n_combined <- distinct_source_results(input_dir)
+db_summary <- read.csv(source_path)
+source_meta <- filter(source_meta, code != "citation_chasing")
+source_meta$hits <- db_summary$canonical_works[match(source_meta$code, db_summary$source_code)]
+n_duplicates_removed <- n_combined - n_deduplicated
+stopifnot(sum(source_meta$hits)==n_combined, n_duplicates_removed>=0,
+          n_deduplicated==fromJSON(file.path(input_dir,"w01_source_manifest.json"))$canonical_records)
+database_results <- setNames(source_meta$hits,source_meta$database)
 valid_source_dates <- source_meta$search_date[grepl("^\\d{4}-\\d{2}-\\d{2}$", source_meta$search_date)]
 search_update_date <- if (length(valid_source_dates)) max(valid_source_dates) else ""
 fmt <- function(x) format(as.integer(x), big.mark = ",", scientific = FALSE, trim = TRUE)
@@ -360,9 +372,9 @@ source_dividers <- if (n_source_cols > 1L) {
 }
 
 boxes <- bind_rows(
-  box("combined", main_x, 10.88, process_box_w, 0.76, paste0("Combined search results\nn = ", fmt(n_combined)), "search"),
+  box("combined", main_x, 10.88, process_box_w, 0.76, paste0("Results counted once per database\nn = ", fmt(n_combined)), "search"),
   box("dedup", main_x, 9.78, process_box_w, 0.76, paste0("Deduplicated records\nn = ", fmt(n_deduplicated)), "screen"),
-  box("dupes", side_x, 9.78, process_box_w, 0.76, paste0("Duplicate records removed\nn = ", fmt(n_duplicates_removed)), "exclude"),
+  box("dupes", side_x, 9.78, process_box_w, 0.76, paste0("Duplicates across databases\nn = ", fmt(n_duplicates_removed)), "exclude"),
 
   box("enrichment", main_x, 8.68, process_box_w, 0.76, paste0("Record repair and enrichment\nn enriched = ", fmt(n_enriched)), "repair"),
 
@@ -491,7 +503,7 @@ p <- ggplot() +
   geom_text(
     data = source_headers,
     aes(x = hits_x, y = y),
-    label = "Hits", hjust = 1, fontface = "bold",
+    label = "Works", hjust = 1, fontface = "bold",
     colour = "#2c454a", size = database_header_size, family = font_family
   ) +
   geom_text(
@@ -565,6 +577,7 @@ ggsave(
   p, width = 210, height = figure_height_mm, units = "mm", dpi = 600
 )
 
+source_meta <- raw_meta
 # Machine-readable output generated from the same compact reporting inputs.
 n_w08_other_exclusions <- n_review_other_excluded_final
 if (n_w08_other_exclusions < 0L) stop("Post-W04 exclusion accounting is negative", call. = FALSE)
@@ -594,8 +607,11 @@ counts <- list(
       hits = as.integer(source_meta$hits[[i]]),
       search_date = if (nzchar(source_meta$search_date[[i]])) source_meta$search_date[[i]] else NULL
     )),
-    combined_search_results = n_combined,
-    duplicates_removed = n_duplicates_removed,
+    combined_search_results = combined_hits,
+    duplicates_removed = raw_duplicates,
+    database_results = as.list(database_results),
+    within_database_total = n_combined,
+    between_database_duplicates = n_duplicates_removed,
     deduplicated_records = n_deduplicated,
     records_enriched_workflow02 = n_enriched,
     retractions_excluded = n_w03,
@@ -646,7 +662,7 @@ readr::write_csv(
 readr::write_csv(
   data.frame(
     metric = c(
-      paste0("source_", names(source_counts)),
+      paste0("source_", names(database_results)),
       "combined_search_results",
       "duplicates_removed",
       "deduplicated_records",
@@ -665,7 +681,7 @@ readr::write_csv(
       "final_included"
     ),
     n = c(
-      unname(source_counts),
+      unname(database_results),
       n_combined,
       n_duplicates_removed,
       n_deduplicated,
