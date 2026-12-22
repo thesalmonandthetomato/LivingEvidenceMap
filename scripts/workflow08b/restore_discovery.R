@@ -3,6 +3,29 @@
 # retry input from its own seed ledger. No W01 reconstruction needed.
 suppressPackageStartupMessages({library(jsonlite);library(httr2);library(digest)})
 `%||%`<-function(x,y)if(is.null(x))y else x
+# Retry only transient GET failures. Never reuse partial archive bytes.
+checkpoint_get <- function(req, path=NULL, perform=httr2::req_perform, pause=Sys.sleep) {
+  req <- httr2::req_error(req, is_error=function(resp) FALSE)
+  for (attempt in 1:5) {
+    if (!is.null(path) && file.exists(path) && unlink(path)!=0L)
+      stop("Cannot clear incomplete checkpoint download")
+    response <- tryCatch(perform(req, path=path),
+                         httr2_failure=function(e) NULL,
+                         curl_error=function(e) NULL)
+    status <- if (is.null(response)) 0L else httr2::resp_status(response)
+    if (status==200L) return(response)
+    reason <- if (status==0L) "connection failure" else paste("HTTP",status)
+    if (attempt==5L || !status %in% c(0,408,429,500,502,503,504))
+      stop("Zenodo checkpoint request failed after ",attempt," attempt(s): ",reason)
+    delay <- 5 * 2^(attempt-1)
+    if (!is.null(response)) {
+      retry <- suppressWarnings(as.numeric(httr2::resp_header(response,"retry-after")))
+      if (length(retry)==1L && is.finite(retry)) delay <- max(delay,retry)
+    }
+    message("Zenodo checkpoint ",reason,", retrying in ",delay," seconds")
+    pause(delay)
+  }
+}
 a<-commandArgs(trailingOnly=TRUE)
 if(length(a)!=2L)stop("Usage: restore_discovery.R <zenodo-record-id> <output-dir>")
 record<-a[[1]];out<-a[[2]]
@@ -11,7 +34,7 @@ if(dir.exists(out)&&length(list.files(out,all.files=TRUE,no..=TRUE)))stop("Refus
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 token<-Sys.getenv("ZENODO_ACCESS_TOKEN","");if(!nzchar(token))stop("Missing ZENODO_ACCESS_TOKEN")
 api<-paste0("https://zenodo.org/api/deposit/depositions/",record)
-response<-request(api)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(90)|>req_perform()
+response<-request(api)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(90)|>checkpoint_get()
 dep<-resp_body_json(response,simplifyVector=FALSE)
 expected<-tolower(Sys.getenv("W08B_EXPECTED_ARCHIVE_SHA",""))
 draft<-!isTRUE(dep$submitted)
@@ -28,7 +51,7 @@ fn<-as.character(files[[1]]$filename)
 archive<-tempfile(fileext=".tar.gz")
 url<-paste0(sub("/$","",as.character(dep$links$bucket)),"/",URLencode(fn,reserved=TRUE))
 res<-request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>
- req_error(is_error=function(x)FALSE)|>req_perform(path=archive)
+ checkpoint_get(path=archive)
 if(resp_status(res)!=200L)stop("Checkpoint download HTTP ",resp_status(res))
 actual<-tolower(digest(file=archive,algo="sha256",serialize=FALSE))
 if(nzchar(expected)&&(!grepl("^[a-f0-9]{64}$",expected)||!identical(actual,expected)))stop("Continuation archive SHA256 does not match published receipt")
@@ -40,7 +63,7 @@ if(!nzchar(checksum)){
   detail<-files[[1]]$links$self %||% ""
   if(nzchar(as.character(detail))){
     rr<-request(as.character(detail)) |> req_headers(Authorization=paste("Bearer",token)) |>
-      req_timeout(60) |> req_perform()
+      req_timeout(60) |> checkpoint_get()
     dd<-resp_body_json(rr,simplifyVector=FALSE)
     checksum<-tolower(as.character(dd$checksum %||% dd$checksum_md5 %||% ""))
     if(grepl("^[a-f0-9]{32}$",checksum))checksum<-paste0("md5:",checksum)
