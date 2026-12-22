@@ -20,3 +20,18 @@ x<-fread(file.path(paths[6],"identity_crosswalk.csv"))
 stopifnot(x[provider_id=="a",matched_w01_ids]=="h1",x[provider_id=="e",matched_w01_ids]=="h5",x[provider_id=="f",matched_w01_ids]=="h6",
  all(x[provider_id%in%c("b","c","d","g"),status]=="new_candidate"),uniqueN(x[provider_id%in%c("b","c","d","g"),cluster])==4L)
 cat("PASS: HTML/entity and Unicode equivalence, short abstracts, boilerplate, incompatible shared abstracts, unchanged DOI matching\n")
+
+# Check both input block boundaries, late historical IDs and payload alignment.
+extra<-lapply(1:501,function(i)make(paste0("x",i),paste("Extra title",i),""))
+late<-history("late","Unrelated historical title","")
+late$manifestations<-list(list(source="lens",source_record_id="x501"))
+write_jsonl(c(l,extra),paths[1])
+write_jsonl(c(h,rep(list(history("unused","","")),300),list(late)),paths[3])
+stopifnot(system2("Rscript",c("scripts/workflow08b/deduplicate_citations.R",shQuote(paths)))==0L)
+y<-fread(file.path(paths[6],"identity_crosswalk.csv"))
+out<-readLines(file.path(paths[6],"new_representative_records.jsonl"))
+ids<-vapply(out,function(line)fromJSON(line)$identity$lens_id,character(1),USE.NAMES=FALSE)
+stopifnot(nrow(y)==508L,y[provider_id=="x501",matched_w01_ids]=="late",
+          identical(ids,y[status=="new_candidate",provider_id]),
+          fromJSON(file.path(paths[6],"summary.json"))$historical_w01_records==307)
+cat("PASS: W08b multi-block history, provider identities and representative payloads\n")

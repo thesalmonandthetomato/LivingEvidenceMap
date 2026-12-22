@@ -48,12 +48,21 @@ extract_author<-function(x){
  if(is.list(z))return(norm(scalar(z$display_name%||%z$name%||%z$author$display_name)))
  norm(scalar(z))
 }
-records<-list();payload<-list();n<-0L
+progress <- function(stage,count) {
+  mem <- if(file.exists("/proc/self/status"))
+    grep("^Vm(RSS|HWM):",readLines("/proc/self/status"),value=TRUE) else character()
+  message("W08b ",stage,": ",count," records ",paste(mem,collapse=" "))
+}
+records<-list();payload_chunks<-list();n<-0L
 ingest<-function(path,provider){
  con<-file(path,"rt");on.exit(close(con))
  repeat{
   ls<-readLines(con,n=500L,warn=FALSE);if(!length(ls))break
-  for(line in ls){
+  ls<-ls[nzchar(ls)]
+  if(!length(ls))next
+  batch<-vector("list",length(ls))
+  for(i in seq_along(ls)){
+   line<-ls[[i]]
    if(!nzchar(line))next
    z<-fromJSON(line,simplifyVector=FALSE)
    can<-if(provider=="lens")z$canonical else z$mapped_fields
@@ -65,28 +74,36 @@ ingest<-function(path,provider){
    ti<-norm(scalar(can$title))
    # Short/shared boilerplate is not an identity signal.
    safe_ab<-safe_abstract(ab)
-   records[[n]]<<-data.table(idx=n,provider=provider,provider_id=sid,
+   batch[[i]]<-list(idx=n,provider=provider,provider_id=sid,
       candidate_key=paste0(provider,":",sid),doi=ndoi(scalar(can$doi%||%z$sidecar_identity$doi)),
       title=ti,abstract=safe_ab,year=year(scalar(can$year)),author=extract_author(can$authors))
-   payload[[n]]<<-line
   }
+  chunk<-length(records)+1L
+  records[[chunk]]<<-rbindlist(batch)
+  payload_chunks[[chunk]]<<-ls
  }
 }
 ingest(a[[1]],"lens");ingest(a[[2]],"openalex")
-d<-rbindlist(records,fill=TRUE);rm(records)
+d<-rbindlist(records,fill=TRUE)
+payload<-unlist(payload_chunks,use.names=FALSE)
+stopifnot(length(payload)==nrow(d),identical(d$idx,seq_len(nrow(d))))
+rm(records,payload_chunks)
+progress("provider input",n)
 if(anyDuplicated(d$candidate_key))stop("Duplicate provider identities")
 # Historical canonical records are read-only and indexed on strong identifiers and conservative text.
-hist<-list();hn<-0L
-con<-file(a[[3]],"rt")
-repeat{
- ls<-readLines(con,n=300L,warn=FALSE);if(!length(ls))break
- for(line in ls){
-  if(!nzchar(line))next
+# Keep one compact table per block. Never concatenate the accumulated
+# index inside the record loop or allocate a data.table for each key.
+history_blocks<-list();hn<-0L
+read_block<-function(lines){
+ rows<-vector("list",length(lines))
+ for(i in seq_along(lines)){
+  line<-lines[[i]]
+
   z<-fromJSON(line,simplifyVector=FALSE);id<-scalar(z$identity$record_id)
   if(!nzchar(id))stop("Missing historical W01 ID")
   ca<-z$canonical%||%list()
   keys<-list()
-  add<-function(kind,v){if(nzchar(v))keys[[length(keys)+1L]]<<-data.table(kind=kind,identity_key=v,w01_record_id=id)}
+  add<-function(kind,v){if(nzchar(v))keys[[length(keys)+1L]]<<-list(kind=kind,identity_key=v,w01_record_id=id)}
   add("doi",ndoi(scalar(ca$doi)))
   title<-norm(scalar(ca$title));ab<-norm(scalar(ca$abstract))
   if(nzchar(title))add("title",title)
@@ -103,11 +120,25 @@ repeat{
     add("openalex",oa)
    }
   }
-  hn<-hn+1L;hist<-c(hist,keys)
+  rows[[i]]<-keys
  }
+ rbindlist(unlist(rows,recursive=FALSE,use.names=FALSE))
+}
+con<-file(a[[3]],"rt")
+repeat{
+ lines<-readLines(con,n=300L,warn=FALSE)
+ if(!length(lines))break
+ lines<-lines[nzchar(lines)]
+ if(!length(lines))next
+ history_blocks[[length(history_blocks)+1L]]<-read_block(lines)
+ hn<-hn+length(lines)
+ if(hn%%5000L<length(lines))progress("W01 indexing",hn)
 }
 close(con)
-h<-unique(rbindlist(hist,fill=TRUE))
+h<-unique(rbindlist(history_blocks,fill=TRUE))
+rm(history_blocks,lines)
+invisible(gc())
+progress("W01 indexed",hn)
 # Shared exact abstracts cannot independently link incompatible titles.
 # Apply the same restriction to incoming and historical records.
 # Missing titles do not establish corroboration.
@@ -120,6 +151,9 @@ blocked_abstracts<-ak[,.(titles=uniqueN(title[!is.na(title)&nzchar(title)]),
 d[abstract%in%blocked_abstracts,abstract:=""]
 h<-h[!(kind=="abstract"&identity_key%in%blocked_abstracts)]
 
+rm(ha,ht,ak)
+invisible(gc())
+progress("abstract checks complete",hn)
 # Ambiguous historical matches are held for targeted inspection, never assigned at random.
 q<-rbindlist(list(
  d[nzchar(doi),.(idx,kind="doi",identity_key=doi)],
@@ -129,7 +163,7 @@ q<-rbindlist(list(
  d[provider=="openalex",.(idx,kind="openalex",identity_key=provider_id)]
 ))
 hits<-merge(q,h,by=c("kind","identity_key"),allow.cartesian=TRUE)
-hits<-merge(hits,d[,.(idx,doi,title,year,author)],by="idx")
+hits<-merge(hits[,.(idx,kind,w01_record_id)],d[,.(idx,doi)],by="idx")
 # Contradictory DOI is a hard stop to automatic text-based matching; DOI itself remains authoritative.
 hist_doi<-unique(h[kind=="doi",.(w01_record_id,historical_doi=identity_key)])
 hits<-merge(hits,hist_doi,by="w01_record_id",all.x=TRUE,allow.cartesian=TRUE)
@@ -137,6 +171,9 @@ hits[,conflict:=kind%in%c("title","abstract") & nzchar(doi) & !is.na(historical_
 hits<-hits[!conflict | kind%in%c("doi","lens","openalex")]
 hist_match<-hits[,.(historical_ids=paste(sort(unique(w01_record_id)),collapse="|"),
  methods=paste(sort(unique(kind)),collapse="|"),n_history=uniqueN(w01_record_id)),by=idx]
+rm(q,h,hits,hist_doi)
+invisible(gc())
+progress("historical matching complete",n)
 d<-merge(d,hist_match,by="idx",all.x=TRUE,sort=FALSE)
 d[is.na(n_history),n_history:=0L]
 d[is.na(historical_ids),historical_ids:=""]
