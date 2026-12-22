@@ -1,0 +1,39 @@
+name: Check December Lens count formats
+on:
+  push:
+    branches: [workflow01-final-architecture]
+    paths: ['.github/workflows/check_december_lens_counts.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("httr2","digest","jsonlite"))'
+      - name: Verify checkpoint and count missing markers without logging record data
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+          W08B_ALLOW_DRAFT_RESTORE: '1'
+          W08B_EXPECTED_ARCHIVE_SHA: '76516f53a93f92d0385097c45084abc9290a918a8a0a20488a72482e33ea276d'
+        run: |
+          Rscript scripts/workflow08b/restore_discovery.R 25506520 "$RUNNER_TEMP/audit"
+          python - <<'PY'
+          import json, os, collections
+          latest={}
+          for line in open(os.environ['RUNNER_TEMP']+'/audit/lens_seed_status.jsonl'):
+              if line.strip():
+                  row=json.loads(line)
+                  if row.get('provider','lens')=='lens' and row.get('lens_id'): latest[row['lens_id']]=row
+          def kind(v):
+              if v is None: return 'null/absent'
+              if isinstance(v,str) and v in ('NA','NaN','null',''): return 'string '+repr(v)
+              if str(v).isdigit(): return 'integer'
+              return 'other '+type(v).__name__
+          for name in ['reference_count','references_resolved_count']:
+              print(name,collections.Counter(kind(v.get(name)) for v in latest.values()))
+              print('historical complete',collections.Counter(kind(v.get(name)) for v in latest.values() if v.get('status')=='complete' and v.get('update_id')!='2026-12'))
+          PY
