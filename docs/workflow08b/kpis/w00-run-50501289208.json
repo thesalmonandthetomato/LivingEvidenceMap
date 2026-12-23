@@ -1,0 +1,11 @@
+{
+  "schema": "w08b-citation-kpis-v1",
+  "update_id": "w00-run-50501289208",
+  "original_w01_run_id": "50632586452",
+  "dedup_run_id": "51055179289",
+  "new_candidates": 2503,
+  "ambiguous_candidates": 9,
+  "candidate_status": "provisional",
+  "included_articles": null,
+  "final_w08_run_id": null
+}
