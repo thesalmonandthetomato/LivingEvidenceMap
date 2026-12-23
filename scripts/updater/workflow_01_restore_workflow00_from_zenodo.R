@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 
 suppressPackageStartupMessages({
   library(httr2)
@@ -88,7 +89,7 @@ perform <- function(req,expected_status,label,timeout=600) {
   resp <- req |>
     req_timeout(timeout) |>
     req_error(is_error=function(resp) FALSE) |>
-    req_perform()
+    zenodo_get()
   status <- resp_status(resp)
   if (!(status %in% expected_status)) {
     body <- tryCatch(resp_body_string(resp),error=function(e) "")
@@ -133,7 +134,7 @@ download_one <- function(filename) {
     auth() |>
     req_timeout(1800) |>
     req_error(is_error=function(resp) FALSE) |>
-    req_perform(path=dest)
+    zenodo_get(path=dest)
   if (resp_status(resp) != 200L) stop(sprintf("Download failed for %s: HTTP %d",filename,resp_status(resp)),call.=FALSE)
 
   e <- expected[[filename]]

@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 
 args<-commandArgs(trailingOnly=TRUE)
@@ -23,7 +24,7 @@ if(length(archives)==0L){
     req_headers(Authorization=paste("Bearer",token))|>
     req_timeout(60)|>
     req_error(is_error=function(resp)FALSE)|>
-    req_perform()
+    zenodo_get()
   if(resp_status(meta_resp)!=200L)stop(sprintf("Zenodo record metadata HTTP %d",resp_status(meta_resp)),call.=FALSE)
   meta<-resp_body_json(meta_resp,simplifyVector=FALSE)
   zfiles<-meta$files
@@ -45,9 +46,10 @@ a<-archives[[1L]]
 fn<-as.character(a$filename)
 url<-paste0("https://zenodo.org/api/records/",x$zenodo_record_id,"/files/",URLencode(fn,reserved=TRUE),"/content")
 dest<-file.path(output_dir,fn)
-resp<-request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>req_error(is_error=function(resp)FALSE)|>req_perform()
-if(resp_status(resp)!=200L)stop(sprintf("Zenodo download HTTP %d",resp_status(resp)),call.=FALSE)
-writeBin(resp_body_raw(resp),dest)
+if(!verified_handoff(x,a,dest,"workflow06-geography-production-")){
+  message("Restoring published archive from Zenodo")
+  request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>zenodo_get(path=dest)
+}
 if(!is.null(a$sha256)&&nzchar(as.character(a$sha256))){
   if(!identical(tolower(digest(file=dest,algo="sha256",serialize=FALSE)),tolower(as.character(a$sha256))))stop("Workflow 06 archive checksum mismatch",call.=FALSE)
 }

@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 args<-commandArgs(trailingOnly=TRUE)
 arg<-function(flag,default=NULL){i<-match(flag,args);if(is.na(i))return(default);if(i==length(args))stop(sprintf("Missing value after %s",flag),call.=FALSE);args[[i+1L]]}
@@ -12,7 +13,7 @@ archive<-x$archive_files[[1]]
 fn<-as.character(archive$filename)
 url<-paste0("https://zenodo.org/api/records/",x$zenodo_record_id,"/files/",URLencode(fn,reserved=TRUE),"/content")
 dest<-file.path(output_dir,fn)
-resp<-request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>req_error(is_error=function(resp)FALSE)|>req_perform()
+resp<-request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>req_error(is_error=function(resp)FALSE)|>zenodo_get()
 if(resp_status(resp)!=200L)stop(sprintf("Zenodo download HTTP %d",resp_status(resp)),call.=FALSE)
 writeBin(resp_body_raw(resp),dest)
 if(!identical(tolower(digest(file=dest,algo="sha256",serialize=FALSE)),tolower(as.character(archive$sha256))))stop("Workflow 04 archive checksum mismatch",call.=FALSE)

@@ -104,6 +104,7 @@ for(i in seq_along(paths)){
 published<-perform(request(paste0(api,"/",dep_id,"/actions/publish"))|>req_method("POST")|>auth(),c(200L,201L,202L),"publish",120)|>resp_body_json(simplifyVector=FALSE)
 record_id<-as.character(if(is.null(published$record_id))published$id else published$record_id)
 receipt<-list(
+  cumulative_patch_sha256=digest::digest(file=patch_path,algo="sha256",serialize=FALSE),
   status="published",workflow="02",state="enrichment_patch",
   github_run_id=as.character(run_id),github_run_url=run_url,
   upstream_workflow01_canonical_sha256=workflow01_sha,

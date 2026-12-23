@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 # Read-only restoration from authoritative restricted W04 correction sources.
 # Never modify a canonical checkpoint or publish a correction archive here.
 suppressPackageStartupMessages({library(jsonlite);library(httr2);library(digest)})
@@ -28,7 +29,7 @@ if(!nzchar(token))stop("Missing Zenodo token")
 download<-function(record,filename,dest){
  url<-paste0("https://zenodo.org/api/records/",record,"/files/",URLencode(filename,reserved=TRUE),"/content")
  for(i in 1:5){
-  r<-tryCatch(request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>req_error(is_error=function(x)FALSE)|>req_perform(path=dest),error=identity)
+  r<-tryCatch(request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>req_error(is_error=function(x)FALSE)|>zenodo_get(path=dest),error=identity)
   if(!inherits(r,"error")&&resp_status(r)==200L)return(invisible(dest))
   if(i<5)Sys.sleep(5*i)
  }

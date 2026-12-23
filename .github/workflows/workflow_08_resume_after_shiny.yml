@@ -222,6 +222,7 @@ jobs:
 
       - name: Restore exact current W03-W07 inputs
         env:
+          GH_TOKEN: ${{ github.token }}
           ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
         shell: bash
         run: |

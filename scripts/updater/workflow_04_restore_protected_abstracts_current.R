@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 # Reapply SHA-256-verified, restricted W04 human abstract corrections to current W04 input.
 # Preserve all original human text and fail closed if any identity cannot be resolved uniquely.
 # Input: inputs/current/canonical_lean.raw.jsonl; output: inputs/current/canonical_lean.jsonl.
@@ -9,14 +10,14 @@ stopifnot(p$status=='published',p$visibility=='restricted',as.integer(p$correcti
 token <- Sys.getenv('ZENODO_ACCESS_TOKEN'); stopifnot(nzchar(token))
 dep <- request(paste0('https://zenodo.org/api/deposit/depositions/',p$zenodo_record_id)) |>
   req_headers(Authorization=paste('Bearer',token)) |> req_timeout(120) |>
-  req_perform() |> resp_body_json(simplifyVector=FALSE)
+  zenodo_get() |> resp_body_json(simplifyVector=FALSE)
 stopifnot(isTRUE(dep$submitted))
 bucket <- sub('/$','',as.character(dep$links$bucket))
 fn <- 'workflow04_human_abstract_corrections.jsonl'
 dest <- file.path('inputs/human_corrections',fn)
 resp <- request(paste0(bucket,'/',URLencode(fn,reserved=TRUE))) |>
   req_method('GET') |> req_headers(Authorization=paste('Bearer',token)) |>
-  req_timeout(600) |> req_error(is_error=function(resp)FALSE) |> req_perform(path=dest)
+  req_timeout(600) |> req_error(is_error=function(resp)FALSE) |> zenodo_get(path=dest)
 stopifnot(resp_status(resp)==200L)
 sha <- digest(file=dest,algo='sha256',serialize=FALSE)
 stopifnot(tolower(sha)==tolower(as.character(p$corrections_sha256)))

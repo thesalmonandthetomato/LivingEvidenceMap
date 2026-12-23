@@ -108,6 +108,7 @@ jobs:
 
       - name: Restore current W06 population
         env:
+          GH_TOKEN: ${{ github.token }}
           ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
           W06_POINTER: ${{ inputs.workflow06_pointer_path }}
         shell: bash

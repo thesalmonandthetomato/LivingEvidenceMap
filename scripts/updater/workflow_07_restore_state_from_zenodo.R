@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 
 args<-commandArgs(trailingOnly=TRUE)
@@ -19,9 +20,10 @@ if(length(archives)!=1L)stop("Expected exactly one Workflow 07 archive tar.gz",c
 a<-archives[[1L]];fn<-as.character(a$filename)
 url<-paste0("https://zenodo.org/api/records/",x$zenodo_record_id,"/files/",URLencode(fn,reserved=TRUE),"/content")
 dest<-file.path(output_dir,fn)
-resp<-request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>req_error(is_error=function(resp)FALSE)|>req_perform()
-if(resp_status(resp)!=200L)stop(sprintf("Zenodo download HTTP %d",resp_status(resp)),call.=FALSE)
-writeBin(resp_body_raw(resp),dest)
+if(!verified_handoff(x,a,dest,"workflow07-topic-handoff-")){
+  message("Restoring published archive from Zenodo")
+  request(url)|>req_headers(Authorization=paste("Bearer",token))|>req_timeout(1800)|>zenodo_get(path=dest)
+}
 if(!identical(tolower(digest(file=dest,algo="sha256",serialize=FALSE)),tolower(as.character(a$sha256))))stop("Workflow 07 archive checksum mismatch",call.=FALSE)
 utils::untar(dest,exdir=output_dir)
 records<-list.files(output_dir,pattern="^workflow07_records\\.csv$",recursive=TRUE,full.names=TRUE)

@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 
 args <- commandArgs(trailingOnly=TRUE)
@@ -22,7 +23,7 @@ if(!nzchar(token)) stop("ZENODO_ACCESS_TOKEN required",call.=FALSE)
 dep_id <- as.character(x$zenodo_deposition_id)
 api <- paste0("https://zenodo.org/api/deposit/depositions/",dep_id)
 auth <- function(req) req |> req_headers(Authorization=paste("Bearer",token))
-dep <- request(api) |> auth() |> req_timeout(120) |> req_perform() |> resp_body_json(simplifyVector=FALSE)
+dep <- request(api) |> auth() |> req_timeout(120) |> zenodo_get() |> resp_body_json(simplifyVector=FALSE)
 if(!isTRUE(dep$submitted)) stop("Lean checkpoint Zenodo deposition is not published",call.=FALSE)
 bucket <- as.character(dep$links$bucket)
 
@@ -38,7 +39,7 @@ z <- archive_meta[[1L]]
 fn <- as.character(z$filename); dest <- file.path(dl,fn)
 resp <- request(paste0(sub("/$","",bucket),"/",URLencode(fn,reserved=TRUE))) |>
   req_method("GET") |> auth() |> req_timeout(1800) |>
-  req_error(is_error=function(resp)FALSE) |> req_perform(path=dest)
+  req_error(is_error=function(resp)FALSE) |> zenodo_get(path=dest)
 if(resp_status(resp)!=200L) stop(sprintf("Download failed for %s",fn),call.=FALSE)
 if(unname(file.info(dest)$size)!=as.numeric(z$bytes)) stop("Lean archive byte mismatch",call.=FALSE)
 actual_archive_sha <- digest(file=dest,algo="sha256",serialize=FALSE)

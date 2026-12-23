@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 args<-commandArgs(trailingOnly=TRUE)
 arg<-function(flag,default=NULL){i<-match(flag,args);if(is.na(i))return(default);if(i==length(args))stop(sprintf("Missing value after %s",flag),call.=FALSE);args[[i+1L]]}
@@ -10,7 +11,7 @@ token<-Sys.getenv("ZENODO_ACCESS_TOKEN");if(!nzchar(token))stop("ZENODO_ACCESS_T
 dep_id<-as.character(x$zenodo_deposition_id)
 api<-paste0("https://zenodo.org/api/deposit/depositions/",dep_id)
 auth<-function(req) req |> req_headers(Authorization=paste("Bearer",token))
-dep<-request(api)|>auth()|>req_timeout(120)|>req_perform()|>resp_body_json(simplifyVector=FALSE)
+dep<-request(api)|>auth()|>req_timeout(120)|>zenodo_get()|>resp_body_json(simplifyVector=FALSE)
 if(!isTRUE(dep$submitted)) stop("Workflow 03 Zenodo deposition is not published",call.=FALSE)
 bucket<-as.character(dep$links$bucket)
 files<-x$archive_files
@@ -21,7 +22,7 @@ if(length(archive_meta)!=1L) stop("Expected exactly one Workflow 03 state archiv
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 dl<-file.path(out,".download");dir.create(dl,showWarnings=FALSE)
 z<-archive_meta[[1L]];fn<-as.character(z$filename);dest<-file.path(dl,fn)
-resp<-request(paste0(sub("/$","",bucket),"/",URLencode(fn,reserved=TRUE)))|>req_method("GET")|>auth()|>req_timeout(1800)|>req_error(is_error=function(resp)FALSE)|>req_perform(path=dest)
+resp<-request(paste0(sub("/$","",bucket),"/",URLencode(fn,reserved=TRUE)))|>req_method("GET")|>auth()|>req_timeout(1800)|>req_error(is_error=function(resp)FALSE)|>zenodo_get(path=dest)
 if(resp_status(resp)!=200L) stop(sprintf("Download failed for %s",fn),call.=FALSE)
 if(unname(file.info(dest)$size)!=as.numeric(z$bytes)) stop("Workflow 03 archive byte mismatch",call.=FALSE)
 if(tolower(digest(file=dest,algo="sha256",serialize=FALSE))!=tolower(as.character(z$sha256))) stop("Workflow 03 archive SHA mismatch",call.=FALSE)

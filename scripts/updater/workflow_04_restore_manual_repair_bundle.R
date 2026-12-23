@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 
 args<-commandArgs(trailingOnly=TRUE)
@@ -11,7 +12,7 @@ dir.create(out,recursive=TRUE,showWarnings=FALSE)
 
 auth<-function(req) req|>req_headers(Authorization=paste("Bearer",token))
 api<-paste0("https://zenodo.org/api/deposit/depositions/",record_id)
-dep<-request(api)|>auth()|>req_timeout(120)|>req_error(is_error=function(resp)FALSE)|>req_perform()
+dep<-request(api)|>auth()|>req_timeout(120)|>req_error(is_error=function(resp)FALSE)|>zenodo_get()
 if(resp_status(dep)!=200L)stop(sprintf("Zenodo deposition lookup HTTP %d",resp_status(dep)),call.=FALSE)
 d<-resp_body_json(dep,simplifyVector=FALSE)
 record_state<-if(isTRUE(d$submitted))"published" else "draft"
@@ -22,7 +23,7 @@ bucket<-as.character(d$links$bucket)
 required<-c("manifest.json","repair_overlay.jsonl","force_rescreen_record_ids.txt")
 for(fn in required){
   dest<-file.path(out,fn)
-  resp<-request(paste0(sub("/$","",bucket),"/",URLencode(fn,reserved=TRUE)))|>req_method("GET")|>auth()|>req_timeout(600)|>req_error(is_error=function(resp)FALSE)|>req_perform(path=dest)
+  resp<-request(paste0(sub("/$","",bucket),"/",URLencode(fn,reserved=TRUE)))|>req_method("GET")|>auth()|>req_timeout(600)|>req_error(is_error=function(resp)FALSE)|>zenodo_get(path=dest)
   if(resp_status(resp)!=200L)stop(sprintf("Zenodo download failed for %s HTTP %d",fn,resp_status(resp)),call.=FALSE)
 }
 m<-fromJSON(file.path(out,"manifest.json"),simplifyVector=FALSE)

@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 
 suppressPackageStartupMessages({
   library(httr2)
@@ -36,7 +37,7 @@ perform <- function(req, expected, label, timeout=300) {
   resp <- req |>
     req_timeout(timeout) |>
     req_error(is_error=function(resp) FALSE) |>
-    req_perform()
+    zenodo_get()
   st <- resp_status(resp)
   if (!(st %in% expected)) {
     body <- tryCatch(resp_body_string(resp),error=function(e)"")

@@ -1,7 +1,6 @@
 #!/usr/bin/env Rscript
 suppressPackageStartupMessages({
   library(jsonlite)
-  library(googlesheets4)
   library(digest)
 })
 
@@ -22,8 +21,10 @@ status_path <- arg("--status","docs/current_run/current_run_status.json")
 sheet_id <- arg("--sheet-id",Sys.getenv("LEM_GOOGLE_SHEET_ID"))
 credential <- arg("--credential",Sys.getenv("LEM_GOOGLE_SERVICE_ACCOUNT_JSON"))
 if(!file.exists(status_path)) stop("Current-run status file not found",call.=FALSE)
-if(is.null(sheet_id)||!nzchar(sheet_id)) stop("Google Sheet ID missing",call.=FALSE)
-if(is.null(credential)||!file.exists(credential)) stop("Google credential missing",call.=FALSE)
+if(is.null(sheet_id)||!nzchar(sheet_id)||is.null(credential)||!file.exists(credential)){
+  cat("::warning::No Shiny mirror credentials. Keeping authoritative GitHub status.\n")
+  quit(status=0L)
+}
 
 s <- fromJSON(status_path,simplifyVector=FALSE)
 if(!identical(as.character(s$schema),"living-evidence-map-current-run-status-v1")) stop("Unexpected status schema",call.=FALSE)
@@ -55,6 +56,9 @@ cmd <- c(
   "--sheet-id",sheet_id,
   "--credential",credential
 )
-st <- system2("Rscript", vapply(cmd, shQuote, character(1)))
-if(st!=0L) stop("Failed syncing current-run status to Shiny backing sheet",call.=FALSE)
+st <- tryCatch(system2("Rscript", vapply(cmd, shQuote, character(1)), timeout=180), error=function(e) 1L)
+if(st!=0L){
+  cat("::warning::Shiny status mirror unavailable. Continuing with authoritative GitHub status.\n")
+  quit(status=0L)
+}
 cat(sprintf("PASS: synced current-run status %s to Shiny\n",val(s$update_id)))

@@ -154,28 +154,17 @@ stage_from_changed <- function(){
   if("docs/workflow08/zenodo_registry.csv" %in% changed) return("W08")
   ""
 }
-download_archive <- function(pointer_path,outdir){
-  token<-Sys.getenv("ZENODO_ACCESS_TOKEN")
-  if(!nzchar(token)) stop("ZENODO_ACCESS_TOKEN is required",call.=FALSE)
-  p<-fromJSON(pointer_path,simplifyVector=FALSE)
-  files<-p$archive_files
-  if(is.data.frame(files)) files<-lapply(seq_len(nrow(files)),function(i)as.list(files[i,,drop=FALSE]))
-  if(is.list(files)&&!is.null(files$filename)) files<-list(files)
-  ars<-Filter(function(z)grepl("\\.tar\\.gz$",as.character(z$filename)),files)
-  if(length(ars)!=1L) stop("Expected exactly one archive tar.gz in pointer ",pointer_path,call.=FALSE)
-  a<-ars[[1L]]
-  dep<-request(paste0("https://zenodo.org/api/deposit/depositions/",p$zenodo_deposition_id)) |>
-    req_headers(Authorization=paste("Bearer",token)) |> req_timeout(120) |> req_perform() |> resp_body_json(simplifyVector=FALSE)
-  bucket<-as.character(dep$links$bucket)
-  dir.create(outdir,recursive=TRUE,showWarnings=FALSE)
-  dest<-file.path(outdir,as.character(a$filename))
-  resp<-request(paste0(sub("/$","",bucket),"/",URLencode(as.character(a$filename),reserved=TRUE))) |>
-    req_headers(Authorization=paste("Bearer",token)) |> req_timeout(1800) |>
-    req_error(is_error=function(resp)FALSE) |> req_perform(path=dest)
-  if(resp_status(resp)!=200L) stop("Zenodo archive download failed",call.=FALSE)
-  if(as.numeric(file.info(dest)$size)!=as.numeric(a$bytes)) stop("Archive byte mismatch",call.=FALSE)
-  if(tolower(digest(file=dest,algo="sha256",serialize=FALSE))!=tolower(as.character(a$sha256))) stop("Archive SHA mismatch",call.=FALSE)
-  ex<-file.path(outdir,"extract");dir.create(ex,showWarnings=FALSE);utils::untar(dest,exdir=ex);ex
+# Only trust a local result when the release receipt identifies its bytes.
+local_result <- function(path,sha){
+  if(!file.exists(path)||!nzchar(clean(sha))) return(FALSE)
+  ok<-identical(digest(file=path,algo="sha256",serialize=FALSE),tolower(clean(sha)))
+  if(ok) message("Verified local reporting input: ",path)
+  else message("::warning::Local reporting input did not match the release, restoring verified archive")
+  ok
+}
+published_counts <- function(p,fields){
+  if(!identical(p$status,"published")||!all(fields %in% names(p)))return(FALSE)
+  all(vapply(p[fields],function(n)is.numeric(n)&&length(n)==1L&&is.finite(n)&&n>=0&&n==floor(n),logical(1)))
 }
 cohort_ids <- function(){
   if(!file.exists(ids_path)) return(character())
@@ -379,12 +368,18 @@ if(stage=="W02"){
     row<-latest_row("docs/enrichment/zenodo_registry.csv");run_id<-as.character(row$github_run_id[[1L]])
     ptr<-sprintf("docs/enrichment/zenodo/run-%s.json",run_id)
   }
-  out<-tempfile("w02_");dir.create(out)
-  st<-system2("Rscript",c("scripts/updater/workflow_02_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
-  if(st!=0L) stop("Failed restoring W02 state",call.=FALSE)
-  p<-list.files(out,pattern="^cumulative_patch\\.jsonl$",recursive=TRUE,full.names=TRUE)
-  if(length(p)!=1L) stop("Restored W02 state lacks cumulative_patch.jsonl",call.=FALSE)
-  rr<-read_jsonl(p[[1L]])
+  px<-fromJSON(ptr,simplifyVector=FALSE)
+  stopifnot(identical(as.character(px$github_run_id),run_id))
+  input<-"outputs/workflow02_state/cumulative_patch.jsonl"
+  if(!local_result(input,px$cumulative_patch_sha256)){
+    out<-tempfile("w02_");dir.create(out)
+    st<-system2("Rscript",c("scripts/updater/workflow_02_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
+    if(st!=0L) stop("Failed restoring W02 state",call.=FALSE)
+    p<-list.files(out,pattern="^cumulative_patch\\.jsonl$",recursive=TRUE,full.names=TRUE)
+    if(length(p)!=1L) stop("Restored W02 state lacks cumulative_patch.jsonl",call.=FALSE)
+    input<-p[[1L]]
+  }
+  rr<-read_jsonl(input)
   enriched<-sum(vapply(rr,function(z){
     !is.null(z$title)||!is.null(z$abstract)||!is.null(z$author_keywords)
   },logical(1)))
@@ -403,11 +398,22 @@ if(stage=="W03"){
     row<-latest_row("docs/publication_status/zenodo_registry.csv");run_id<-as.character(row$source_github_run_id[[1L]])
     ptr<-sprintf("docs/publication_status/zenodo/run-%s.json",run_id)
   }
-  out<-tempfile("w03_");dir.create(out)
-  st<-system2("Rscript",c("scripts/updater/workflow_03_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
-  if(st!=0L) stop("Failed restoring W03 state",call.=FALSE)
-  rr<-read_jsonl(file.path(out,"publication_status.jsonl"))
-  n<-sum(vapply(rr,function(z)isTRUE(z$publication_status$exclude_from_workflow04),logical(1)))
+  px<-fromJSON(ptr,simplifyVector=FALSE)
+  stopifnot(identical(as.character(px$source_github_run_id),run_id))
+  if(published_counts(px,c("records","exclude_from_workflow04"))){
+    message("Using published W03 receipt for reporting")
+    stopifnot(px$exclude_from_workflow04<=px$records); n<-px$exclude_from_workflow04
+  } else {
+    input<-"outputs/workflow03/publication_status.jsonl"
+    if(!local_result(input,px$publication_status_sha256)){
+      out<-tempfile("w03_");dir.create(out)
+      st<-system2("Rscript",c("scripts/updater/workflow_03_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
+      if(st!=0L) stop("Failed restoring W03 state",call.=FALSE)
+      input<-file.path(out,"publication_status.jsonl")
+    }
+    rr<-read_jsonl(input)
+    n<-sum(vapply(rr,function(z)isTRUE(z$publication_status$exclude_from_workflow04),logical(1)))
+  }
   s$counts$retraction_exclusions<-as.integer(n)
   s<-set_run(s,"W03",run_id,4L,5L,"Retraction screening complete; awaiting relevance screening")
   save_status(s);cat(sprintf("PASS: W03 current-run retraction/withdrawal exclusions = %d\n",n));quit(status=0)
@@ -423,14 +429,25 @@ if(stage=="W04"){
     row<-latest_row("docs/workflow04/zenodo_registry.csv");run_id<-as.character(row$source_github_run_id[[1L]])
     ptr<-sprintf("docs/workflow04/zenodo/run-%s.json",run_id)
   }
-  out<-tempfile("w04_");dir.create(out)
-  st<-system2("Rscript",c("scripts/updater/workflow_04_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
-  if(st!=0L) stop("Failed restoring W04 state",call.=FALSE)
-  p<-list.files(out,pattern="^workflow04_final_screening_layer\\.jsonl$",recursive=TRUE,full.names=TRUE)
-  if(length(p)!=1L) stop("Restored W04 state lacks final screening layer",call.=FALSE)
-  rr<-read_jsonl(p[[1L]])
-  dec<-vapply(rr,function(z)clean((z$screening%||%list())$decision),character(1))
-  s$counts$screened_include<-sum(dec=="retain");s$counts$screened_exclude<-sum(dec=="exclude")
+  px<-fromJSON(ptr,simplifyVector=FALSE)
+  stopifnot(identical(as.character(px$source_github_run_id),run_id))
+  if(published_counts(px,c("records","retained","excluded","unresolved"))){
+    message("Using published W04 receipt for reporting")
+    stopifnot(px$retained+px$excluded+px$unresolved==px$records); s$counts$screened_include<-px$retained; s$counts$screened_exclude<-px$excluded
+  } else {
+    input<-"outputs/workflow04_final/workflow04_final_screening_layer.jsonl"
+    if(!local_result(input,px$workflow04_final_screening_layer_sha256)){
+      out<-tempfile("w04_");dir.create(out)
+      st<-system2("Rscript",c("scripts/updater/workflow_04_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
+      if(st!=0L) stop("Failed restoring W04 state",call.=FALSE)
+      p<-list.files(out,pattern="^workflow04_final_screening_layer\\.jsonl$",recursive=TRUE,full.names=TRUE)
+      if(length(p)!=1L) stop("Restored W04 state lacks final screening layer",call.=FALSE)
+      input<-p[[1L]]
+    }
+    rr<-read_jsonl(input)
+    dec<-vapply(rr,function(z)clean((z$screening%||%list())$decision),character(1))
+    s$counts$screened_include<-sum(dec=="retain");s$counts$screened_exclude<-sum(dec=="exclude")
+  }
   s<-set_run(s,"W04",run_id,5L,6L,"Screening complete; awaiting species coding")
   save_status(s);cat(sprintf("PASS: W04 current-run screening include=%d exclude=%d\n",s$counts$screened_include,s$counts$screened_exclude));quit(status=0)
 }
@@ -461,12 +478,23 @@ if(stage=="W06"){
     row<-latest_row("docs/workflow06/zenodo_registry.csv");run_id<-as.character(row$source_github_run_id[[1L]])
     ptr<-sprintf("docs/workflow06/zenodo/run-%s.json",run_id)
   }
-  out<-tempfile("w06_");dir.create(out)
-  st<-system2("Rscript",c("scripts/updater/workflow_06_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
-  if(st!=0L) stop("Failed restoring W06 state",call.=FALSE)
-  p<-list.files(out,pattern="^workflow06_geography_layer\\.csv$",recursive=TRUE,full.names=TRUE)
-  g<-read.csv(p[[1L]],stringsAsFactors=FALSE,check.names=FALSE)
-  with<-sum(as.character(g$geography_status)=="RESOLVED");without<-nrow(g)-with
+  px<-fromJSON(ptr,simplifyVector=FALSE)
+  stopifnot(identical(as.character(px$source_github_run_id),run_id))
+  if(published_counts(px,c("records","resolved_n","none_n","unresolved_n"))){
+    message("Using published W06 receipt for reporting")
+    stopifnot(px$resolved_n+px$none_n+px$unresolved_n==px$records); with<-px$resolved_n; without<-px$records-with
+  } else {
+    input<-"outputs/workflow06_final/workflow06_geography_layer.csv"
+    if(!local_result(input,px$workflow06_geography_layer_sha256)){
+      out<-tempfile("w06_");dir.create(out)
+      st<-system2("Rscript",c("scripts/updater/workflow_06_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
+      if(st!=0L) stop("Failed restoring W06 state",call.=FALSE)
+      p<-list.files(out,pattern="^workflow06_geography_layer\\.csv$",recursive=TRUE,full.names=TRUE)
+      input<-p[[1L]]
+    }
+    g<-read.csv(input,stringsAsFactors=FALSE,check.names=FALSE)
+    with<-sum(as.character(g$geography_status)=="RESOLVED");without<-nrow(g)-with
+  }
   s$counts$geography<-list(with=as.integer(with),without=as.integer(without))
   s<-set_run(s,"W06",run_id,7L,8L,"Geography coding complete; awaiting topic coding")
   save_status(s);cat(sprintf("PASS: W06 current-run geography With=%d Without=%d\n",with,without));quit(status=0)
@@ -482,13 +510,24 @@ if(stage=="W07"){
     row<-latest_row("docs/workflow07/zenodo_registry.csv");run_id<-as.character(row$source_github_run_id[[1L]])
     ptr<-sprintf("docs/workflow07/zenodo/run-%s.json",run_id)
   }
-  out<-tempfile("w07_");dir.create(out)
-  st<-system2("Rscript",c("scripts/updater/workflow_07_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
-  if(st!=0L) stop("Failed restoring W07 state",call.=FALSE)
-  p<-list.files(out,pattern="^workflow07_topic_record_qc\\.csv$",recursive=TRUE,full.names=TRUE)
-  q<-read.csv(p[[1L]],stringsAsFactors=FALSE,check.names=FALSE)
-  tc<-suppressWarnings(as.integer(q$topic_count_retained));tc[is.na(tc)]<-0L
-  with<-sum(tc>0L);without<-sum(tc==0L)
+  px<-fromJSON(ptr,simplifyVector=FALSE)
+  stopifnot(identical(as.character(px$source_github_run_id),run_id))
+  if(published_counts(px,c("records","zero_topic_records"))){
+    message("Using published W07 receipt for reporting")
+    stopifnot(px$zero_topic_records<=px$records); without<-px$zero_topic_records; with<-px$records-with
+  } else {
+    input<-"outputs/workflow07_state/workflow07_topic_record_qc.csv"
+    if(!local_result(input,px$workflow07_topic_record_qc_sha256)){
+      out<-tempfile("w07_");dir.create(out)
+      st<-system2("Rscript",c("scripts/updater/workflow_07_restore_state_from_zenodo.R","--pointer",ptr,"--output-dir",out))
+      if(st!=0L) stop("Failed restoring W07 state",call.=FALSE)
+      p<-list.files(out,pattern="^workflow07_topic_record_qc\\.csv$",recursive=TRUE,full.names=TRUE)
+      input<-p[[1L]]
+    }
+    q<-read.csv(input,stringsAsFactors=FALSE,check.names=FALSE)
+    tc<-suppressWarnings(as.integer(q$topic_count_retained));tc[is.na(tc)]<-0L
+    with<-sum(tc>0L);without<-sum(tc==0L)
+  }
   s$counts$topics<-list(with=as.integer(with),without=as.integer(without))
   s<-set_run(s,"W07",run_id,8L,9L,"Topic coding complete; awaiting final adjudication")
   save_status(s);cat(sprintf("PASS: W07 current-run topics With=%d Without=%d\n",with,without));quit(status=0)
@@ -500,11 +539,17 @@ if(stage=="W08"){
   if(nrow(hit)!=1L) stop("Expected exactly one authoritative W08 row",call.=FALSE)
   run_id<-as.character(hit$source_run_id[[1L]])
   ptr<-sprintf("docs/workflow08/zenodo/run-%s.json",run_id)
-  out<-tempfile("w08_");dir.create(out)
-  canon<-file.path(out,"canonical.jsonl")
-  st<-system2("Rscript",c("scripts/updater/workflow_10_restore_canonical_from_zenodo.R","--pointer",ptr,"--output",canon))
-  if(st!=0L) stop("Failed restoring W08 canonical",call.=FALSE)
-  rr<-read_jsonl(canon)
+  px<-fromJSON(ptr,simplifyVector=FALSE)
+  stopifnot(identical(as.character(px$source_github_run_id),run_id))
+  input<-"outputs/workflow08/living_evidence_map_canonical_final.jsonl"
+  if(!local_result(input,px$final_canonical_jsonl_sha256)){
+    out<-tempfile("w08_");dir.create(out)
+    canon<-file.path(out,"canonical.jsonl")
+    st<-system2("Rscript",c("scripts/updater/workflow_10_restore_canonical_from_zenodo.R","--pointer",ptr,"--output",canon))
+    if(st!=0L) stop("Failed restoring W08 canonical",call.=FALSE)
+    input<-canon
+  }
+  rr<-read_jsonl(input)
   gw<-sum(vapply(rr,function(z)identical(clean((z$geography%||%list())$status),"RESOLVED"),logical(1)))
   tw<-sum(vapply(rr,function(z)length((z$topics%||%list())$path_ids%||%character())>0L,logical(1)))
   # Older status files already use final W08 baselines.

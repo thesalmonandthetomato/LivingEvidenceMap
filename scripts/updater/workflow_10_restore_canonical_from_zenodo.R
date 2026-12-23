@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+source("scripts/updater/zenodo_get.R")
 suppressPackageStartupMessages({library(httr2);library(jsonlite);library(digest)})
 
 args <- commandArgs(trailingOnly=TRUE)
@@ -37,7 +38,7 @@ resp <- request(url) |>
   req_headers(Authorization=paste("Bearer",token)) |>
   req_timeout(1800) |>
   req_error(is_error=function(resp)FALSE) |>
-  req_perform()
+  zenodo_get()
 if(resp_status(resp)!=200L) stop(sprintf("Zenodo download HTTP %d",resp_status(resp)),call.=FALSE)
 
 raw <- resp_body_raw(resp)
