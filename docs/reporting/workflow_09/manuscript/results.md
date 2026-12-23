@@ -2,14 +2,18 @@
 
 ## Review process
 
-The review process is outlined in the flow diagram in Figure 1. Across 21 databases, we identified 217,917 results after removing repeats within each database. Removing 116,688 duplicate occurrences across databases left 101,229 unique candidate records. Title and abstract repair and enrichment supplemented 13,318
-records, whilst a sweep for retractions identified 40 records that were
-excluded from further analysis.
+The review process is outlined in the flow diagram in Figure 1. Across
+21 databases, we identified 224,819 results after removing repeats
+within each database. Removing 120,819 duplicate occurrences across
+databases left 104,000 unique candidate records. Title and abstract
+repair and enrichment supplemented 13,446 records, whilst a sweep for
+retractions identified 41 records that were excluded from further
+analysis.
 
-Following screening of titles and abstracts, 29,411 were included in the
+Following screening of titles and abstracts, 30,067 were included in the
 map, and passed on to annotation. Species annotations were obtained for
-all 29,411 records, geography for 10,484 records, and topic
-classifications for 29,086 records.
+all 30,067 records, geography for 10,709 records, and topic
+classifications for 29,742 records.
 
 <figure>
 <img
@@ -99,13 +103,13 @@ the databases represented in each intersection.</em></figcaption>
 ## Publication year
 
 The volume of academic evidence on salmon farming increased markedly
-over time. There were 1,426 included records published in 2025, the
+over time. There were 1,458 included records published in 2025, the
 highest complete publication year in the current corpus, compared with
-just 703 in 2010.
+just 717 in 2010.
 
-The three largest focal species categories were Rainbow trout (13,200
-records; 44.9%), Atlantic salmon (10,359; 35.2%) and Unspecified species
-(5,476; 18.6%). Species categories are not mutually exclusive because
+The three largest focal species categories were Rainbow trout (13,668
+records; 45.5%), Atlantic salmon (10,478; 34.8%) and Unspecified species
+(5,530; 18.4%). Species categories are not mutually exclusive because
 individual records can refer to more than one eligible farmed species.
 
 <figure>
@@ -134,12 +138,12 @@ year.</em></figcaption>
 
 ## Geography
 
-A substantive study country could be resolved for 10,484 records
-(35.6%), while 18,927 included records (64.4%) did not contain
+A substantive study country could be resolved for 10,709 records
+(35.6%), while 19,358 included records (64.4%) did not contain
 sufficient evidence for a defensible country-level assignment. Among
 records with assigned geography (Figure 6), the largest country evidence
-bases were Norway (2,260 records), Canada (1,346), Chile (1,203), United
-Kingdom (1,181), United States (868), Turkey (607). Countries
+bases were Norway (2,307 records), Canada (1,351), Chile (1,220), United
+Kingdom (1,185), United States (872), Turkey (676). Countries
 demonstrated strong species-specificity, as expected (Figure 7), with
 the major Atlantic salmon producing countries contributing most to the
 evidence base, and a large number of other countries contributing
@@ -167,16 +171,16 @@ countries, by focal farmed species.</em></figcaption>
 
 ## Topics
 
-At least one topic was assigned to 29,086 of the 29,411 included
+At least one topic was assigned to 29,742 of the 30,067 included
 records; 325 records (1.1%) remained uncoded for topic. Across coded
-records, the final ontology contained 82,853 distinct record-topic
+records, the final ontology contained 84,919 distinct record-topic
 assignments.
 
 The evidence base was strongly oriented towards Production, represented
-in 22,720 records (77.3%). Environment was the second-largest theme
-(6,223; 21.2%), followed by Product (3,435; 11.7%), Industry and
-governance (3,282; 11.2%) and Methods (3,209; 10.9%). People and society
-(1,203; 4.1%) and Inputs and resources (1,007; 3.4%) were substantially
+in 23,270 records (77.4%). Environment was the second-largest theme
+(6,343; 21.1%), followed by Product (3,533; 11.8%), Industry and
+governance (3,345; 11.1%) and Methods (3,267; 10.9%). People and society
+(1,218; 4.1%) and Inputs and resources (1,047; 3.5%) were substantially
 smaller. Theme percentages are not mutually exclusive because a record
 can be assigned to more than one theme.
 
@@ -193,17 +197,17 @@ records.</em></figcaption>
 
 ### Production
 
-Production accounted for 22,720 records (77.3% of the full evidence
+Production accounted for 23,270 records (77.4% of the full evidence
 map). Its leading Level 2 categories were Fish performance and biology
-(11,846 records; 52.1%), Fish health (9,890 records; 43.5%), and Feed
-and nutrition (7,326 records; 32.2%). Among these, the leading Level 3
+(12,150 records; 52.2%), Fish health (10,088 records; 43.4%), and Feed
+and nutrition (7,535 records; 32.4%). Among these, the leading Level 3
 topics were Fish performance and biology &gt; Physiology, metabolism and
-biological responses (8,055 records; 35.5%), Fish performance and
-biology &gt; Growth and development (5,305 records; 23.3%), Feed and
-nutrition &gt; Feed additives and supplements (2,780 records; 12.2%),
-Feed and nutrition &gt; Alternative feed ingredients (2,767 records;
+biological responses (8,238 records; 35.4%), Fish performance and
+biology &gt; Growth and development (5,477 records; 23.5%), Feed and
+nutrition &gt; Feed additives and supplements (2,869 records; 12.3%),
+Feed and nutrition &gt; Alternative feed ingredients (2,845 records;
 12.2%), and Fish health &gt; Other diseases - Prevention and treatment
-(2,619 records; 11.5%).
+(2,683 records; 11.5%).
 
 <figure>
 <img
@@ -216,17 +220,17 @@ theme.</em></figcaption>
 
 ### Environment
 
-Environment accounted for 6,223 records (21.2% of the full evidence
-map). Its leading Level 2 categories were Environmental stressors (1,889
-records; 30.4%), Waste and emissions (1,749 records; 28.1%), Wild
-populations and ecosystems (1,628 records; 26.2%), Environmental
-management (1,353 records; 21.7%), and Physical environment (1,246
-records; 20.0%). Among these, the leading Level 3 topics were
-Environmental stressors &gt; Water and ocean conditions (1,646 records;
-26.5%), Waste and emissions &gt; Nutrients and organic waste (1,319
-records; 21.2%), Wild populations and ecosystems &gt; Biodiversity and
-ecosystem effects (1,251 records; 20.1%), and Environmental management
-&gt; Monitoring and assessment (1,018 records; 16.4%).
+Environment accounted for 6,343 records (21.1% of the full evidence
+map). Its leading Level 2 categories were Environmental stressors (1,934
+records; 30.5%), Waste and emissions (1,775 records; 28.0%), Wild
+populations and ecosystems (1,643 records; 25.9%), Environmental
+management (1,387 records; 21.9%), and Physical environment (1,263
+records; 19.9%). Among these, the leading Level 3 topics were
+Environmental stressors &gt; Water and ocean conditions (1,683 records;
+26.5%), Waste and emissions &gt; Nutrients and organic waste (1,338
+records; 21.1%), Wild populations and ecosystems &gt; Biodiversity and
+ecosystem effects (1,262 records; 19.9%), and Environmental management
+&gt; Monitoring and assessment (1,046 records; 16.5%).
 
 <figure>
 <img
@@ -239,14 +243,14 @@ theme.</em></figcaption>
 
 ### Methods
 
-Methods accounted for 3,209 records (10.9% of the full evidence map).
-Its leading Level 2 categories were Methodological research (3,209
+Methods accounted for 3,267 records (10.9% of the full evidence map).
+Its leading Level 2 categories were Methodological research (3,267
 records; 100.0%). Among these, the leading Level 3 topics were
-Methodological research &gt; Diagnostic and laboratory methods (1,734
-records; 54.0%), Methodological research &gt; Statistical and modelling
-methods (853 records; 26.6%), Methodological research &gt; Monitoring
-and sampling methods (607 records; 18.9%), and Methodological research
-&gt; Sensors, imaging and measurement methods (506 records; 15.8%).
+Methodological research &gt; Diagnostic and laboratory methods (1,767
+records; 54.1%), Methodological research &gt; Statistical and modelling
+methods (870 records; 26.6%), Methodological research &gt; Monitoring
+and sampling methods (624 records; 19.1%), and Methodological research
+&gt; Sensors, imaging and measurement methods (523 records; 16.0%).
 
 <figure>
 <img
@@ -259,17 +263,17 @@ theme.</em></figcaption>
 
 ### Industry and governance
 
-Industry and governance accounted for 3,282 records (11.2% of the full
+Industry and governance accounted for 3,345 records (11.1% of the full
 evidence map). Its leading Level 2 categories were Governance and policy
-(1,345 records; 41.0%), Economics and performance (1,273 records;
-38.8%), Sector development (863 records; 26.3%), and Markets, trade and
-value chains (860 records; 26.2%). Among these, the leading Level 3
-topics were Governance and policy &gt; Policy and regulation (1,146
-records; 34.9%), Economics and performance &gt; Costs and profitability
-(758 records; 23.1%), Sector development &gt; History and regional
-development (608 records; 18.5%), Economics and performance &gt;
-Economic risk, valuation and impact (577 records; 17.6%), and Markets,
-trade and value chains &gt; Supply, demand and prices (560 records;
+(1,360 records; 40.7%), Economics and performance (1,312 records;
+39.2%), Markets, trade and value chains (875 records; 26.2%), and Sector
+development (875 records; 26.2%). Among these, the leading Level 3
+topics were Governance and policy &gt; Policy and regulation (1,158
+records; 34.6%), Economics and performance &gt; Costs and profitability
+(790 records; 23.6%), Sector development &gt; History and regional
+development (612 records; 18.3%), Economics and performance &gt;
+Economic risk, valuation and impact (588 records; 17.6%), and Markets,
+trade and value chains &gt; Supply, demand and prices (571 records;
 17.1%).
 
 <figure>
@@ -283,16 +287,16 @@ theme.</em></figcaption>
 
 ### Product
 
-Product accounted for 3,435 records (11.7% of the full evidence map).
+Product accounted for 3,533 records (11.8% of the full evidence map).
 Its leading Level 2 categories were Composition and nutritional value
-(1,773 records; 51.6%), Fillet and carcass quality (1,239 records;
-36.1%), Food safety (601 records; 17.5%), Processing and preservation
-(490 records; 14.3%), and Sensory quality (451 records; 13.1%). Among
+(1,820 records; 51.5%), Fillet and carcass quality (1,274 records;
+36.1%), Food safety (611 records; 17.3%), Processing and preservation
+(507 records; 14.4%), and Sensory quality (464 records; 13.1%). Among
 these, the leading Level 3 topics were Composition and nutritional value
-&gt; Nutritional composition (1,214 records; 35.3%), Fillet and carcass
-quality &gt; Physical and visual quality (908 records; 26.4%), and
-Composition and nutritional value &gt; Contaminants and residues (630
-records; 18.3%).
+&gt; Nutritional composition (1,254 records; 35.5%), Fillet and carcass
+quality &gt; Physical and visual quality (924 records; 26.2%), and
+Composition and nutritional value &gt; Contaminants and residues (639
+records; 18.1%).
 
 <figure>
 <img
@@ -305,14 +309,14 @@ theme.</em></figcaption>
 
 ### People and society
 
-People and society accounted for 1,203 records (4.1% of the full
+People and society accounted for 1,218 records (4.1% of the full
 evidence map). Its leading Level 2 categories were Communities and
-livelihoods (450 records; 37.4%), Culture and knowledge (339 records;
-28.2%), and Public health (318 records; 26.4%). Among these, the leading
+livelihoods (453 records; 37.2%), Culture and knowledge (341 records;
+28.0%), and Public health (325 records; 26.7%). Among these, the leading
 Level 3 topics were Public health &gt; Antimicrobial resistance and One
-Health (305 records; 25.4%), Communities and livelihoods &gt; Conflict
-and social licence (284 records; 23.6%), and Culture and knowledge &gt;
-Public discourse and representation (263 records; 21.9%).
+Health (312 records; 25.6%), Communities and livelihoods &gt; Conflict
+and social licence (285 records; 23.4%), and Culture and knowledge &gt;
+Public discourse and representation (264 records; 21.7%).
 
 <figure>
 <img
@@ -325,15 +329,15 @@ theme.</em></figcaption>
 
 ### Inputs and resources
 
-Inputs and resources accounted for 1,007 records (3.4% of the full
-evidence map). Its leading Level 2 categories were Circularity (758
-records; 75.3%), Feed-resource supply (201 records; 20.0%), and Farm
-inputs (129 records; 12.8%). Among these, the leading Level 3 topics
-were Circularity &gt; By-products and waste as inputs (694 records;
-68.9%), Circularity &gt; Resource efficiency (122 records; 12.1%),
-Feed-resource supply &gt; Novel feed resources (110 records; 10.9%),
-Circularity &gt; Nutrient recovery (98 records; 9.7%), and Feed-resource
-supply &gt; Marine feed resources (86 records; 8.5%).
+Inputs and resources accounted for 1,047 records (3.5% of the full
+evidence map). Its leading Level 2 categories were Circularity (789
+records; 75.4%), Feed-resource supply (209 records; 20.0%), and Farm
+inputs (136 records; 13.0%). Among these, the leading Level 3 topics
+were Circularity &gt; By-products and waste as inputs (723 records;
+69.1%), Circularity &gt; Resource efficiency (130 records; 12.4%),
+Feed-resource supply &gt; Novel feed resources (115 records; 11.0%),
+Circularity &gt; Nutrient recovery (100 records; 9.6%), and
+Feed-resource supply &gt; Marine feed resources (88 records; 8.4%).
 
 <figure>
 <img
@@ -350,18 +354,18 @@ We compare these results with a recent umbrella review of 37 systematic
 reviews across salmon aquaculture ([Haddaway et al.
 2026](#ref-haddaway2026overview)). This comparison shows substantial
 differences between the distribution of primary research and
-systematic-review coverage. Sea lice control and treatment occurs in 884
+systematic-review coverage. Sea lice control and treatment occurs in 895
 mapped records (3.0%), compared with 8 of 37 systematic reviews (21.6%)
 in the umbrella-review dataset. By contrast, several of the largest
 areas in the mapped literature have comparatively little
 systematic-review coverage, including Physiology, metabolism and
 biological responses (27.4% of mapped records), Growth and development
-(18.0%), and major disease, environmental and methodological topics.
+(18.2%), and major disease, environmental and methodological topics.
 
 Social research was particularly weakly represented in the
 systematic-review literature. In the final canonical map, Antimicrobial
 resistance and One Health accounts for 1.0% of records, Conflict and
-social licence for 1.0%, and Public discourse and representation for
+social licence for 0.9%, and Public discourse and representation for
 0.9%; the umbrella review includes one review on antimicrobial
 resistance/One Health and none in most of the other social categories.
 Overall, the comparison continues to indicate that the systematic-review

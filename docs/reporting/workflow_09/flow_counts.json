@@ -1,51 +1,51 @@
 {
   "schema": "living-evidence-map-workflow09-flow-counts-v3",
-  "generated_at_utc": "2026-11-30T20:29:35Z",
-  "search_update_date": "2026-11-23",
+  "generated_at_utc": "2026-12-23T20:43:16Z",
+  "search_update_date": "2026-12-19",
   "input_mode": "compact_workflow_reporting_snapshots",
   "input_directory": "/home/runner/work/LivingEvidenceMap/LivingEvidenceMap/docs/reporting/workflow_09_inputs/current",
   "source_runs": {
-    "W00": "45130154568",
-    "W01": "46272808147",
-    "W02": "46303212744",
-    "W03": "46307481463",
-    "W04": "46428322544",
-    "W05": "46429230011",
-    "W06": "46429230011",
-    "W07": "46429230011",
-    "W08": "46479930999"
+    "W00": "50501289208",
+    "W01": "51287768545",
+    "W02": "51331620989",
+    "W03": "51340214611",
+    "W04": "51351414399",
+    "W05": "51368048971",
+    "W06": "51368048971",
+    "W07": "51386284631",
+    "W08": "51421105616"
   },
   "counts": {
     "sources": {
       "AGRICOLA": 2746,
       "CAB Abstracts": 26907,
       "Citation chasing": 33316,
-      "Ebsco Africa Wide": 867,
-      "Ebsco Amed": 6,
-      "Ebsco Atla Religion": 1,
-      "Ebsco Biological Agricultural Index": 5869,
-      "Ebsco Cinahl": 204,
-      "Ebsco Econlit": 628,
-      "Ebsco Family Society": 242,
-      "Ebsco Greenfile": 1834,
-      "Ebsco Medline": 13784,
-      "Ebsco Mla": 10,
-      "Ebsco Political Science": 83,
-      "Ebsco Psycinfo": 195,
-      "Ebsco Waters Oceans": 10567,
+      "Ebsco Africa Wide": 1303,
+      "Ebsco Amed": 9,
+      "Ebsco Atla Religion": 2,
+      "Ebsco Biological Agricultural Index": 8834,
+      "Ebsco Cinahl": 306,
+      "Ebsco Econlit": 945,
+      "Ebsco Family Society": 363,
+      "Ebsco Greenfile": 2757,
+      "Ebsco Medline": 20769,
+      "Ebsco Mla": 15,
+      "Ebsco Political Science": 136,
+      "Ebsco Psycinfo": 293,
+      "Ebsco Waters Oceans": 15878,
       "Ethos": 212,
-      "OpenAlex": 29800,
+      "OpenAlex": 31604,
       "ProQuest/PQD&T": 1577,
-      "Scopus": 20154,
-      "The Lens": 24367,
-      "WoSCC": 43030
+      "Scopus": 20309,
+      "The Lens": 24440,
+      "WoSCC": 43337
     },
     "source_searches": [
       {
         "code": "agricola",
         "database": "AGRICOLA",
         "hits": 2746,
-        "search_date": "2026-11-23"
+        "search_date": "2026-12-19"
       },
       {
         "code": "cab",
@@ -57,97 +57,97 @@
         "code": "citation_chasing",
         "database": "Citation chasing",
         "hits": 33316,
-        "search_date": "2026-11-23"
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_africa_wide",
         "database": "Ebsco Africa Wide",
-        "hits": 867,
-        "search_date": "2026-11-23"
+        "hits": 1303,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_amed",
         "database": "Ebsco Amed",
-        "hits": 6,
-        "search_date": "2026-11-23"
+        "hits": 9,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_atla_religion",
         "database": "Ebsco Atla Religion",
-        "hits": 1,
-        "search_date": "2026-11-23"
+        "hits": 2,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_biological_agricultural_index",
         "database": "Ebsco Biological Agricultural Index",
-        "hits": 5869,
-        "search_date": "2026-11-23"
+        "hits": 8834,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_cinahl",
         "database": "Ebsco Cinahl",
-        "hits": 204,
-        "search_date": "2026-11-23"
+        "hits": 306,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_econlit",
         "database": "Ebsco Econlit",
-        "hits": 628,
-        "search_date": "2026-11-23"
+        "hits": 945,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_family_society",
         "database": "Ebsco Family Society",
-        "hits": 242,
-        "search_date": "2026-11-23"
+        "hits": 363,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_greenfile",
         "database": "Ebsco Greenfile",
-        "hits": 1834,
-        "search_date": "2026-11-23"
+        "hits": 2757,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_medline",
         "database": "Ebsco Medline",
-        "hits": 13784,
-        "search_date": "2026-11-23"
+        "hits": 20769,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_mla",
         "database": "Ebsco Mla",
-        "hits": 10,
-        "search_date": "2026-11-23"
+        "hits": 15,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_political_science",
         "database": "Ebsco Political Science",
-        "hits": 83,
-        "search_date": "2026-11-23"
+        "hits": 136,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_psycinfo",
         "database": "Ebsco Psycinfo",
-        "hits": 195,
-        "search_date": "2026-11-23"
+        "hits": 293,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ebsco_waters_oceans",
         "database": "Ebsco Waters Oceans",
-        "hits": 10567,
-        "search_date": "2026-11-23"
+        "hits": 15878,
+        "search_date": "2026-12-19"
       },
       {
         "code": "ethos",
         "database": "Ethos",
         "hits": 212,
-        "search_date": "2026-11-23"
+        "search_date": "2026-12-19"
       },
       {
         "code": "openalex",
         "database": "OpenAlex",
-        "hits": 29800,
-        "search_date": "2026-11-23"
+        "hits": 31604,
+        "search_date": "2026-12-19"
       },
       {
         "code": "proquest",
@@ -158,69 +158,69 @@
       {
         "code": "scopus",
         "database": "Scopus",
-        "hits": 20154,
-        "search_date": "2026-11-23"
+        "hits": 20309,
+        "search_date": "2026-12-19"
       },
       {
         "code": "lens",
         "database": "The Lens",
-        "hits": 24367,
-        "search_date": "2026-11-23"
+        "hits": 24440,
+        "search_date": "2026-12-19"
       },
       {
         "code": "wos",
         "database": "WoSCC",
-        "hits": 43030,
-        "search_date": "2026-11-23"
+        "hits": 43337,
+        "search_date": "2026-12-19"
       }
     ],
-    "combined_search_results": 216399,
-    "duplicates_removed": 115170,
-    "deduplicated_records": 101229,
-    "records_enriched_workflow02": 13318,
-    "retractions_excluded": 40,
-    "title_abstract_screened": 101189,
-    "workflow04_exclusions": 71270,
-    "title_abstract_retained": 29919,
-    "title_abstract_retained_provisional": 29919,
-    "final_species_eligible": 29411,
-    "post_screening_species_exclusions": 306,
-    "post_screening_late_exclusions": 165,
-    "post_screening_review_other_exclusions": 37,
-    "species_none_deterministic_exclusions": 306,
-    "workflow07_late_exclusions": 167,
-    "workflow08_other_exclusions": 37,
-    "post_workflow04_exclusions_total": 508,
-    "final_geography_coded": 10484,
-    "final_geography_uncoded": 18927,
-    "final_topic_coded": 29086,
-    "final_topic_uncoded": 325,
-    "final_included": 29411,
-    "final_excluded": 71818,
+    "combined_search_results": 236058,
+    "duplicates_removed": 132058,
     "database_results": {
       "AGRICOLA": 2729,
-      "CAB Abstracts": 26928,
+      "CAB Abstracts": 27014,
       "Ebsco Africa Wide": 430,
       "Ebsco Amed": 3,
       "Ebsco Atla Religion": 1,
-      "Ebsco Biological Agricultural Index": 2849,
+      "Ebsco Biological Agricultural Index": 2858,
       "Ebsco Cinahl": 102,
       "Ebsco Econlit": 313,
       "Ebsco Family Society": 118,
-      "Ebsco Greenfile": 904,
-      "Ebsco Medline": 6868,
+      "Ebsco Greenfile": 909,
+      "Ebsco Medline": 6923,
       "Ebsco Mla": 5,
       "Ebsco Political Science": 51,
       "Ebsco Psycinfo": 98,
       "Ebsco Waters Oceans": 5161,
       "Ethos": 212,
-      "OpenAlex": 62482,
+      "OpenAlex": 68365,
       "ProQuest/PQD&T": 1531,
-      "Scopus": 19955,
-      "The Lens": 59531,
-      "WoSCC": 27646
+      "Scopus": 20083,
+      "The Lens": 60135,
+      "WoSCC": 27778
     },
-    "within_database_total": 217917,
-    "between_database_duplicates": 116688
+    "within_database_total": 224819,
+    "between_database_duplicates": 120819,
+    "deduplicated_records": 104000,
+    "records_enriched_workflow02": 13446,
+    "retractions_excluded": 41,
+    "title_abstract_screened": 103959,
+    "workflow04_exclusions": 73358,
+    "title_abstract_retained": 30601,
+    "title_abstract_retained_provisional": 30601,
+    "final_species_eligible": 30067,
+    "post_screening_species_exclusions": 330,
+    "post_screening_late_exclusions": 167,
+    "post_screening_review_other_exclusions": 37,
+    "species_none_deterministic_exclusions": 330,
+    "workflow07_late_exclusions": 169,
+    "workflow08_other_exclusions": 37,
+    "post_workflow04_exclusions_total": 534,
+    "final_geography_coded": 10709,
+    "final_geography_uncoded": 19358,
+    "final_topic_coded": 29742,
+    "final_topic_uncoded": 325,
+    "final_included": 30067,
+    "final_excluded": 73933
   }
 }

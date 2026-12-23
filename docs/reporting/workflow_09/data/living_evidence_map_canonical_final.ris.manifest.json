@@ -1,11 +1,11 @@
 {
   "schema": "living-evidence-map-ris-export-v1",
   "source_jsonl": "living_evidence_map_canonical_final.jsonl",
-  "source_jsonl_sha256": "8c6ec3868c2e758e532e526c2afab9f9b1880dd97561224134998b2cc9e088aa",
-  "records": 29411,
+  "source_jsonl_sha256": "efb853339a04efd37da83453a7a74d766e530b2482a7e5f1eedaaa71f11f937a",
+  "records": 30067,
   "ris_file": "living_evidence_map_canonical_final.ris",
-  "ris_bytes": 68601065,
-  "ris_sha256": "5dd60779a5e443fcfb555b73f0edcebd1457bbcc85b7b04f6a52ea42da3e83a2",
+  "ris_bytes": 70210981,
+  "ris_sha256": "be2c6636d0aeb5347ddacf06f84b1cb5bfb87bb396928cbdc33cf7b25fd68199",
   "contents": ["all included canonical records", "title/authors/year/journal/volume/issue/pages/DOI", "abstract", "stable canonical record ID", "species labels", "country names", "retained topic pathways and star support where available", "source manifestation references"],
   "omitted_as_nonportable_ris": ["workflow-specific provenance internals", "deduplication state", "screening audit structure", "manifestation-level provenance"]
 }
