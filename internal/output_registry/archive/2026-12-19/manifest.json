@@ -1,0 +1,19 @@
+{
+  "schema": "living-evidence-map-internal-output-registry-manifest-v1",
+  "search_date": "2026-12-19",
+  "generated_at_utc": "2026-12-23T21:23:01Z",
+  "files": [
+    {
+      "path": "output-registry.html",
+      "sha256": "f03a908dbac2234b423294fe0e6b0f481e38b588bca708714483e1ba9377040d"
+    },
+    {
+      "path": "output-registry.json",
+      "sha256": "dbc0146956ee1253e76f50bbe7d215f8bcb95e5ce1c41d94d81839c5d6f28122"
+    },
+    {
+      "path": "output-registry-files.csv",
+      "sha256": "6c9ddcec3154e6bd069e3103f49c573cd760e73065cb3a2066eee1b6fd4312be"
+    }
+  ]
+}
