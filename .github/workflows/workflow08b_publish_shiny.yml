@@ -79,14 +79,14 @@ jobs:
           test -f "$RUNNER_TEMP/w08b/lens/records.jsonl"
           test -f "$RUNNER_TEMP/w08b/openalex/openalex_sidecar_records.jsonl"
           Rscript -e 'x<-jsonlite::fromJSON(file.path(Sys.getenv("RUNNER_TEMP"),"dedup/summary.json"));stopifnot(x$ambiguous_clusters>=0L,x$provider_manifestations>0L,identical(x$candidate_handoff_authorised,FALSE))'
-      - name: Restore authoritative historical W01 records read-only
+      - name: Restore only verified historical W01 canonical records
         env:
           ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
           PREV_POINTER: ${{ inputs.previous_w01_pointer || 'docs/deduplication/zenodo/run-39990028078.json' }}
         run: |
           set -euo pipefail
           test -s "$PREV_POINTER"
-          Rscript scripts/updater/workflow_01_restore_current_state.R \
+          Rscript scripts/updater/workflow_01_restore_current_state.R --canonical-only \
             --pointer "$PREV_POINTER" \
             --pointer-dir docs/deduplication/zenodo \
             --output-root "$RUNNER_TEMP/w01"
