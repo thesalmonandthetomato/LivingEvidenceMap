@@ -1,0 +1,56 @@
+{
+  "schema": "living-evidence-map-workflow07-topic-archive-v1",
+  "workflow": "07",
+  "state": "topic_coding_and_qc",
+  "source_github_run_id": "51386284631",
+  "source_github_commit": "9022b14c50df01409791e08a2c1f6cb93a52649f",
+  "publication_github_run_id": "51386284631",
+  "source_github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/51386284631",
+  "repository": "thesalmonandthetomato/LivingEvidenceMap",
+  "upstream_workflow06_zenodo_record_id": "25574235",
+  "upstream_workflow06_geography_layer_sha256": "673c22b3b8caf48c41d4e3e7dd8dc9acc0a794838dd7e1dee2ced1297b687dda",
+  "records": 30601,
+  "raw_topic_assignments": 87180,
+  "zero_topic_records": 544,
+  "included_uncoded_records": 323,
+  "late_automatic_exclusions": 169,
+  "human_adjudication_records": 52,
+  "ontology_sha256": "4ad41f90e35099fdf5f0eb463c86d9245d07b357940804a4faa090eba452f798",
+  "prompt_sha256": "f038a0c04a4a897ee806b36912bb3bf22a7d80040100489cf5a8a3659e56bec0",
+  "workflow07_records_sha256": "46b5701b9537a4829aac01cca5d83f659fd4ad1e96262311e7b0468895d1ee80",
+  "workflow07_topic_pathway_scores_sha256": "9bc489e830c583ae9a262421eec71b636819c3764a67b32a245bc9a020642559",
+  "workflow07_topic_record_summary_sha256": "266418fb7af78eb7ad543c45b03e93e1b5221d9ee476b9c779822bce2c96397c",
+  "workflow07_zero_topic_rescreen_sha256": "1e6cadfc29f6203c54c2748f34fe4b83f3db89c9031595342f85ef0637e0c8e5",
+  "workflow07_topic_record_qc_sha256": "d3fdb1ec9f3c63987d5f7d18b645feed02692a217548fa9505a8ce9b8033d732",
+  "workflow07_qc_summary_sha256": "e759421e7103b208eac45f9f03b37f00ff5875e92367d7fc4be53fde355af1fd",
+  "file_visibility": "restricted",
+  "files": {
+    "state_archive": {
+      "filename": "LivingEvidenceMap_workflow07_run-51386284631_topic_state.tar.gz",
+      "bytes": 35856470,
+      "sha256": "58f371cddbff7b00fe6fa816b5dde908d3fbeb769dfbe3d122e2f43da7170d74"
+    }
+  },
+  "status": "published",
+  "zenodo_record_id": "25578255",
+  "zenodo_deposition_id": "25578255",
+  "doi": "10.5281/zenodo.25578255",
+  "record_url": "https://zenodo.org/records/25578255",
+  "visibility": "restricted",
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow07_run-51386284631_topic_state.tar.gz",
+      "bytes": 35856470,
+      "sha256": "58f371cddbff7b00fe6fa816b5dde908d3fbeb769dfbe3d122e2f43da7170d74",
+      "zenodo_checksum": "e040d0b98c86821a5e78b7bbf3e3c7ce"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow07_run-51386284631_manifest.json",
+      "bytes": 1904,
+      "sha256": "63cbf5162c8edfef4508410cfc38c9185b24fa9d3a6486187c460043f9ffdd29",
+      "zenodo_checksum": "e0f2d0ece009e6b618489b6ca9a4439c"
+    }
+  ],
+  "manifest_sha256": "63cbf5162c8edfef4508410cfc38c9185b24fa9d3a6486187c460043f9ffdd29",
+  "published_at_utc": "2026-12-23T18:44:12Z"
+}
