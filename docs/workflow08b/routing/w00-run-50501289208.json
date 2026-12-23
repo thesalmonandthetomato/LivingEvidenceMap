@@ -5,8 +5,9 @@
   "original_w08_run_id": "50854177023",
   "original_w08_sha256": "a554fbc5515f743406d006b794c820e032ab8cd7cc00f3470339462b3d8990f2",
   "original_w01_run_id": "50632586452",
-  "stage": "citation_chasing_started",
+  "stage": "supplemental_w01_started",
   "stages_completed": [],
   "same_update_required": true,
-  "second_generation_forbidden": true
+  "second_generation_forbidden": true,
+  "supplemental_w01_run_id": "51287768545"
 }

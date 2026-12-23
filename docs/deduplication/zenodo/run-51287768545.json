@@ -1,0 +1,44 @@
+{
+  "status": "published",
+  "workflow": "01",
+  "state": "delta",
+  "github_run_id": "51287768545",
+  "github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/51287768545",
+  "source_manifestations": 229591,
+  "preserved_pair_decisions": 1923384,
+  "incremental_pair_decisions": 16110,
+  "manual_review_pairs": 0,
+  "canonical_records": 104000,
+  "canonical_jsonl_sha256": "aff5e7b24cbbe72fcfb572ea614bd1c2bf397a4f26aa1523e51f0b0b73e9466c",
+  "canonical_jsonl_bytes": 1089581445,
+  "previous_github_run_id": "50632586452",
+  "previous_zenodo_record_id": "25457634",
+  "previous_manifest_sha256": "34f558f5a6f90288d2b8f3e79a75c00e30feb1df8a903e24d23e93f817704823",
+  "delta_new_source_manifestations": 6277,
+  "delta_pair_decision_upserts": 0,
+  "delta_cluster_map_upserts": 9901,
+  "delta_canonical_upserts": 5957,
+  "delta_canonical_retired_ids": 0,
+  "zenodo_record_id": "25561316",
+  "zenodo_deposition_id": "25561316",
+  "doi": "10.5281/zenodo.25561316",
+  "record_url": "https://zenodo.org/records/25561316",
+  "title": "Living Evidence Map Workflow 01 delta | run 51287768545",
+  "visibility": "restricted",
+  "archive_files": [
+    {
+      "filename": "LivingEvidenceMap_workflow01_run-51287768545_delta.tar.gz",
+      "bytes": 12392851,
+      "sha256": "4576ed9caa7245da62a614925d7f2144b8891169232352b2c765782121e690a0",
+      "zenodo_checksum": "md5:5e4440d993559d7b793047fc4adc1193"
+    },
+    {
+      "filename": "LivingEvidenceMap_workflow01_run-51287768545_delta-manifest.json",
+      "bytes": 10407,
+      "sha256": "d3fa137a4da6e84404e8f53b641c1cb3cdb45fd6628c63e657d5b4a42ab01667",
+      "zenodo_checksum": "md5:12f94b11ebc53d9fdc01a5a530763b3c"
+    }
+  ],
+  "manifest_sha256": "d3fa137a4da6e84404e8f53b641c1cb3cdb45fd6628c63e657d5b4a42ab01667",
+  "published_at_utc": "2026-12-23T10:11:09Z"
+}
