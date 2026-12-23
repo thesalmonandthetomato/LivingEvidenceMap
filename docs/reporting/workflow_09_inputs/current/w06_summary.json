@@ -1,18 +1,18 @@
 {
   "schema": "living-evidence-map-workflow09-stage-summary-v1",
   "stage": "W06",
-  "source_run_id": "50826881560",
+  "source_run_id": "51368048971",
   "update_id": "w00-run-50501289208",
-  "generated_at_utc": "2026-12-21T16:00:08Z",
-  "pointer_path": "docs/workflow06/zenodo/run-50826881560.json",
-  "pointer_sha256": "af064552a1ac15368c40ac052fbf491a8a0b4c308760b449130f3b83f51062c7",
+  "generated_at_utc": "2026-12-23T16:48:50Z",
+  "pointer_path": "docs/workflow06/zenodo/run-51368048971.json",
+  "pointer_sha256": "edd90dd787960d89dc215e8e5322ccf14ada1a375fc1c3f2ad2194b73f492730",
   "status": "complete",
   "metrics": {
-    "records": 30080,
-    "resolved": 10735,
-    "none": 18672,
-    "unresolved": 673,
-    "evidence_not_grounded": 175,
+    "records": 30601,
+    "resolved": 10914,
+    "none": 19000,
+    "unresolved": 687,
+    "evidence_not_grounded": 176,
     "model_failures": 9
   }
 }
