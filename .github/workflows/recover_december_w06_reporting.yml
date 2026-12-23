@@ -8,19 +8,29 @@ permissions:
   actions: write
 jobs:
   check:
-    if: github.event.before == 'e55ad58e328102c6327e8fa5e919a5cc8af0e48b' && github.run_attempt == 1
+    if: github.event.before == '2c76191f402262eade0220eb73b0e11b7ed506a2' && github.run_attempt == 1
     runs-on: ubuntu-latest
     env:
       PTR: docs/workflow06/zenodo/run-51368048971.json
       STATUS: docs/current_run/current_run_status.json
     steps:
+      - name: Retire stalled installer from this recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh run view 51384179498 --repo "$GITHUB_REPOSITORY" --json status --jq '.status')" = in_progress ]; then
+            gh run cancel 51384179498 --repo "$GITHUB_REPOSITORY"
+          fi
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
       - name: Check retry policy and R syntax
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y r-cran-readr r-cran-httr2 r-cran-digest r-cran-jsonlite >/dev/null
+          Rscript -e 'install.packages(c("readr","httr2","digest","jsonlite"))'
           Rscript -e 'for(p in c("scripts/updater/workflow_current_run_status_observer.R","scripts/updater/workflow_02_archive_state_to_zenodo.R","scripts/updater/workflow_current_run_status_to_shiny.R","scripts/updater/zenodo_get.R","scripts/updater/workflow_02_restore_state_from_zenodo.R","scripts/updater/workflow_03_restore_lean_checkpoint.R","scripts/updater/workflow_03_restore_state_from_zenodo.R","scripts/updater/workflow_04_restore_state_from_zenodo.R","scripts/updater/workflow_05_restore_state_from_zenodo.R","scripts/updater/workflow_06_restore_state_from_zenodo.R","scripts/updater/workflow_07_restore_state_from_zenodo.R","scripts/updater/workflow_08_restore_adjudication_ledger.R","scripts/updater/workflow_10_restore_canonical_from_zenodo.R","scripts/reporting/restore_workflow08_reporting_state.R","scripts/updater/workflow_01_restore_manual_ris_from_zenodo.R","scripts/updater/workflow_01_restore_workflow00_from_zenodo.R","scripts/updater/workflow_04_restore_cumulative_abstracts.R","scripts/updater/workflow_04_restore_manual_repair_bundle.R","scripts/updater/workflow_04_restore_protected_abstracts_current.R","scripts/updater/workflow_04_restore_recovery_pass1.R","scripts/workflow08b/restore_review_export.R","tests/test_zenodo_reporting.R")) parse(file=p)'
           Rscript tests/test_zenodo_reporting.R
       - name: Verify exact W06 artifact without Zenodo
