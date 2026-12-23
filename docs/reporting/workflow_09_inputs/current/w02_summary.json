@@ -1,16 +1,16 @@
 {
   "schema": "living-evidence-map-workflow09-stage-summary-v1",
   "stage": "W02",
-  "source_run_id": "50745950630",
+  "source_run_id": "51331620989",
   "update_id": "w00-run-50501289208",
-  "generated_at_utc": "2026-12-21T07:08:57Z",
-  "pointer_path": "docs/enrichment/zenodo/run-50745950630.json",
-  "pointer_sha256": "eec9240e3558d63b90765d54d50ceecf41397df33af4983627bb98bc96267648",
+  "generated_at_utc": "2026-12-23T12:47:28Z",
+  "pointer_path": "docs/enrichment/zenodo/run-51331620989.json",
+  "pointer_sha256": "414609975dd9483693f274e1479f98a1e7e52387a4a776b2c84e02d19251a7e9",
   "status": "complete",
   "metrics": {
-    "enriched_records": 13339,
-    "cumulative_patch_records": 23185,
-    "upstream_workflow01_canonical_sha256": "e9891ab138dbfacab38bcbfa5475b556f8a0bdb99b65aa6e37d9117f159a5d22",
-    "final_enriched_sha256": "410229497af7ca819798f42d67e5e246cfe9e4e284f95d5aac3b9724896cdef7"
+    "enriched_records": 13446,
+    "cumulative_patch_records": 23524,
+    "upstream_workflow01_canonical_sha256": "aff5e7b24cbbe72fcfb572ea614bd1c2bf397a4f26aa1523e51f0b0b73e9466c",
+    "final_enriched_sha256": "ecb6f131bfbe439a6e9f5e8001430403d986c89bf1e6638ba87f7732d960e713"
   }
 }
