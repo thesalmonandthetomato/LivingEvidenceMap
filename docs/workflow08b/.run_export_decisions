@@ -1,1 +1,1 @@
-{"batch_id":"w08b-citation-dedup-3ff9bf6377e1","queue_sha256":"3ff9bf6377e1d433523109742b11020d8c5f71a79c08fb0907635990e6c31717","requested_at":"2026-11-29T14:08:10Z","reviewer":"usr-neal","retry_reason":"recover repair registry header without discarding saved rows","retry_of_run":"46271152165"}
+{"batch_id":"w08b-citation-dedup-36a814e3abc5","queue_sha256":"36a814e3abc5b8ad89ca8ac6c0ab483c378bc528bf092d737507b772f5ae891a","requested_at":"2026-12-23T08:33:43Z","reviewer":"usr-neal"}
