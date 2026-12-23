@@ -514,7 +514,7 @@ if(stage=="W07"){
   stopifnot(identical(as.character(px$source_github_run_id),run_id))
   if(published_counts(px,c("records","zero_topic_records"))){
     message("Using published W07 receipt for reporting")
-    stopifnot(px$zero_topic_records<=px$records); without<-px$zero_topic_records; with<-px$records-with
+    stopifnot(px$zero_topic_records<=px$records); without<-px$zero_topic_records; with<-px$records-without
   } else {
     input<-"outputs/workflow07_state/workflow07_topic_record_qc.csv"
     if(!local_result(input,px$workflow07_topic_record_qc_sha256)){

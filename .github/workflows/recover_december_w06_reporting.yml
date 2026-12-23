@@ -8,19 +8,12 @@ permissions:
   actions: write
 jobs:
   check:
-    if: github.event.before == '2c76191f402262eade0220eb73b0e11b7ed506a2' && github.run_attempt == 1
+    if: github.event.before == '09bd2edbd8054bf3e01e7dc213636b2f13f9d587' && github.run_attempt == 1
     runs-on: ubuntu-latest
     env:
       PTR: docs/workflow06/zenodo/run-51368048971.json
       STATUS: docs/current_run/current_run_status.json
     steps:
-      - name: Retire stalled installer from this recovery
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$(gh run view 51384179498 --repo "$GITHUB_REPOSITORY" --json status --jq '.status')" = in_progress ]; then
-            gh run cancel 51384179498 --repo "$GITHUB_REPOSITORY"
-          fi
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -52,6 +45,7 @@ jobs:
             IFS=: read -r stage folder rid <<< "$spec"
             Rscript scripts/updater/workflow_current_run_status_observer.R --force-stage "$stage" --pointer "docs/$folder/zenodo/run-$rid.json" --status /tmp/report.json
           done
+          jq -e '.counts.topics.with==29538 and .counts.topics.without==542' /tmp/report.json
           Rscript scripts/updater/workflow_current_run_status_observer.R --force-stage W06 --pointer "$PTR"
           jq -e '.workflow_runs.W06=="51368048971" and .counts.geography.with==10914 and .counts.geography.without==19687 and .progress.completed_through==7' "$STATUS"
           Rscript scripts/reporting/write_workflow09_stage_summary.R --stage W06 --run-id 51368048971
