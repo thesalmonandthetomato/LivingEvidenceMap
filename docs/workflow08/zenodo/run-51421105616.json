@@ -1,0 +1,52 @@
+{
+  "status": "published",
+  "workflow": "08",
+  "state": "corrected_final_adjudicated_canonical",
+  "supersedes_zenodo_record_id": "25500735",
+  "supersedes_doi": "10.5281/zenodo.25500735",
+  "source_github_run_id": "51421105616",
+  "source_github_commit": null,
+  "source_github_run_url": "https://github.com/thesalmonandthetomato/LivingEvidenceMap/actions/runs/51421105616",
+  "source_canonical_population": 104000,
+  "canonical_records": 30067,
+  "excluded_records": 73933,
+  "w08_decision_issues": 185,
+  "canonical_schema_version": "living-evidence-map-canonical-v1",
+  "annotation_preservation": "lossless-upstream-handoff-v2",
+  "final_canonical_jsonl_sha256": "efb853339a04efd37da83453a7a74d766e530b2482a7e5f1eedaaa71f11f937a",
+  "final_canonical_jsonl_bytes": 377636118,
+  "excluded_records_csv_sha256": "0000c14f4bb44e4276e137f1e72485d75b905da93294a6e7a9cd8b1205bdee72",
+  "adjudication_ledger_sha256": "ba82fa2f1e60ae29456493a0f3d52b191f2eeffff3ec0341e2e972c960a7722c",
+  "zenodo_record_id": "25580368",
+  "zenodo_deposition_id": "25580368",
+  "doi": "10.5281/zenodo.25580368",
+  "record_url": "https://zenodo.org/records/25580368",
+  "visibility": "restricted",
+  "files": [
+    {
+      "filename": "living_evidence_map_canonical_final.jsonl",
+      "bytes": 377636118,
+      "sha256": "efb853339a04efd37da83453a7a74d766e530b2482a7e5f1eedaaa71f11f937a",
+      "zenodo_checksum": "md5:6d0be06c8fce2edd08b011e0b5d6dc6a"
+    },
+    {
+      "filename": "workflow08_excluded_records.csv",
+      "bytes": 20974959,
+      "sha256": "0000c14f4bb44e4276e137f1e72485d75b905da93294a6e7a9cd8b1205bdee72",
+      "zenodo_checksum": "md5:0b73f36b73d336050ec79b9cdbec6150"
+    },
+    {
+      "filename": "workflow08_adjudication_ledger.jsonl",
+      "bytes": 144812,
+      "sha256": "ba82fa2f1e60ae29456493a0f3d52b191f2eeffff3ec0341e2e972c960a7722c",
+      "zenodo_checksum": "md5:c9013fc41f9a34cc755640c38e17199f"
+    },
+    {
+      "filename": "workflow08_final_manifest.json",
+      "bytes": 2631,
+      "sha256": "af903462c8e799a3b286b8bef73a47668215b37916bc95eb7284a16d3bd398e8",
+      "zenodo_checksum": "md5:61fc9f91e237444f765a546f00e1a7b1"
+    }
+  ],
+  "published_at_utc": "2026-12-23T20:21:51Z"
+}
