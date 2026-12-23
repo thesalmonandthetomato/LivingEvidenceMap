@@ -38,6 +38,16 @@ on:
         default: true
         type: boolean
     secrets:
+      REVIEW_EMAIL:
+        required: false
+      SMTP_HOST:
+        required: false
+      SMTP_PORT:
+        required: false
+      SMTP_USERNAME:
+        required: false
+      SMTP_PASSWORD:
+        required: false
       ZENODO_ACCESS_TOKEN:
         required: true
       LEM_GOOGLE_SERVICE_ACCOUNT_JSON:
@@ -364,6 +374,20 @@ jobs:
             echo "pause=false" >> "$GITHUB_OUTPUT"
             echo "PASS: W08 has no unresolved human-review gate."
           fi
+
+      - name: Email W08 Shiny review notification
+        if: ${{ steps.human_gate.outputs.pause == 'true' }}
+        env:
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ADJUDICATION_APP_URL: ${{ vars.ADJUDICATION_APP_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/updater/notify_shiny_review.py W08 "${{ steps.human_gate.outputs.pending_issues }}"
 
       - name: Mark Workflow 08 awaiting human review
         if: ${{ steps.human_gate.outputs.pause == 'true' }}

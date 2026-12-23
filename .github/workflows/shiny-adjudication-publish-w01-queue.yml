@@ -135,6 +135,7 @@ jobs:
           }
 
           cat("PASS: published validated W01 human-review queue to Shiny\n")
+          cat(sprintf("SHINY_REVIEW_COUNT=%d\n",length(lines)),file=Sys.getenv("GITHUB_ENV"),append=TRUE)
           cat("Source run:", source_run_id, "\n")
           cat("Cases:", length(lines), "\n")
           cat("Queue SHA-256:", expected_sha, "\n")
@@ -154,3 +155,17 @@ jobs:
             --sheet-id "$LEM_GOOGLE_SHEET_ID" \
             --credential "$LEM_GOOGLE_SERVICE_ACCOUNT_JSON" \
             --source-run-id "$SOURCE_RUN_ID"
+
+      - name: Email W01 Shiny review notification
+        env:
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ADJUDICATION_APP_URL: ${{ vars.ADJUDICATION_APP_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/updater/notify_shiny_review.py W01 "${SHINY_REVIEW_COUNT}"
+

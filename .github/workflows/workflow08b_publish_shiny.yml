@@ -12,6 +12,16 @@ on:
         required: true
         type: string
     secrets:
+      REVIEW_EMAIL:
+        required: false
+      SMTP_HOST:
+        required: false
+      SMTP_PORT:
+        required: false
+      SMTP_USERNAME:
+        required: false
+      SMTP_PASSWORD:
+        required: false
       ZENODO_ACCESS_TOKEN:
         required: true
       LEM_GOOGLE_SERVICE_ACCOUNT_JSON:
@@ -198,6 +208,20 @@ jobs:
           if test -s "$RUNNER_TEMP/w08b_shiny/empty_review_receipt.json"; then
             echo "PASS: verified zero-human-review canonical marker ready for reusable W01 handoff"
           fi
+      - name: Email W08b Shiny review notification
+        if: ${{ steps.review_state.outputs.review_required == 'true' }}
+        env:
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ADJUDICATION_APP_URL: ${{ vars.ADJUDICATION_APP_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/updater/notify_shiny_review.py W08b "$(jq -er '.case_count' "$RUNNER_TEMP/w08b_shiny/review_queue_manifest.json")"
+
       - name: Preserve queue provenance
         if: always()
         uses: actions/upload-artifact@v4

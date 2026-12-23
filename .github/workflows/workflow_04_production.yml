@@ -34,6 +34,16 @@ on:
         default: true
         type: boolean
     secrets:
+      REVIEW_EMAIL:
+        required: false
+      SMTP_HOST:
+        required: false
+      SMTP_PORT:
+        required: false
+      SMTP_USERNAME:
+        required: false
+      SMTP_PASSWORD:
+        required: false
       ZENODO_ACCESS_TOKEN:
         required: true
       OPENAI_API_KEY:
@@ -600,6 +610,20 @@ jobs:
             --workflow-run-id "$GITHUB_RUN_ID" \
             --source-run-id "$GITHUB_RUN_ID" \
             --message "Workflow 04 model screening paused for human conflict resolution."
+
+      - name: Email W04 Shiny review notification
+        if: ${{ steps.status.outputs.status == 'HUMAN_REVIEW_REQUIRED' }}
+        env:
+          REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ADJUDICATION_APP_URL: ${{ vars.ADJUDICATION_APP_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/updater/notify_shiny_review.py W04 "$(jq -er '.records' outputs/workflow04_resolution/shiny_publish_receipt.json)"
 
       - name: Mark Workflow 04 awaiting human review
         if: ${{ steps.status.outputs.status == 'HUMAN_REVIEW_REQUIRED' }}
